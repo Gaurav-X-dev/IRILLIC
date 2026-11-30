@@ -3072,7 +3072,7 @@ dialog.modal[open] {
   background: var(--white);
 }
 
-/* Products: testimonials -------------------------------------------------- */
+/* Home: testimonials above the footer ------------------------------------ */
 .testimonials {
   position: relative;
   overflow: hidden;
@@ -3088,6 +3088,11 @@ dialog.modal[open] {
   height: 3px;
   content: "";
   background: var(--blue);
+}
+.testimonials__intro {
+  max-width: 760px;
+  margin-top: 18px;
+  color: var(--muted);
 }
 .testimonial-carousel {
   --testimonial-gap: 22px;

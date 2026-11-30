@@ -138,9 +138,9 @@ const CONTENT_KEYS: Record<string, SectionMeta> = {
     group: "Lists and cards",
   },
   testimonials: {
-    label: "Product testimonials",
+    label: "Testimonials",
     description:
-      "The testimonial heading and clinician quote cards shown on the Products page.",
+      "The clinician quote carousel shown above the footer on the Home page.",
     group: "Lists and cards",
   },
   specificationTabs: {

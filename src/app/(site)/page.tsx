@@ -28,6 +28,7 @@ import {
   homeContentSchema,
 } from "@/validations/public-content.validation";
 import { SmartLink } from "@/components/shared/smart-link";
+import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,6 +59,8 @@ export default async function HomePage() {
   if (!mothersonHealth || !careers)
     throw new Error("Home page network links are missing from CMS content.");
   const slides: HeroSlide[] = content.slides;
+  const hasActiveTestimonials =
+    content.testimonials?.items.some((item) => item.isActive) ?? false;
   return (
     <main id="main">
       {/* 1. Hero banner (full-bleed carousel) */}
@@ -611,6 +614,30 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {content.testimonials && hasActiveTestimonials ? (
+        <section
+          className="section testimonials"
+          id="testimonials"
+          aria-labelledby="testimonials-title"
+        >
+          <div className="wrap">
+            <header className="sec-head reveal">
+              <p className="label">{content.testimonials.label}</p>
+              <h2 className="h2" id="testimonials-title">
+                {content.testimonials.title}
+                <span className="dot">.</span>
+              </h2>
+              <p className="testimonials__intro">{content.testimonials.text}</p>
+            </header>
+            <TestimonialCarousel
+              items={content.testimonials.items}
+              autoPlay={content.testimonials.autoPlay}
+              intervalSeconds={content.testimonials.intervalSeconds}
+            />
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }
