@@ -886,6 +886,45 @@ export const PRODUCTS_PAGE_CONTENT = {
     "Irillic nm spec sheet",
     "Irillic L nm spec sheet",
   ],
+  testimonials: {
+    label: "Clinical perspectives",
+    title: "Trusted where every decision matters",
+    text: "Perspectives from surgical teams using fluorescence guidance in demanding clinical workflows.",
+    autoPlay: true,
+    intervalSeconds: 6,
+    items: [
+      {
+        quote:
+          "Replace this sample with a verified, approved clinician testimonial before the website goes live.",
+        name: "Clinician name",
+        role: "Designation and specialty",
+        organisation: "Hospital / location",
+        image: "",
+        imageAlt: "",
+        isActive: true,
+      },
+      {
+        quote:
+          "Use this card for an approved perspective on fluorescence imaging, workflow or clinical support.",
+        name: "Clinician name",
+        role: "Designation and specialty",
+        organisation: "Hospital / location",
+        image: "",
+        imageAlt: "",
+        isActive: true,
+      },
+      {
+        quote:
+          "Add the exact approved quote here, then attach the clinician photograph from the media library if available.",
+        name: "Clinician name",
+        role: "Designation and specialty",
+        organisation: "Hospital / location",
+        image: "",
+        imageAlt: "",
+        isActive: true,
+      },
+    ],
+  },
 };
 
 export const CLINICAL_APPLICATIONS_PAGE_CONTENT = {

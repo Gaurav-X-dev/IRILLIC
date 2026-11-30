@@ -423,6 +423,29 @@ export const productsPageContentSchema = z.object({
     }),
   ),
   quickDownloads: z.array(z.string()),
+  testimonials: z
+    .object({
+      label: z.string(),
+      title: z.string(),
+      text: z.string(),
+      autoPlay: z.boolean().default(true),
+      intervalSeconds: z.number().min(3).max(15).default(6),
+      items: z.array(
+        z.object({
+          quote: z.string(),
+          name: z.string(),
+          role: z.string(),
+          organisation: z.string(),
+          image: z.string(),
+          imageAlt: z.string(),
+          isActive: z.boolean().default(true),
+        }),
+      ),
+    })
+    // The production database may receive the application deployment just
+    // before the content backfill. Keeping the new block optional makes that
+    // rollout safe; once the backfill runs it is fully editable in the CMS.
+    .optional(),
 });
 
 const breadcrumbSchema = z.object({

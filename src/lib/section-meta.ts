@@ -137,6 +137,12 @@ const CONTENT_KEYS: Record<string, SectionMeta> = {
     description: "The side-by-side system comparison table.",
     group: "Lists and cards",
   },
+  testimonials: {
+    label: "Product testimonials",
+    description:
+      "The testimonial heading and clinician quote cards shown on the Products page.",
+    group: "Lists and cards",
+  },
   specificationTabs: {
     label: "Specification tabs",
     description: "Technical specifications, grouped into tabs.",

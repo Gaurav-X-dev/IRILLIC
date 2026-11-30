@@ -13,6 +13,7 @@ import {
   productCardContentSchema,
   productsPageContentSchema,
 } from "@/validations/public-content.validation";
+import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,8 @@ export default async function ProductsPage() {
     ...entry,
     details: productCardContentSchema.parse(entry.content),
   }));
+  const hasActiveTestimonials =
+    pageContent.testimonials?.items.some((item) => item.isActive) ?? false;
   return (
     <main id="main">
       <SubHero
@@ -178,6 +181,28 @@ export default async function ProductsPage() {
           </div>
         </div>
       </section>
+
+      {pageContent.testimonials && hasActiveTestimonials ? (
+        <section
+          className="section testimonials"
+          id="testimonials"
+          aria-labelledby="testimonials-title"
+        >
+          <div className="wrap">
+            <SectionHead
+              label={pageContent.testimonials.label}
+              title={pageContent.testimonials.title}
+              text={pageContent.testimonials.text}
+              id="testimonials-title"
+            />
+            <TestimonialCarousel
+              items={pageContent.testimonials.items}
+              autoPlay={pageContent.testimonials.autoPlay}
+              intervalSeconds={pageContent.testimonials.intervalSeconds}
+            />
+          </div>
+        </section>
+      ) : null}
 
       <section className="quickbar" aria-label={pageContent.quick.ariaLabel}>
         <div className="wrap quickbar__inner">

@@ -34,6 +34,7 @@ const FIELDS: Record<string, FieldMeta> = {
   subtitle: { label: "Subtitle", weight: 25 },
   name: { label: "Name", weight: 20 },
   role: { label: "Role", weight: 22 },
+  organisation: { label: "Organisation / location", weight: 24 },
 
   // Body copy
   text: { label: "Body text", weight: 30, long: true },
@@ -95,6 +96,21 @@ const FIELDS: Record<string, FieldMeta> = {
   year: { label: "Year", weight: 63 },
   type: { label: "Type", weight: 64 },
   status: { label: "Status", weight: 65 },
+  isActive: {
+    label: "Active on website",
+    hint: "Turn this off to keep the testimonial in admin without showing it publicly.",
+    weight: 66,
+  },
+  autoPlay: {
+    label: "Automatic sliding",
+    hint: "Move to the next testimonial group automatically.",
+    weight: 67,
+  },
+  intervalSeconds: {
+    label: "Slide interval (seconds)",
+    hint: "Choose a value from 3 to 15 seconds.",
+    weight: 68,
+  },
 
   // Accessibility and plumbing
   ariaLabel: {
