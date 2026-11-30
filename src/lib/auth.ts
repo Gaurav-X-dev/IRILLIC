@@ -47,10 +47,12 @@ export async function createAdminSession(userId: string, remember = false) {
     userAgent: identity.userAgent,
   });
   const store = await cookies();
+  const requestHeaders = await headers();
+  const isHttps = requestHeaders.get("x-forwarded-proto") === "https";
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: isHttps,
+    sameSite: "lax",
     path: "/",
     expires: expiresAt,
   });
