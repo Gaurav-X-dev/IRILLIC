@@ -32,8 +32,27 @@ const FIELDS: Record<string, FieldMeta> = {
   title: { label: "Title", weight: 20 },
   heading: { label: "Heading", weight: 20 },
   subtitle: { label: "Subtitle", weight: 25 },
-  name: { label: "Name", weight: 20 },
-  role: { label: "Role", weight: 22 },
+  name: {
+    label: "Person name",
+    hint: "The person's full name shown as the main card heading.",
+    weight: 20,
+  },
+  role: {
+    label: "Designation / role",
+    hint: "Job title, for example Chief Executive Officer or Product Manager.",
+    weight: 22,
+  },
+  focusLine: {
+    label: "Short responsibility line",
+    hint: "Optional short summary shown inside the full profile.",
+    weight: 24,
+  },
+  mono: {
+    label: "Role abbreviation",
+    hint: "Short badge text, for example CEO, CTO or QRA.",
+    weight: 25,
+  },
+  group: { label: "Team / group", weight: 26 },
   organisation: { label: "Organisation / location", weight: 24 },
 
   // Body copy

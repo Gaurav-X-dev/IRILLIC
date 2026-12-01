@@ -2976,6 +2976,12 @@ dialog.modal[open] {
 }
 .leader-modal__role {
   font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.leader-modal__focus {
+  margin-top: 3px;
+  font-size: 13px;
   color: var(--muted);
 }
 

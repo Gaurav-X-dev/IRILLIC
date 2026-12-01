@@ -78,6 +78,7 @@ export interface Resource {
 export interface Leader {
   mono: string;
   group: "Leadership" | "Scientific Advisory Board";
+  name?: string;
   role: string;
   focusLine: string;
   bio: string;

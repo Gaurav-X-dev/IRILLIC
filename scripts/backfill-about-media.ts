@@ -113,6 +113,7 @@ async function main() {
             const current = leader as Record<string, unknown>;
             return {
               ...current,
+              name: typeof current.name === "string" ? current.name : "",
               image: typeof current.image === "string" ? current.image : "",
               alt: typeof current.alt === "string" ? current.alt : "",
             };
@@ -123,7 +124,7 @@ async function main() {
     }
 
     console.log(
-      "About hero video and leadership image fields are ready. Existing content was preserved.",
+      "About hero media and leadership name/image fields are ready. Existing content was preserved.",
     );
   } finally {
     await pool.end();

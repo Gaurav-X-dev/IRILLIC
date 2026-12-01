@@ -12,13 +12,16 @@ function LeaderCard({
   leader: Leader;
   onOpen: (leader: Leader, button: HTMLButtonElement) => void;
 }) {
+  const name = leader.name?.trim() || leader.role;
+  const designation = leader.name?.trim() ? leader.role : leader.focusLine;
+
   return (
     <article className="leader reveal">
       <div className="leader__media">
         {leader.image ? (
           <Image
             src={leader.image}
-            alt={leader.alt || leader.role}
+            alt={leader.alt || name}
             width={520}
             height={440}
             unoptimized
@@ -34,8 +37,8 @@ function LeaderCard({
       </div>
       <div className="leader__body">
         <p className="label">{leader.group}</p>
-        <h3 className="leader__role">{leader.role}</h3>
-        <p className="leader__fn">{leader.focusLine}</p>
+        <h3 className="leader__role">{name}</h3>
+        {designation && <p className="leader__fn">{designation}</p>}
         <button
           className="link leader__btn"
           type="button"
@@ -68,13 +71,13 @@ export function LeadersGrid({ leaders }: { leaders: Leader[] }) {
       <p className="group-title reveal">Leadership team</p>
       <div className="leaders">
         {management.map((l) => (
-          <LeaderCard key={l.role} leader={l} onOpen={open} />
+          <LeaderCard key={`${l.name ?? ""}-${l.role}`} leader={l} onOpen={open} />
         ))}
       </div>
       <p className="group-title reveal">Scientific Advisory Board</p>
       <div className="leaders leaders--3">
         {board.map((l) => (
-          <LeaderCard key={l.role} leader={l} onOpen={open} />
+          <LeaderCard key={`${l.name ?? ""}-${l.role}`} leader={l} onOpen={open} />
         ))}
       </div>
 
@@ -101,7 +104,7 @@ export function LeadersGrid({ leaders }: { leaders: Leader[] }) {
               {active.image ? (
                 <Image
                   src={active.image}
-                  alt={active.alt || active.role}
+                  alt={active.alt || active.name || active.role}
                   width={112}
                   height={112}
                   unoptimized
@@ -112,9 +115,14 @@ export function LeadersGrid({ leaders }: { leaders: Leader[] }) {
               <div>
                 <p className="label">{active.group}</p>
                 <p className="modal__title" id="bio-modal-title">
-                  {active.role}
+                  {active.name?.trim() || active.role}
                 </p>
-                <p className="leader-modal__role">{active.focusLine}</p>
+                {active.name?.trim() && (
+                  <p className="leader-modal__role">{active.role}</p>
+                )}
+                {active.focusLine && (
+                  <p className="leader-modal__focus">{active.focusLine}</p>
+                )}
               </div>
             </div>
             <p>{active.bio}</p>
