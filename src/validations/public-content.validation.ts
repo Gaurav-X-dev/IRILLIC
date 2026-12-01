@@ -23,6 +23,7 @@ const testimonialsSchema = z.object({
       organisation: z.string(),
       image: z.string(),
       imageAlt: z.string(),
+      linkedInUrl: z.union([safeUrl, z.literal("")]).default(""),
       isActive: z.boolean().default(true),
     }),
   ),
@@ -205,6 +206,7 @@ export const aboutContentSchema = z.object({
     summary: z.string(),
     image: z.string(),
     imageAlt: z.string(),
+    video: z.string().default(""),
   }),
   navigation: z.array(z.object({ id: z.string(), label: z.string() })),
   story: z.object({

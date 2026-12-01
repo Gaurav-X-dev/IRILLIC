@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Quote } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Linkedin,
+  Pause,
+  Play,
+  Quote,
+} from "lucide-react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export type TestimonialItem = {
@@ -12,6 +19,7 @@ export type TestimonialItem = {
   organisation: string;
   image: string;
   imageAlt: string;
+  linkedInUrl: string;
   isActive: boolean;
 };
 
@@ -130,18 +138,14 @@ export function TestimonialCarousel({
                 key={`${testimonial.name}-${itemIndex}`}
                 aria-label={`${itemIndex + 1} of ${activeItems.length}`}
               >
-                <Quote className="testimonial__quote" aria-hidden="true" />
-                <blockquote>
-                  <p>“{testimonial.quote}”</p>
-                </blockquote>
-                <figcaption>
+                <div className="testimonial__media">
                   {testimonial.image ? (
                     <Image
                       className="testimonial__portrait"
                       src={testimonial.image}
                       alt={testimonial.imageAlt}
-                      width={56}
-                      height={56}
+                      width={600}
+                      height={450}
                       unoptimized
                     />
                   ) : (
@@ -149,12 +153,31 @@ export function TestimonialCarousel({
                       {initials}
                     </span>
                   )}
+                  {testimonial.linkedInUrl ? (
+                    <a
+                      className="testimonial__linkedin"
+                      href={testimonial.linkedInUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Linkedin aria-hidden="true" />
+                      <span className="sr-only">View LinkedIn profile</span>
+                    </a>
+                  ) : null}
+                </div>
+                <figcaption>
                   <span className="testimonial__person">
                     <strong>{testimonial.name}</strong>
                     <span>{testimonial.role}</span>
                     <small>{testimonial.organisation}</small>
                   </span>
                 </figcaption>
+                <div className="testimonial__body">
+                  <Quote className="testimonial__quote" aria-hidden="true" />
+                  <blockquote>
+                    <p>“{testimonial.quote}”</p>
+                  </blockquote>
+                </div>
               </figure>
             );
           })}

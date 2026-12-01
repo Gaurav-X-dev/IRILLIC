@@ -67,6 +67,11 @@ const FIELDS: Record<string, FieldMeta> = {
     hint: "A page path such as /products, an anchor such as #contact, or a full https:// address.",
     weight: 50,
   },
+  linkedInUrl: {
+    label: "LinkedIn profile",
+    hint: "Optional full LinkedIn profile URL shown over the portrait on hover.",
+    weight: 51,
+  },
   link: { label: "Link", weight: 50 },
   linkLabel: { label: "Link text", weight: 51 },
   cta: { label: "Button", weight: 52 },
@@ -163,4 +168,11 @@ export function isImageField(key: string, value: unknown): boolean {
   if (typeof value !== "string") return false;
   if (/^(image|photo|logo|thumbnail|cover|banner)$/i.test(key)) return true;
   return /\.(png|jpe?g|webp|svg|gif|avif)$/i.test(value.trim());
+}
+
+/** True when the field holds an MP4 selected from the media library. */
+export function isVideoField(key: string, value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  if (/^(video|videoUrl|videoFile)$/i.test(key)) return true;
+  return /\.(mp4|webm|mov)$/i.test(value.trim());
 }

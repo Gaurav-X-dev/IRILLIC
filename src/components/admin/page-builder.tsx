@@ -19,6 +19,7 @@ import {
   fieldMeta,
   isDocumentField,
   isImageField,
+  isVideoField,
   orderFields,
 } from "@/lib/field-meta";
 import { SECTION_GROUP_ORDER, sectionMeta } from "@/lib/section-meta";
@@ -780,6 +781,8 @@ export function VisualEditor({
     );
   if (isImageField(label, value))
     return <ImageField label={label} value={text} onChange={onChange} />;
+  if (isVideoField(label, value))
+    return <VideoField label={label} value={text} onChange={onChange} />;
   if (isDocumentField(label, value))
     return <FileField label={label} value={text} onChange={onChange} />;
   // Icons are a closed set, so offer the registry rather than a free-text box
@@ -856,7 +859,7 @@ type MediaImage = { id: string; name: string; url: string; mimeType: string };
  */
 let mediaRequest: Promise<MediaImage[]> | null = null;
 
-function useMediaAssets(kind: "image" | "document") {
+function useMediaAssets(kind: "image" | "video" | "document") {
   const [assets, setAssets] = useState<MediaImage[]>([]);
   useEffect(() => {
     mediaRequest ??= fetch("/api/admin/media?limit=200")
@@ -870,7 +873,10 @@ function useMediaAssets(kind: "image" | "document") {
         all.filter((a) =>
           kind === "image"
             ? a.mimeType?.startsWith("image/")
-            : !a.mimeType?.startsWith("image/"),
+            : kind === "video"
+              ? a.mimeType?.startsWith("video/")
+              : !a.mimeType?.startsWith("image/") &&
+                !a.mimeType?.startsWith("video/"),
         ),
       );
     });
@@ -879,6 +885,71 @@ function useMediaAssets(kind: "image" | "document") {
     };
   }, [kind]);
   return assets;
+}
+
+/** An optional video selected from the same media library as images. */
+function VideoField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (next: string) => void;
+}) {
+  const meta = fieldMeta(label);
+  const videos = useMediaAssets("video");
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[11px] font-semibold text-ad-muted">
+        {meta.label}
+      </span>
+      <span className="flex items-start gap-3">
+        <span className="grid h-20 w-28 shrink-0 place-items-center overflow-hidden rounded-xl bg-slate-950 ring-1 ring-ad-line">
+          {value ? (
+            <video
+              src={value}
+              muted
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/50">
+              Video
+            </span>
+          )}
+        </span>
+        <span className="min-w-0 flex-1">
+          <input
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder="/uploads/videos/about-story.mp4"
+            className="h-10 w-full rounded-lg bg-ad-surface px-3 text-sm outline-none ring-1 ring-ad-line focus:ring-ad-accent"
+          />
+          {videos.length ? (
+            <select
+              aria-label="Choose a video from the media library"
+              value={videos.some((asset) => asset.url === value) ? value : ""}
+              onChange={(event) => onChange(event.target.value)}
+              className="mt-1.5 h-9 w-full rounded-lg bg-ad-surface px-2 text-xs outline-none ring-1 ring-ad-line focus:ring-ad-accent"
+            >
+              <option value="">Choose a video from the libraryâ€¦</option>
+              {videos.map((asset) => (
+                <option key={asset.id} value={asset.url}>
+                  {asset.name}
+                </option>
+              ))}
+            </select>
+          ) : null}
+          <span className="mt-1.5 block text-[11px] leading-5 text-ad-faint">
+            Optional. When selected, this video replaces the image on the public
+            page. Clear it to use the image again.
+          </span>
+        </span>
+      </span>
+    </label>
+  );
 }
 
 /**

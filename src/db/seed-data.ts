@@ -298,6 +298,7 @@ export const HOME_CONTENT = {
         organisation: "Hospital / location",
         image: "",
         imageAlt: "",
+        linkedInUrl: "",
         isActive: true,
       },
       {
@@ -308,6 +309,7 @@ export const HOME_CONTENT = {
         organisation: "Hospital / location",
         image: "",
         imageAlt: "",
+        linkedInUrl: "",
         isActive: true,
       },
       {
@@ -318,6 +320,7 @@ export const HOME_CONTENT = {
         organisation: "Hospital / location",
         image: "",
         imageAlt: "",
+        linkedInUrl: "",
         isActive: true,
       },
     ],
@@ -333,6 +336,7 @@ export const ABOUT_CONTENT = {
       "Irillic designs and manufactures ICG fluorescence and laparoscopic imaging systems that let surgeons see perfusion, vessels and lymphatics in real time. As an enterprise of Motherson Health & Medical, we pair Indian engineering with the scale and quality culture of a global group.",
     image: "/images/theme/hero-3-precision-optics.svg",
     imageAlt: "Close-up of a precision optical lens",
+    video: "",
   },
   navigation: [
     { id: "story", label: "Our Story" },

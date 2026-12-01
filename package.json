@@ -22,6 +22,7 @@
     "sections:backfill": "tsx --env-file=.env.local scripts/backfill-page-sections.ts",
     "links:backfill": "tsx --env-file=.env.local scripts/migrate-specialty-links.ts",
     "testimonials:backfill": "tsx --env-file=.env.local scripts/backfill-product-testimonials.ts",
+    "about-media:backfill": "tsx --env-file=.env.local scripts/backfill-about-media.ts",
     "type-check": "tsc --noEmit",
     "test": "npm run test:unit",
     "test:unit": "tsx --test tests/unit/*.test.ts",

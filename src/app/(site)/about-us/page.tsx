@@ -56,14 +56,27 @@ export default async function AboutPage() {
         title={content.hero.title}
         summary={content.hero.summary}
         media={
-          <Image
-            src={content.hero.image}
-            alt={content.hero.imageAlt}
-            width={1920}
-            height={1080}
-            priority
-            unoptimized
-          />
+          content.hero.video ? (
+            <video
+              src={content.hero.video}
+              aria-label={content.hero.imageAlt}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+            />
+          ) : (
+            <Image
+              src={content.hero.image}
+              alt={content.hero.imageAlt}
+              width={1920}
+              height={1080}
+              priority
+              unoptimized
+            />
+          )
         }
       />
       <SubNav items={content.navigation} />

@@ -25,6 +25,10 @@ function normalizeTestimonials(value: unknown) {
       item && typeof item === "object" && !Array.isArray(item)
         ? {
             ...item,
+            linkedInUrl:
+              typeof (item as Record<string, unknown>).linkedInUrl === "string"
+                ? (item as Record<string, unknown>).linkedInUrl
+                : "",
             isActive:
               typeof (item as Record<string, unknown>).isActive === "boolean"
                 ? (item as Record<string, unknown>).isActive
