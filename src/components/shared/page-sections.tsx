@@ -29,12 +29,20 @@ interface SubHeroProps {
   title: string;
   summary: string;
   media?: React.ReactNode;
+  className?: string;
 }
 
 /** Light inner-page banner: breadcrumb, category tag, editorial title, 2-sentence summary. */
-export function SubHero({ crumbs, tag, title, summary, media }: SubHeroProps) {
+export function SubHero({
+  crumbs,
+  tag,
+  title,
+  summary,
+  media,
+  className,
+}: SubHeroProps) {
   return (
-    <section className="subhero" aria-labelledby="page-title">
+    <section className={cn("subhero", className)} aria-labelledby="page-title">
       <div className="wrap">
         <Breadcrumbs items={crumbs} />
         <div className={cn("subhero__grid", media && "subhero__grid--media")}>

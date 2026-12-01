@@ -93,8 +93,37 @@ async function main() {
         .where(eq(pageSections.id, storySection.id));
     }
 
+    const [leadersSection] = await db
+      .select()
+      .from(pageSections)
+      .where(
+        and(
+          eq(pageSections.pageId, aboutPage.id),
+          eq(pageSections.sectionKey, "leaders"),
+        ),
+      )
+      .limit(1);
+    if (leadersSection && Array.isArray(leadersSection.data)) {
+      await db
+        .update(pageSections)
+        .set({
+          data: leadersSection.data.map((leader) => {
+            if (!leader || typeof leader !== "object" || Array.isArray(leader))
+              return leader;
+            const current = leader as Record<string, unknown>;
+            return {
+              ...current,
+              image: typeof current.image === "string" ? current.image : "",
+              alt: typeof current.alt === "string" ? current.alt : "",
+            };
+          }),
+          updatedAt: new Date(),
+        })
+        .where(eq(pageSections.id, leadersSection.id));
+    }
+
     console.log(
-      "About hero image/video fields are ready. Existing copy was preserved.",
+      "About hero video and leadership image fields are ready. Existing content was preserved.",
     );
   } finally {
     await pool.end();

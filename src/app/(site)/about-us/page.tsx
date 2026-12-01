@@ -47,6 +47,7 @@ export default async function AboutPage() {
   return (
     <main id="main">
       <SubHero
+        className="subhero--about"
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Company", href: "/about-us" },

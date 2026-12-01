@@ -82,4 +82,6 @@ export interface Leader {
   focusLine: string;
   bio: string;
   focus: string[];
+  image?: string;
+  alt?: string;
 }

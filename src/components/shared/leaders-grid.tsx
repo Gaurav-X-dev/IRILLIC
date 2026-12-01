@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { Leader } from "@/types/site.types";
 
@@ -13,19 +14,36 @@ function LeaderCard({
 }) {
   return (
     <article className="leader reveal">
-      <span className="leader__mono" aria-hidden="true">
-        {leader.mono}
-      </span>
-      <p className="label">{leader.group}</p>
-      <h3 className="leader__role">{leader.role}</h3>
-      <p className="leader__fn">{leader.focusLine}</p>
-      <button
-        className="link leader__btn"
-        type="button"
-        onClick={(e) => onOpen(leader, e.currentTarget)}
-      >
-        View profile <ArrowRight className="i" aria-hidden="true" />
-      </button>
+      <div className="leader__media">
+        {leader.image ? (
+          <Image
+            src={leader.image}
+            alt={leader.alt || leader.role}
+            width={520}
+            height={440}
+            unoptimized
+          />
+        ) : (
+          <span className="leader__placeholder" aria-hidden="true">
+            {leader.mono}
+          </span>
+        )}
+        <span className="leader__mono" aria-hidden="true">
+          {leader.mono}
+        </span>
+      </div>
+      <div className="leader__body">
+        <p className="label">{leader.group}</p>
+        <h3 className="leader__role">{leader.role}</h3>
+        <p className="leader__fn">{leader.focusLine}</p>
+        <button
+          className="link leader__btn"
+          type="button"
+          onClick={(e) => onOpen(leader, e.currentTarget)}
+        >
+          View profile <ArrowRight className="i" aria-hidden="true" />
+        </button>
+      </div>
     </article>
   );
 }
@@ -79,10 +97,26 @@ export function LeadersGrid({ leaders }: { leaders: Leader[] }) {
         </button>
         {active && (
           <div className="modal__body">
-            <p className="label">{active.group}</p>
-            <p className="modal__title" id="bio-modal-title">
-              {active.role}
-            </p>
+            <div className="leader-modal__head">
+              {active.image ? (
+                <Image
+                  src={active.image}
+                  alt={active.alt || active.role}
+                  width={112}
+                  height={112}
+                  unoptimized
+                />
+              ) : (
+                <span aria-hidden="true">{active.mono}</span>
+              )}
+              <div>
+                <p className="label">{active.group}</p>
+                <p className="modal__title" id="bio-modal-title">
+                  {active.role}
+                </p>
+                <p className="leader-modal__role">{active.focusLine}</p>
+              </div>
+            </div>
             <p>{active.bio}</p>
             <p className="modal__sub">Focus areas</p>
             <ul className="ticks">
