@@ -2891,23 +2891,38 @@ dialog.modal[open] {
     radial-gradient(circle at 50% 45%, var(--white), transparent 55%),
     linear-gradient(145deg, #f0f7fa, #d9eaf1);
 }
-.leader__mono {
+.leader__linkedin {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  right: 16px;
+  bottom: 16px;
   display: grid;
   place-items: center;
-  min-width: 48px;
-  height: 32px;
-  padding: 0 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--blue);
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(0, 145, 208, 0.2);
-  border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(18, 3, 4, 0.06);
+  width: 44px;
+  height: 44px;
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 94, 137, 0.28);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+.leader__linkedin svg {
+  width: 19px;
+  height: 19px;
+}
+.leader__media:hover .leader__linkedin,
+.leader__media:focus-within .leader__linkedin,
+.leader__linkedin:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.leader__linkedin:hover,
+.leader__linkedin:focus-visible {
+  background: #006b9c;
 }
 .leader__body {
   display: flex;
@@ -2927,10 +2942,16 @@ dialog.modal[open] {
   line-height: 1.3;
   color: var(--ink);
 }
+.leader__designation {
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
 .leader__fn {
-  flex: 1;
   display: -webkit-box;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   overflow: hidden;
   font-size: 13px;
   line-height: 1.55;
@@ -2938,53 +2959,6 @@ dialog.modal[open] {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.leader__btn {
-  align-self: flex-start;
-  padding: 0;
-  font-size: 13px;
-  background: none;
-  border: 0;
-}
-.leader-modal__head {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 22px;
-  align-items: center;
-  margin-bottom: 26px;
-}
-.leader-modal__head > img,
-.leader-modal__head > span {
-  width: 92px;
-  height: 92px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-.leader-modal__head > span {
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: var(--blue);
-  background: var(--canvas);
-  border: 1px solid var(--line);
-}
-.leader-modal__head .label {
-  margin-bottom: 7px;
-}
-.leader-modal__head .modal__title {
-  margin-bottom: 4px;
-  padding-right: 30px;
-}
-.leader-modal__role {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.leader-modal__focus {
-  margin-top: 3px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
 .certs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

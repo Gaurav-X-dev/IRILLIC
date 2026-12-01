@@ -713,27 +713,36 @@ export function VisualEditor({
         </button>
       </fieldset>
     );
-  if (value && typeof value === "object")
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    const keys = orderFields(Object.keys(record));
+    const visibleKeys = /^leaders\s+\d+$/i.test(label)
+      ? keys.filter((key) =>
+          ["name", "role", "description", "image", "linkedInUrl"].includes(
+            key,
+          ),
+        )
+      : keys;
+
     return (
       <div
         className={`min-w-0 grid gap-4 ${depth === 0 ? "" : "rounded-xl border-l-2 border-ad-line pl-2 sm:pl-4"}`}
       >
-        {orderFields(Object.keys(value as Record<string, unknown>)).map(
-          (key) => (
+        {visibleKeys.map((key) => (
             <VisualEditor
               key={key}
-              value={(value as Record<string, unknown>)[key]}
+              value={record[key]}
               onChange={(next) =>
-                onChange({ ...(value as Record<string, unknown>), [key]: next })
+                onChange({ ...record, [key]: next })
               }
               label={key}
               depth={depth + 1}
               lockGlobalContact={lockGlobalContact}
             />
-          ),
-        )}
+          ))}
       </div>
     );
+  }
   if (typeof value === "boolean")
     return (
       <label className="flex items-center gap-3 text-xs font-semibold capitalize text-ad-muted">
@@ -1165,6 +1174,20 @@ function blankLike(value: unknown): unknown {
 
 function blankArrayItem(label: string, example: unknown): unknown {
   const normalized = label.replace(/\s+\d+$/, "").toLowerCase();
+  if (normalized === "leaders")
+    return {
+      name: "",
+      role: "",
+      description: "",
+      image: "",
+      linkedInUrl: "",
+      mono: "",
+      group: "Leadership",
+      focusLine: "",
+      bio: "",
+      focus: [],
+      alt: "",
+    };
   if (normalized === "mega menu" || normalized === "megamenu") {
     return {
       key: "new-tab",

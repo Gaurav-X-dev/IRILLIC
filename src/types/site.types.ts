@@ -80,6 +80,8 @@ export interface Leader {
   group: "Leadership" | "Scientific Advisory Board";
   name?: string;
   role: string;
+  description?: string;
+  linkedInUrl?: string;
   focusLine: string;
   bio: string;
   focus: string[];

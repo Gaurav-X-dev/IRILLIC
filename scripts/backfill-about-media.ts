@@ -114,6 +114,16 @@ async function main() {
             return {
               ...current,
               name: typeof current.name === "string" ? current.name : "",
+              description:
+                typeof current.description === "string"
+                  ? current.description
+                  : typeof current.focusLine === "string"
+                    ? current.focusLine
+                    : "",
+              linkedInUrl:
+                typeof current.linkedInUrl === "string"
+                  ? current.linkedInUrl
+                  : "",
               image: typeof current.image === "string" ? current.image : "",
               alt: typeof current.alt === "string" ? current.alt : "",
             };
@@ -124,7 +134,7 @@ async function main() {
     }
 
     console.log(
-      "About hero media and leadership name/image fields are ready. Existing content was preserved.",
+      "About hero media and simplified leadership fields are ready. Existing content was preserved.",
     );
   } finally {
     await pool.end();

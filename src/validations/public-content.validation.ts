@@ -265,6 +265,8 @@ export const aboutContentSchema = z.object({
       group: z.enum(["Leadership", "Scientific Advisory Board"]),
       name: z.string().optional(),
       role: z.string(),
+      description: z.string().optional(),
+      linkedInUrl: z.union([safeUrl, z.literal("")]).optional(),
       focusLine: z.string(),
       bio: z.string(),
       focus: z.array(z.string()),
