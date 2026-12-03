@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isSafePublicUrl } from "@/lib/safe-url";
+import { isNewRouteSlug, parseNewRouteContent } from "./new-route-content";
 
 const safeUrl = z
   .string()
@@ -582,6 +583,7 @@ export function validateKnownCmsContent(
   content: unknown,
 ) {
   if (type === "page") {
+    if (isNewRouteSlug(slug)) return parseNewRouteContent(slug, content);
     const schemas: Record<string, z.ZodTypeAny> = {
       home: homeContentSchema,
       "about-us": aboutContentSchema,

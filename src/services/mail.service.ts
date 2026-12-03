@@ -7,6 +7,11 @@ export async function sendMail(message: {
   subject: string;
   text: string;
   html?: string;
+  attachments?: Array<{
+    filename: string;
+    content: Buffer;
+    contentType: string;
+  }>;
 }) {
   const smtp = (await getSettingGroup("smtp", true)) as Record<
     string,

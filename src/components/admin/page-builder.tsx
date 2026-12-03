@@ -1174,6 +1174,14 @@ function blankLike(value: unknown): unknown {
 
 function blankArrayItem(label: string, example: unknown): unknown {
   const normalized = label.replace(/\s+\d+$/, "").toLowerCase();
+  if (normalized === "events")
+    return { year: new Date().getFullYear(), mon: "", name: "", full: "", where: "", text: "", tags: [], linkedInUrl: "" };
+  if (normalized === "stories")
+    return { type: "news", when: "", title: "", text: "", outlet: "", icon: "spark", links: [] };
+  if (normalized === "teams")
+    return { key: "", option: "", text: "", icon: "TrendingUp" };
+  if (normalized === "reasons")
+    return { title: "", text: "", icon: "Eye" };
   if (normalized === "leaders")
     return {
       name: "",

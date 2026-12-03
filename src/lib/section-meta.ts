@@ -66,6 +66,43 @@ const HEADING_KEYS: Record<string, { label: string; description: string }> = {
 
 /** Keys that hold the actual content of a block. */
 const CONTENT_KEYS: Record<string, SectionMeta> = {
+  film: {
+    label: "Careers video",
+    description: "The Vimeo video ID, poster and introductory copy.",
+    group: "Page content",
+  },
+  hiring: {
+    label: "Hiring section intro",
+    description: "The copy above the hiring team cards.",
+    group: "Headings above a block",
+  },
+  teams: {
+    label: "Hiring teams",
+    description:
+      "Options shown on the cards and accepted by the application form.",
+    group: "Lists and cards",
+  },
+  experience: {
+    label: "Experience options",
+    description: "Choices accepted by the application form.",
+    group: "Lists and cards",
+  },
+  application: {
+    label: "Application form",
+    description:
+      "The application instructions, form labels and confirmation copy.",
+    group: "Page content",
+  },
+  stories: {
+    label: "Timeline stories",
+    description: "News stories, milestones and source links.",
+    group: "Lists and cards",
+  },
+  events: {
+    label: "Events",
+    description: "Conference cards, filter years and LinkedIn links.",
+    group: "Lists and cards",
+  },
   hero: {
     label: "Hero",
     description: "The first thing a visitor sees: headline, intro and image.",
@@ -263,6 +300,13 @@ function titleise(key: string): string {
  * a section added later never shows as a raw key.
  */
 export function sectionMeta(sectionKey: string): SectionMeta {
+  if (sectionKey.startsWith("policy")) {
+    return {
+      label: titleise(sectionKey.slice("policy".length)),
+      description: "Heading, paragraphs and links for this part of the policy.",
+      group: "Page content",
+    };
+  }
   if (sectionKey.startsWith("sections__")) {
     const nested = sectionKey.slice("sections__".length);
     const known = HEADING_KEYS[nested];

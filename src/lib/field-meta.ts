@@ -164,6 +164,17 @@ function titleise(key: string): string {
 }
 
 export function fieldMeta(key: string): FieldMeta {
+  const numbered = key.match(
+    /^(text|heading|fieldLabel|listItem|href|linkLabel)(\d+)$/,
+  );
+  if (numbered) {
+    const base = fieldMeta(numbered[1]);
+    return {
+      ...base,
+      label: `${base.label} ${numbered[2]}`,
+      weight: base.weight + Number(numbered[2]) / 100,
+    };
+  }
   return FIELDS[key] ?? { label: titleise(key), weight: 70 };
 }
 

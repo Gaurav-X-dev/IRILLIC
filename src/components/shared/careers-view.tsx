@@ -1,5 +1,7 @@
 "use client";
 
+import type { NewRouteContent } from "@/validations/new-route-content";
+
 import { useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -13,49 +15,8 @@ import {
   Upload,
 } from "lucide-react";
 
+const teamIcons = { TrendingUp, FlaskConical, Cpu, Settings, ShoppingCart };
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
-const VIMEO_ID = "1028309106";
-
-const TEAMS = [
-  {
-    key: "Sales",
-    option: "Sales",
-    text: "Bring IRILLIC imaging to hospitals and surgeons, and grow our network of partners.",
-    icon: TrendingUp,
-  },
-  {
-    key: "Clinical Applications",
-    option: "Clinical Applications",
-    text: "Train surgeons and theatre teams, support cases and help build the clinical evidence.",
-    icon: FlaskConical,
-  },
-  {
-    key: "R&D",
-    option: "R&D (including software)",
-    text: "Design the optics, electronics, imaging software and image processing behind our systems for open and minimally invasive surgery.",
-    icon: Cpu,
-  },
-  {
-    key: "Operations",
-    option: "Operations",
-    text: "Manufacturing, quality, service and supply chain that keep every system running.",
-    icon: Settings,
-  },
-  {
-    key: "Purchase",
-    option: "Purchase",
-    text: "Source components and partners, and look after the suppliers behind our products.",
-    icon: ShoppingCart,
-  },
-] as const;
-
-const EXPERIENCE_OPTIONS = [
-  "Fresher",
-  "1–3 years",
-  "4–7 years",
-  "8–12 years",
-  "13+ years",
-];
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -72,13 +33,15 @@ function isValidPhone(value: string): boolean {
 
 function isValidResume(file: File | null): boolean {
   if (!file) return false;
-  return /\.(pdf|docx?)$/i.test(file.name) && file.size <= MAX_RESUME_BYTES;
+  return (
+    /\.pdf$/i.test(file.name) && file.size > 0 && file.size <= MAX_RESUME_BYTES
+  );
 }
 
 /**
  * Interactive video player, hiring teams selector, and application form for /careers.
  */
-export function CareersView() {
+export function CareersView({ copy }: { copy: NewRouteContent<"careers"> }) {
   const [playingVideo, setPlayingVideo] = useState(false);
   const [posterHidden, setPosterHidden] = useState(false);
 
@@ -99,7 +62,6 @@ export function CareersView() {
   const [submittedFirstName, setSubmittedFirstName] = useState<string | null>(
     null,
   );
-  const [previewMode, setPreviewMode] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const applySectionRef = useRef<HTMLElement>(null);
@@ -148,28 +110,22 @@ export function CareersView() {
       formData.append("experience", experience);
       if (resume) formData.append("resume", resume);
       formData.append("consent", String(consent));
-      formData.append("page", "/careers");
+      formData.append("website", honeypot);
 
       const response = await fetch("/api/careers", {
         method: "POST",
         body: formData,
       });
 
-      if (response.status === 404) {
-        setPreviewMode(true);
-        setSubmittedFirstName(firstName);
-        return;
-      }
-
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        const result = await response.json().catch(() => null);
+        setSubmitError(result?.error ?? copy.application.submitError);
+        return;
       }
 
       setSubmittedFirstName(firstName);
     } catch {
-      setSubmitError(
-        "Could not submit your application right now. Please try again or email info@irillic.com.",
-      );
+      setSubmitError(copy.application.submitError);
     } finally {
       setSubmitting(false);
     }
@@ -177,25 +133,26 @@ export function CareersView() {
 
   return (
     <>
-      <section className="cr-band cr-band--canvas" id="film" aria-labelledby="h-film">
+      <section
+        className="cr-band cr-band--canvas"
+        id="film"
+        aria-labelledby="h-film"
+      >
         <div className="wrap cr-film">
           <div>
-            <span className="label">Our video</span>
+            <span className="label">{copy.film.label}</span>
             <h2 id="h-film" style={{ marginTop: 12 }}>
-              Get to know IRILLIC<span className="dot">.</span>
+              {copy.film.title}
+              <span className="dot">.</span>
             </h2>
-            <p className="cr-lead">
-              A three-minute look at what we make and the surgeons who use it.
-            </p>
-            <p className="cr-film__meta">
-              Plays with sound when you press play.
-            </p>
+            <p className="cr-lead">{copy.film.text}</p>
+            <p className="cr-film__meta">{copy.film.text2}</p>
           </div>
 
           <div className="cr-player">
             {playingVideo ? (
               <iframe
-                src={`https://player.vimeo.com/video/${VIMEO_ID}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
+                src={`https://player.vimeo.com/video/${copy.film.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
                 title="IRILLIC video"
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
@@ -207,14 +164,14 @@ export function CareersView() {
                 onClick={() => setPlayingVideo(true)}
               >
                 <span className="cr-player__fallback">
-                  <b>IRILLIC</b>
-                  <span>Our video &middot; 3 min</span>
+                  <b>{copy.film.text3}</b>
+                  <span>{copy.film.text4}</span>
                 </span>
                 {!posterHidden ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     className="cr-player__poster"
-                    src="https://i.vimeocdn.com/video/1948441704-b988d15cf690a32fd6f4dbfa553384d82de76f9a2b6c2cf7494bcd91bd5df9b7-d_1280x720?region=us"
+                    src={copy.film.image}
                     alt=""
                     loading="lazy"
                     onError={() => setPosterHidden(true)}
@@ -228,7 +185,7 @@ export function CareersView() {
                   <circle cx="42" cy="42" r="42" fill="#da2128" />
                   <path d="M34 27v30l24-15z" fill="#fff" />
                 </svg>
-                <span className="cr-player__tag">3:00</span>
+                <span className="cr-player__tag">{copy.film.text5}</span>
               </button>
             )}
           </div>
@@ -237,13 +194,14 @@ export function CareersView() {
 
       <section className="cr-band" aria-labelledby="h-teams">
         <div className="wrap">
-          <span className="label">Teams we hire for</span>
+          <span className="label">{copy.hiring.label}</span>
           <h2 id="h-teams" style={{ marginTop: 12 }}>
-            Find your place in the team<span className="dot">.</span>
+            {copy.hiring.title}
+            <span className="dot">.</span>
           </h2>
           <ul className="cr-teams">
-            {TEAMS.map((team) => {
-              const Icon = team.icon;
+            {copy.teams.map((team) => {
+              const Icon = teamIcons[team.icon];
               return (
                 <li key={team.key}>
                   <div className="cr-teams__head">
@@ -257,7 +215,8 @@ export function CareersView() {
                     type="button"
                     onClick={() => handleSelectTeam(team.key)}
                   >
-                    Apply for {team.key}
+                    {copy.hiring.linkLabel}
+                    {team.key}
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 </li>
@@ -275,36 +234,32 @@ export function CareersView() {
       >
         <div className="wrap cr-apply">
           <div>
-            <span className="label">Apply</span>
+            <span className="label">{copy.application.label}</span>
             <h2 id="h-apply" style={{ marginTop: 12 }}>
-              Send us your application<span className="dot">.</span>
+              {copy.application.title}
+              <span className="dot">.</span>
             </h2>
-            <p className="cr-lead">
-              A few details and your r&eacute;sum&eacute; are all we need. Our
-              HR team reads every application.
-            </p>
+            <p className="cr-lead">{copy.application.text}</p>
             <ol className="cr-steps">
               <li>
                 <b>1</b>
                 <span>
-                  <strong>Apply here</strong>
-                  Choose the team you&rsquo;re interested in and attach your
-                  r&eacute;sum&eacute;.
+                  <strong>{copy.application.text2}</strong>
+                  {copy.application.text3}
                 </span>
               </li>
               <li>
                 <b>2</b>
                 <span>
-                  <strong>HR reviews it</strong>
-                  We match your profile with current and upcoming roles.
+                  <strong>{copy.application.text4}</strong>
+                  {copy.application.text5}
                 </span>
               </li>
               <li>
                 <b>3</b>
                 <span>
-                  <strong>We get in touch</strong>
-                  If there&rsquo;s a fit, we&rsquo;ll call or email you to talk
-                  next steps.
+                  <strong>{copy.application.text6}</strong>
+                  {copy.application.text7}
                 </span>
               </li>
             </ol>
@@ -316,28 +271,16 @@ export function CareersView() {
                 <span className="cr-thanks__ic" aria-hidden="true">
                   <Check size={32} />
                 </span>
-                <h3>Thank you, {submittedFirstName}.</h3>
-                <p>
-                  Your application has reached our HR team. If your profile fits
-                  a current or upcoming role, we&rsquo;ll be in touch.
-                </p>
-                {previewMode ? (
-                  <p
-                    style={{
-                      marginTop: 12,
-                      fontSize: 13.5,
-                      color: "var(--muted)",
-                    }}
-                  >
-                    Frontend preview: connect <code>/api/careers</code> on the
-                    server to email r&eacute;sum&eacute;s directly to HR.
-                  </p>
-                ) : null}
+                <h3>
+                  {copy.application.heading}
+                  {submittedFirstName}.
+                </h3>
+                <p>{copy.application.text8}</p>
               </div>
             ) : (
               <form className="cr-form" onSubmit={handleSubmit} noValidate>
                 <div className={`cr-f${errors.name ? " cr-f--bad" : ""}`}>
-                  <label htmlFor="cr-name">Full name</label>
+                  <label htmlFor="cr-name">{copy.application.fieldLabel}</label>
                   <input
                     ref={nameInputRef}
                     id="cr-name"
@@ -353,12 +296,14 @@ export function CareersView() {
                     required
                   />
                   {errors.name ? (
-                    <span className="cr-f__err">Please enter your name.</span>
+                    <span className="cr-f__err">{copy.application.text12}</span>
                   ) : null}
                 </div>
 
                 <div className={`cr-f${errors.email ? " cr-f--bad" : ""}`}>
-                  <label htmlFor="cr-email">Email</label>
+                  <label htmlFor="cr-email">
+                    {copy.application.fieldLabel2}
+                  </label>
                   <input
                     id="cr-email"
                     name="email"
@@ -374,21 +319,21 @@ export function CareersView() {
                     required
                   />
                   {errors.email ? (
-                    <span className="cr-f__err">
-                      Please enter a valid email address.
-                    </span>
+                    <span className="cr-f__err">{copy.application.text13}</span>
                   ) : null}
                 </div>
 
                 <div className={`cr-f${errors.phone ? " cr-f--bad" : ""}`}>
-                  <label htmlFor="cr-phone">Mobile number</label>
+                  <label htmlFor="cr-phone">
+                    {copy.application.fieldLabel3}
+                  </label>
                   <input
                     id="cr-phone"
                     name="phone"
                     type="tel"
                     autoComplete="tel"
                     inputMode="tel"
-                    placeholder="+91"
+                    placeholder={copy.application.placeholder}
                     value={phone}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -399,15 +344,14 @@ export function CareersView() {
                     required
                   />
                   {errors.phone ? (
-                    <span className="cr-f__err">
-                      Please enter a valid mobile number.
-                    </span>
+                    <span className="cr-f__err">{copy.application.text14}</span>
                   ) : null}
                 </div>
 
                 <div className="cr-f">
                   <label htmlFor="cr-city">
-                    Current city <i>(optional)</i>
+                    {copy.application.fieldLabel4}
+                    <i>{copy.application.text15}</i>
                   </label>
                   <input
                     id="cr-city"
@@ -419,7 +363,9 @@ export function CareersView() {
                 </div>
 
                 <div className={`cr-f${errors.area ? " cr-f--bad" : ""}`}>
-                  <label htmlFor="cr-area">Area of interest</label>
+                  <label htmlFor="cr-area">
+                    {copy.application.fieldLabel5}
+                  </label>
                   <select
                     id="cr-area"
                     name="area"
@@ -431,21 +377,22 @@ export function CareersView() {
                     }}
                     required
                   >
-                    <option value="">Choose a team</option>
-                    {TEAMS.map((team) => (
+                    <option value="">{copy.application.text16}</option>
+                    {copy.teams.map((team) => (
                       <option key={team.key} value={team.key}>
                         {team.option}
                       </option>
                     ))}
                   </select>
                   {errors.area ? (
-                    <span className="cr-f__err">Please choose a team.</span>
+                    <span className="cr-f__err">{copy.application.text17}</span>
                   ) : null}
                 </div>
 
                 <div className="cr-f">
                   <label htmlFor="cr-exp">
-                    Experience <i>(optional)</i>
+                    {copy.application.fieldLabel6}
+                    <i>{copy.application.text18}</i>
                   </label>
                   <select
                     id="cr-exp"
@@ -453,8 +400,8 @@ export function CareersView() {
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
                   >
-                    <option value="">Choose one</option>
-                    {EXPERIENCE_OPTIONS.map((opt) => (
+                    <option value="">{copy.application.text19}</option>
+                    {copy.experience.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>
@@ -466,7 +413,7 @@ export function CareersView() {
                   className={`cr-f cr-f--full${errors.resume ? " cr-f--bad" : ""}`}
                 >
                   <span className="cr-f__lbl" id="cr-cv-label">
-                    R&eacute;sum&eacute;
+                    {copy.application.text20}
                   </span>
                   <label
                     className={`cr-drop${dragOver ? " cr-drop--over" : ""}${resume ? " cr-drop--has" : ""}`}
@@ -490,7 +437,7 @@ export function CareersView() {
                       id="cr-cv"
                       name="resume"
                       type="file"
-                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      accept=".pdf,application/pdf"
                       aria-labelledby="cr-cv-label"
                       onChange={(e) =>
                         handleFileChange(e.target.files?.[0] ?? null)
@@ -505,15 +452,12 @@ export function CareersView() {
                       <span>
                         {resume
                           ? `${(resume.size / 1048576).toFixed(1)} MB · click to change`
-                          : "PDF or Word, up to 5 MB. Drop it here or click to choose."}
+                          : copy.application.uploadPrompt}
                       </span>
                     </span>
                   </label>
                   {errors.resume ? (
-                    <span className="cr-f__err">
-                      Please attach your r&eacute;sum&eacute; as a PDF or Word
-                      file up to 5 MB.
-                    </span>
+                    <span className="cr-f__err">{copy.application.text21}</span>
                   ) : null}
                 </div>
 
@@ -531,10 +475,11 @@ export function CareersView() {
                     required
                   />
                   <span>
-                    I agree that IRILLIC and Motherson Health &amp; Medical may
-                    keep my details and r&eacute;sum&eacute; to contact me about
-                    current and future roles. See our{" "}
-                    <Link href="/privacy-policy">privacy policy</Link>.
+                    {copy.application.text22}{" "}
+                    <Link href={copy.application.href}>
+                      {copy.application.text23}
+                    </Link>
+                    .
                   </span>
                 </label>
 
@@ -548,7 +493,9 @@ export function CareersView() {
                     overflow: "hidden",
                   }}
                 >
-                  <label htmlFor="cr-website">Website</label>
+                  <label htmlFor="cr-website">
+                    {copy.application.fieldLabel7}
+                  </label>
                   <input
                     id="cr-website"
                     name="website"
@@ -571,10 +518,12 @@ export function CareersView() {
                     type="submit"
                     disabled={submitting}
                   >
-                    {submitting ? "Sending…" : "Submit application"}
+                    {submitting
+                      ? copy.application.sendingLabel
+                      : copy.application.submitLabel}
                   </button>
                   <span className="cr-submit__note">
-                    Takes about two minutes.
+                    {copy.application.text24}
                   </span>
                 </div>
               </form>

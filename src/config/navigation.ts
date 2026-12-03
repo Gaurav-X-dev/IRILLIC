@@ -65,7 +65,7 @@ export const MEGA_MENU: MegaSection[] = [
       cta: "Explore application",
     },
     downloadsLabel: "Quick IFU downloads",
-    match: ["/about-us"],
+    match: ["/about-us", "/careers"],
   },
   {
     key: "systems",
@@ -243,7 +243,7 @@ export const MEGA_MENU: MegaSection[] = [
       cta: "Meet our leadership",
     },
     downloadsLabel: "Quick downloads",
-    match: [],
+    match: ["/news-events"],
   },
 ];
 
@@ -268,6 +268,18 @@ export const SEARCH_CHIPS: { label: string; query: string }[] = [
 ];
 
 export const SEARCH_INDEX: SearchEntry[] = [
+  {
+    title: "Careers",
+    section: "Company",
+    href: "/careers",
+    keywords: "jobs hiring roles work apply résumé",
+  },
+  {
+    title: "News & Events",
+    section: "Media",
+    href: "/news-events",
+    keywords: "press conferences launch timeline",
+  },
   {
     title: "About Irillic",
     section: "Company",

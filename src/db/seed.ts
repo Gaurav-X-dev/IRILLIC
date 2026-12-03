@@ -4,12 +4,14 @@ import * as dotenv from "dotenv";
 import bcrypt from "bcryptjs";
 import { ne } from "drizzle-orm";
 import { contentEntries, siteSettings, users } from "./schema";
+import * as schema from "./schema";
 import {
   APPLICATION_SEEDS,
   LEADER_SEEDS,
   RESOURCE_SEEDS,
 } from "./catalog-seed-data";
 import { BRANDING_FALLBACK } from "../lib/branding-defaults";
+import { installNewRoutes } from "./install-new-routes";
 import {
   ABOUT_CONTENT,
   CLINICAL_APPLICATIONS_PAGE_CONTENT,
@@ -31,7 +33,7 @@ import {
 
 dotenv.config({ path: ".env.local" });
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-const db = drizzle(pool);
+const db = drizzle(pool, { schema });
 
 const initialContent = [
   {
@@ -262,6 +264,7 @@ async function seed() {
       .insert(siteSettings)
       .values({ key, group: "general", value })
       .onConflictDoNothing();
+  await installNewRoutes(db);
   console.log(`Database seeded for ${email}.`);
 }
 

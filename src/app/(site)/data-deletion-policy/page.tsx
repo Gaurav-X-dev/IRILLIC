@@ -1,163 +1,129 @@
 import type { Metadata } from "next";
+import {
+  getNewRouteContent,
+  getNewRouteMetadata,
+} from "@/lib/new-route-content";
 
-export const metadata: Metadata = {
-  title: "User Data Deletion Policy | IRILLIC",
-  description:
-    "How to ask IRILLIC to delete your personal data, and what happens next.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getNewRouteMetadata("data-deletion-policy");
+}
 
 /**
  * Static legal reading page for IRILLIC's User Data Deletion Policy.
  * Inherits the global site Header, Footer, and Theme 1 tokens from (site)/layout.
  */
-export default function DataDeletionPolicyPage() {
+export default async function DataDeletionPolicyPage() {
+  const copy = await getNewRouteContent("data-deletion-policy");
   return (
     <main id="main">
       <section className="section" aria-labelledby="policy-title">
         <div className="wrap">
           <article className="policy-doc">
-            <span className="label">Legal</span>
+            <span className="label">{copy.policyIntro.label}</span>
             <h1 className="policy-doc__title" id="policy-title">
-              User Data Deletion Policy
+              {copy.policyIntro.title}
             </h1>
             <p className="policy-doc__updated">
-              Last updated: 12 December 2025
+              {copy.policyIntro.lastUpdated}
             </p>
 
             <div className="policy-doc__body">
-              <h2 id="purpose">1. Purpose</h2>
-              <p>
-                This User Data Deletion Policy outlines how IRILLIC Private
-                Limited (&ldquo;IRILLIC&rdquo;, &ldquo;we&rdquo;,
-                &ldquo;us&rdquo;) handles user requests to delete personal data
-                collected through our website, chatbot, demo request forms, or
-                CRM systems.
-              </p>
-              <p>
-                This policy complies with the Digital Personal Data Protection
-                Act (DPDP Act) 2023, IT Act 2000, and applicable data protection
-                standards.
-              </p>
+              <h2 id="purpose">{copy.policyPurpose.title}</h2>
+              <p>{copy.policyPurpose.text}</p>
+              <p>{copy.policyPurpose.text2}</p>
 
-              <h2 id="scope">2. Scope</h2>
-              <p>This Policy applies to:</p>
+              <h2 id="scope">{copy.policyScope.title}</h2>
+              <p>{copy.policyScope.text}</p>
               <ul>
-                <li>Website users</li>
-                <li>Chatbot interactions (non-AI chatbot)</li>
-                <li>Demo or enquiry submissions</li>
-                <li>
-                  Data stored in third-party systems such as Zoho CRM, SalesIQ,
-                  Desk
-                </li>
+                <li>{copy.policyScope.listItem}</li>
+                <li>{copy.policyScope.listItem2}</li>
+                <li>{copy.policyScope.listItem3}</li>
+                <li>{copy.policyScope.listItem4}</li>
               </ul>
-              <p>It covers personal data such as:</p>
+              <p>{copy.policyScope.text2}</p>
               <ul>
-                <li>Name</li>
-                <li>Email address</li>
-                <li>Phone number</li>
-                <li>Organisation details</li>
-                <li>Enquiry or demo request information</li>
+                <li>{copy.policyScope.listItem5}</li>
+                <li>{copy.policyScope.listItem6}</li>
+                <li>{copy.policyScope.listItem7}</li>
+                <li>{copy.policyScope.listItem8}</li>
+                <li>{copy.policyScope.listItem9}</li>
               </ul>
 
-              <h2 id="rights">3. User Rights to Data Deletion</h2>
-              <p>
-                Users have the right to request deletion of their personal
-                information at any time, including data processed through:
-              </p>
+              <h2 id="rights">{copy.policyRights.title}</h2>
+              <p>{copy.policyRights.text}</p>
               <ul>
-                <li>Website or chatbot lead forms</li>
-                <li>CRM lead entries</li>
-                <li>Email/SMS communication tools</li>
+                <li>{copy.policyRights.listItem}</li>
+                <li>{copy.policyRights.listItem2}</li>
+                <li>{copy.policyRights.listItem3}</li>
               </ul>
-              <p>Upon receiving a valid deletion request, IRILLIC will:</p>
+              <p>{copy.policyRights.text2}</p>
               <ol>
-                <li>Acknowledge the request</li>
-                <li>Verify the identity of the requester (if required)</li>
-                <li>Delete personal data from all relevant systems</li>
-                <li>Send confirmation once deletion is complete</li>
+                <li>{copy.policyRights.listItem4}</li>
+                <li>{copy.policyRights.listItem5}</li>
+                <li>{copy.policyRights.listItem6}</li>
+                <li>{copy.policyRights.listItem7}</li>
               </ol>
 
-              <h2 id="not-eligible">4. Data Not Eligible for Deletion</h2>
-              <p>Certain data may not be deleted if it is required for:</p>
+              <h2 id="not-eligible">{copy.policyNotEligible.title}</h2>
+              <p>{copy.policyNotEligible.text}</p>
               <ul>
-                <li>Legal compliance</li>
-                <li>Audit or regulatory obligations</li>
-                <li>Transactional or contractual records</li>
+                <li>{copy.policyNotEligible.listItem}</li>
+                <li>{copy.policyNotEligible.listItem2}</li>
+                <li>{copy.policyNotEligible.listItem3}</li>
               </ul>
-              <p>
-                In such cases, IRILLIC will inform the user of the reason the
-                request cannot be fulfilled.
-              </p>
+              <p>{copy.policyNotEligible.text2}</p>
 
-              <h2 id="procedure">5. Deletion Procedure</h2>
+              <h2 id="procedure">{copy.policyProcedure.title}</h2>
               <p>
-                Upon receiving a deletion request via email at{" "}
-                <a href="mailto:info@irillic.com">info@irillic.com</a>, IRILLIC
-                will:
+                {copy.policyProcedure.text}{" "}
+                <a href={copy.policyProcedure.href}>
+                  {copy.policyProcedure.linkLabel}
+                </a>
+                {copy.policyProcedure.text2}
               </p>
               <ul className="policy-doc__steps">
+                <li>{copy.policyProcedure.listItem}</li>
                 <li>
-                  Step 1: Identify all records associated with the requester
-                </li>
-                <li>
-                  Step 2: Remove user data from:
+                  {copy.policyProcedure.listItem2}
                   <ul>
-                    <li>Zoho CRM</li>
-                    <li>Zoho SalesIQ</li>
-                    <li>Zoho Desk</li>
-                    <li>Internal communication logs</li>
+                    <li>{copy.policyProcedure.listItem3}</li>
+                    <li>{copy.policyProcedure.listItem4}</li>
+                    <li>{copy.policyProcedure.listItem5}</li>
+                    <li>{copy.policyProcedure.listItem6}</li>
                   </ul>
                 </li>
-                <li>
-                  Step 3: Remove backups or anonymize data where applicable
-                </li>
-                <li>
-                  Step 4: Provide written confirmation within 7&ndash;21
-                  business days
-                </li>
+                <li>{copy.policyProcedure.listItem7}</li>
+                <li>{copy.policyProcedure.listItem8}</li>
               </ul>
 
-              <h2 id="retention">6. Retention Exceptions</h2>
-              <p>IRILLIC may retain limited information for:</p>
+              <h2 id="retention">{copy.policyRetention.title}</h2>
+              <p>{copy.policyRetention.text}</p>
               <ul>
-                <li>Legal obligations</li>
-                <li>Financial compliance</li>
-                <li>Fraud prevention</li>
-                <li>Security monitoring</li>
+                <li>{copy.policyRetention.listItem}</li>
+                <li>{copy.policyRetention.listItem2}</li>
+                <li>{copy.policyRetention.listItem3}</li>
+                <li>{copy.policyRetention.listItem4}</li>
               </ul>
-              <p>
-                Such retained data is securely stored and access-restricted.
-              </p>
+              <p>{copy.policyRetention.text2}</p>
 
-              <h2 id="third-party">7. Third-Party Systems</h2>
-              <p>
-                Where user data resides in third-party platforms (e.g., Zoho),
-                IRILLIC will trigger deletion as per those vendors&rsquo; data
-                removal APIs and compliance workflows.
-              </p>
-              <p>
-                All vendors used by IRILLIC adhere to strict confidentiality and
-                data protection agreements.
-              </p>
+              <h2 id="third-party">{copy.policyThirdParty.title}</h2>
+              <p>{copy.policyThirdParty.text}</p>
+              <p>{copy.policyThirdParty.text2}</p>
 
-              <h2 id="contact">8. Contact for Data Deletion</h2>
-              <p>To request deletion of your personal data, contact:</p>
+              <h2 id="contact">{copy.policyContact.title}</h2>
+              <p>{copy.policyContact.text}</p>
               <p>
-                Email:{" "}
-                <a href="mailto:info@irillic.com?subject=User%20Data%20Deletion%20Request%20%E2%80%93%20IRILLIC">
-                  info@irillic.com
+                {copy.policyContact.text2}{" "}
+                <a href={copy.policyContact.href}>
+                  {copy.policyContact.linkLabel}
                 </a>
                 <br />
-                Subject Line: &ldquo;User Data Deletion Request &ndash;
-                IRILLIC&rdquo;
+                {copy.policyContact.text3}
               </p>
 
-              <h2 id="updates">9. Policy Updates</h2>
-              <p>IRILLIC may update this policy periodically.</p>
-              <p>
-                Revised versions will be published with an updated effective
-                date.
-              </p>
+              <h2 id="updates">{copy.policyUpdates.title}</h2>
+              <p>{copy.policyUpdates.text}</p>
+              <p>{copy.policyUpdates.text2}</p>
             </div>
           </article>
         </div>

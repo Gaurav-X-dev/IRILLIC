@@ -1,0 +1,765 @@
+{
+  "careers": {
+    "title": "Careers",
+    "summary": "Careers at IRILLIC, part of Motherson Health & Medical. Apply for roles in sales, clinical applications, R&D (including software), operations and purchase in Bengaluru.",
+    "seo": {
+      "title": "Careers at IRILLIC",
+      "description": "Careers at IRILLIC, part of Motherson Health & Medical. Apply for roles in sales, clinical applications, R&D (including software), operations and purchase in Bengaluru."
+    },
+    "content": {
+      "hero": {
+        "label": "Careers at IRILLIC",
+        "title": "Build the imaging that helps surgeons see more",
+        "text": "IRILLIC designs and makes fluorescence and laparoscopic imaging systems in Bengaluru, as part of Motherson Health & Medical. If you want your work to reach operating rooms, we’d like to hear from you.",
+        "text2": "Head office in Bengaluru, with teams in the field across India",
+        "text3": "Part of Motherson Health & Medical",
+        "linkLabel": "Apply now",
+        "linkLabel2": "See current openings",
+        "image": "/images/careers/team-photo.jpg",
+        "imageAlt": "The IRILLIC team, about forty people, standing together on a rooftop on a sunny day",
+        "caption": "The IRILLIC team"
+      },
+      "benefits": {
+        "label": "Why IRILLIC",
+        "title": "Work that ends up in the operating room"
+      },
+      "openings": {
+        "label": "Opportunities across the group",
+        "title": "Openings at Motherson Health & Medical",
+        "text": "IRILLIC is part of Motherson Health & Medical. See the roles open across the group in India.",
+        "href": "https://healthandmedical.motherson.com/?p=1712",
+        "linkLabel": "View openings at Motherson Health & Medical",
+        "href2": "https://careers.motherson.com/en/jobs?country=India",
+        "linkLabel2": "See all openings on Motherson Careers",
+        "text2": "Listed on the Motherson Health & Medical careers page, December 2026."
+      },
+      "film": {
+        "label": "Our video",
+        "title": "Get to know IRILLIC",
+        "text": "A three-minute look at what we make and the surgeons who use it.",
+        "text2": "Plays with sound when you press play.",
+        "text3": "IRILLIC",
+        "text4": "Our video · 3 min",
+        "image": "https://i.vimeocdn.com/video/1948441704-b988d15cf690a32fd6f4dbfa553384d82de76f9a2b6c2cf7494bcd91bd5df9b7-d_1280x720?region=us",
+        "text5": "3:00",
+        "vimeoId": "1028309106"
+      },
+      "hiring": {
+        "label": "Teams we hire for",
+        "title": "Find your place in the team",
+        "linkLabel": "Apply for "
+      },
+      "application": {
+        "label": "Apply",
+        "title": "Send us your application",
+        "text": "A few details and your résumé are all we need. Our HR team reads every application.",
+        "text2": "Apply here",
+        "text3": "Choose the team you’re interested in and attach your résumé.",
+        "text4": "HR reviews it",
+        "text5": "We match your profile with current and upcoming roles.",
+        "text6": "We get in touch",
+        "text7": "If there’s a fit, we’ll call or email you to talk next steps.",
+        "heading": "Thank you, ",
+        "text8": "Your application has reached our HR team. If your profile fits a current or upcoming role, we’ll be in touch.",
+        "fieldLabel": "Full name",
+        "text12": "Please enter your name.",
+        "fieldLabel2": "Email",
+        "text13": "Please enter a valid email address.",
+        "fieldLabel3": "Mobile number",
+        "placeholder": "+91",
+        "text14": "Please enter a valid mobile number.",
+        "fieldLabel4": "Current city ",
+        "text15": "(optional)",
+        "fieldLabel5": "Area of interest",
+        "text16": "Choose a team",
+        "text17": "Please choose a team.",
+        "fieldLabel6": "Experience ",
+        "text18": "(optional)",
+        "text19": "Choose one",
+        "text20": "Résumé",
+        "text21": "Please attach your résumé as a PDF up to 5 MB.",
+        "uploadPrompt": "PDF, up to 5 MB. Drop it here or click to choose.",
+        "sendingLabel": "Sending…",
+        "submitLabel": "Submit application",
+        "submitError": "Could not submit your application right now. Please try again or email info@irillic.com.",
+        "text22": "I agree that IRILLIC and Motherson Health & Medical may keep my details and résumé to contact me about current and future roles. See our",
+        "href": "/privacy-policy",
+        "text23": "privacy policy",
+        "fieldLabel7": "Website",
+        "text24": "Takes about two minutes."
+      },
+      "reasons": [
+        {
+          "title": "Made in India",
+          "text": "Our optics, imaging and software are designed and built in Bengaluru, under an EN ISO 13485:2016 certified quality system.",
+          "icon": "Eye"
+        },
+        {
+          "title": "Close to surgeons",
+          "text": "Our teams work alongside surgeons and theatre staff, and see first-hand how IRILLIC imaging is used in surgery.",
+          "icon": "Monitor"
+        },
+        {
+          "title": "Part of Motherson",
+          "text": "As an enterprise of Motherson Health & Medical, we draw on the engineering and manufacturing depth of a global group.",
+          "icon": "Globe"
+        },
+        {
+          "title": "Keep learning",
+          "text": "Product and clinical training for every team member through IRILLIC Care, our learning portal.",
+          "icon": "GraduationCap"
+        }
+      ],
+      "teams": [
+        {
+          "key": "Sales",
+          "option": "Sales",
+          "text": "Bring IRILLIC imaging to hospitals and surgeons, and grow our network of partners.",
+          "icon": "TrendingUp"
+        },
+        {
+          "key": "Clinical Applications",
+          "option": "Clinical Applications",
+          "text": "Train surgeons and theatre teams, support cases and help build the clinical evidence.",
+          "icon": "FlaskConical"
+        },
+        {
+          "key": "R&D",
+          "option": "R&D (including software)",
+          "text": "Design the optics, electronics, imaging software and image processing behind our systems for open and minimally invasive surgery.",
+          "icon": "Cpu"
+        },
+        {
+          "key": "Operations",
+          "option": "Operations",
+          "text": "Manufacturing, quality, service and supply chain that keep every system running.",
+          "icon": "Settings"
+        },
+        {
+          "key": "Purchase",
+          "option": "Purchase",
+          "text": "Source components and partners, and look after the suppliers behind our products.",
+          "icon": "ShoppingCart"
+        }
+      ],
+      "experience": [
+        "Fresher",
+        "1–3 years",
+        "4–7 years",
+        "8–12 years",
+        "13+ years"
+      ]
+    }
+  },
+  "news-events": {
+    "title": "News & Events",
+    "summary": "IRILLIC in the news since 2017, from a Bengaluru start-up to India's first true 4K NIR laparoscopic imaging system, and the conferences where you can meet us.",
+    "seo": {
+      "title": "News & Events | IRILLIC",
+      "description": "IRILLIC in the news since 2017, from a Bengaluru start-up to India's first true 4K NIR laparoscopic imaging system, and the conferences where you can meet us."
+    },
+    "content": {
+      "hero": {
+        "label": "News & Events",
+        "title": "IRILLIC in the news",
+        "text": "From a start-up in Bengaluru to India’s first true 4K NIR laparoscopic imaging system: our story as the press has told it, and the conferences where surgeons have met us.",
+        "text2": "patents granted, in India and the USA",
+        "text3": "10+",
+        "text4": "news outlets carried the IRILLIC L.nm launch",
+        "linkLabel": "Read the news",
+        "linkLabel2": "See our participation"
+      },
+      "featured": {
+        "text": "Featured · November 2024",
+        "title": "IRILLIC L.nm: India’s first true 4K NIR laparoscopic imaging system",
+        "text2": "With L.nm, announced on 26 November 2024, IRILLIC took its fluorescence imaging from open surgery into minimally invasive surgery: True 4K resolution, ICG fluorescence overlay, AMVI (Advanced Micro Vascular Imaging) and IntelliQuant real-time fluorescence quantification, on a modular architecture that is easy to upgrade. Developed in India.",
+        "href": "https://www.prnewswire.com/in/news-releases/revolutionizing-mis-surgeries-with-lnm-irillic-introducing-indias-first-true-4k-nir-laparoscopic-imaging-system-302316176.html",
+        "linkLabel": "Read the launch story",
+        "href2": "/products/irillic-l-nm",
+        "text3": "About L.nm",
+        "text4": "Also carried by ANI, ThePrint, Business Today, India Today, Yahoo! Finance, Devdiscourse and Lokmat Times.",
+        "image": "/images/news-events/lnm-system.webp",
+        "imageAlt": "The IRILLIC L.nm system: control unit, light source, camera head and a 4K monitor showing a laparoscopic view",
+        "text5": "The Irillic L.nm system is India’s first indigenously developed True 4K NIR system.",
+        "href3": "https://www.thestatesman.com/supplements/miscellany/laparoscopic-diagnostic-surgery-device-which-promises-to-enhance-surgeons-colour-vision-1503367646.html",
+        "text6": "The Statesman",
+        "caption": ", on IRILLIC L.nm"
+      },
+      "timeline": {
+        "label": "In the news",
+        "title": "Our story, headline by headline",
+        "text": "Newest first. Each story opens on the publisher’s own site.",
+        "text2": "Milestone"
+      },
+      "participation": {
+        "label": "Participation",
+        "title": "Where surgeons have met IRILLIC",
+        "text": "Conferences, live-surgery workshops and webinars we’ve taken part in.",
+        "linkLabel": "All",
+        "linkLabel2": "See the LinkedIn post",
+        "heading": "Meet us at the next conference",
+        "text2": "Follow us on LinkedIn for our upcoming events. Media enquiries:",
+        "href": "mailto:info@irillic.com",
+        "linkLabel3": "info@irillic.com",
+        "href2": "https://www.linkedin.com/company/irillicindia/",
+        "linkLabel4": "Follow us on LinkedIn",
+        "href3": "https://www.youtube.com/@irillicindia",
+        "linkLabel5": "Subscribe on YouTube"
+      },
+      "stories": [
+        {
+          "type": "mile",
+          "when": "2026",
+          "title": "100+ installations",
+          "text": "More than a hundred IRILLIC systems installed.",
+          "icon": "grow",
+          "outlet": "",
+          "links": []
+        },
+        {
+          "type": "mile",
+          "when": "2025",
+          "title": "IRILLIC .nm certified by CE & ANVISA Brazil",
+          "text": "CE and ANVISA certification open Europe and Brazil to our fluorescence imaging system for open surgery.",
+          "icon": "badge",
+          "outlet": "",
+          "links": []
+        },
+        {
+          "type": "news",
+          "when": "December 2024",
+          "outlet": "The Statesman",
+          "title": "Laparoscopic diagnostic surgery device which promises to enhance surgeon’s colour vision",
+          "text": "The Statesman on IRILLIC L.nm, the path-breaking True 4K NIR laparoscopic imaging system: extensively evaluated in clinical use, and already approved by India’s CDSCO. Sachin Nene, CEO of Motherson Health & Medical, explains the fluorescence technology behind it.",
+          "links": [
+            {
+              "label": "Read on The Statesman",
+              "href": "https://www.thestatesman.com/supplements/miscellany/laparoscopic-diagnostic-surgery-device-which-promises-to-enhance-surgeons-colour-vision-1503367646.html"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "news",
+          "when": "26 November 2024",
+          "outlet": "PR Newswire · ANI",
+          "title": "Revolutionizing MIS Surgeries with L.nm: Irillic Introducing India’s First True 4K NIR Laparoscopic Imaging System",
+          "text": "The L.nm launch: True 4K resolution, ICG fluorescence overlay, AMVI, IntelliQuant real-time quantification and a modular design that is easy to upgrade, all developed in India.",
+          "links": [
+            {
+              "label": "PR Newswire",
+              "href": "https://www.prnewswire.com/in/news-releases/revolutionizing-mis-surgeries-with-lnm-irillic-introducing-indias-first-true-4k-nir-laparoscopic-imaging-system-302316176.html"
+            },
+            {
+              "label": "ThePrint",
+              "href": "https://theprint.in/ani-press-releases/revolutionizing-mis-surgeries-with-l-nm-irillic-introducing-indias-first-true-4k-nir-laparoscopic-imaging-system/2374237/"
+            },
+            {
+              "label": "Devdiscourse",
+              "href": "https://www.devdiscourse.com/article/technology/3171149-irillic-unveils-indias-first-true-4k-nir-laparoscopic-system"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "mile",
+          "when": "27 April 2024",
+          "title": "Acquisition by Motherson",
+          "text": "Samvardhana Motherson International completes its acquisition of a 73.05% stake, and IRILLIC joins the Motherson Health & Medical family.",
+          "icon": "link",
+          "links": [
+            {
+              "label": "Motherson filing",
+              "href": "https://www.motherson.com/storage/Corporate%20Announcements/FY2024-25/Disclosure_Irillic.pdf"
+            }
+          ],
+          "outlet": ""
+        },
+        {
+          "type": "news",
+          "when": "October 2023",
+          "outlet": "Mobility Outlook",
+          "title": "Motherson Strengthens Non-Automotive Businesses with Acquisitions",
+          "text": "Motherson announces it will acquire IRILLIC, the Indian company that designs, develops, makes and distributes real-time fluorescence imaging and 4K laparoscopy systems, with two patents granted in India and the USA and products in use at major corporate, government and private hospitals.",
+          "links": [
+            {
+              "label": "Mobility Outlook",
+              "href": "https://www.mobilityoutlook.com/news/motherson-strengthens-non-automotive-businesses-with-acquisitions/"
+            },
+            {
+              "label": "Autocar Pro",
+              "href": "https://www.autocarpro.in/news/motherson-signs-a-series-of-acquisitions-in-aerospace-health-and-medical-businesses--117426"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "mile",
+          "when": "2023",
+          "title": "50+ installations",
+          "text": "IRILLIC systems pass fifty installations.",
+          "icon": "grow",
+          "outlet": "",
+          "links": []
+        },
+        {
+          "type": "news",
+          "when": "27 July 2022",
+          "outlet": "BioSpectrum India",
+          "title": "Goitre patient treated using Made in India Near-Infrared Imaging tech",
+          "text": "At CK Birla Hospital, near-infrared imaging made by Bengaluru-based IRILLIC helped surgeons find and preserve the parathyroid glands while removing a large goitre.",
+          "links": [
+            {
+              "label": "Read on BioSpectrum",
+              "href": "https://www.biospectrumindia.com/article/pdf/21711"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "news",
+          "when": "August 2020",
+          "outlet": "CIO TechOutlook",
+          "title": "Irillic: Delivering World Class and Affordable Fluorescence Imaging Systems",
+          "text": "A profile of IRILLIC .nm for open surgery: hand-held, set up in under three minutes, and showing blood and lymph flow in real time with ICG, with no radioactive isotopes needed.",
+          "links": [
+            {
+              "label": "Read on CIO TechOutlook",
+              "href": "https://www.ciotechoutlook.com/industry/healthcare/vendor/2020/irillic"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "news",
+          "when": "January 2020",
+          "outlet": "YourStory",
+          "title": "15 Indian startups working in AI, IoT, and EV space showcased to Helsinki Business Hub and startup leaders",
+          "text": "IRILLIC .nm is one of 15 Indian start-ups chosen to present to a jury of investors and ecosystem leaders, with the chance to find customers in Nordic and EU markets.",
+          "links": [
+            {
+              "label": "Read on YourStory",
+              "href": "https://yourstory.com/2020/01/indian-startups-ai-iot-ev-helsinki-business-hub"
+            }
+          ],
+          "icon": "spark"
+        },
+        {
+          "type": "mile",
+          "when": "2019",
+          "title": "Launch of IRILLIC .nm",
+          "text": "India’s first real-time ICG fluorescence imaging technology reaches operating rooms, showing blood perfusion and lymphatics as surgeons work.",
+          "icon": "eye",
+          "outlet": "",
+          "links": []
+        },
+        {
+          "type": "mile",
+          "when": "2017",
+          "title": "Inception of IRILLIC",
+          "text": "IRILLIC begins, with a vision of a world where every surgical procedure is empowered by precision and clarity.",
+          "icon": "spark",
+          "outlet": "",
+          "links": []
+        }
+      ],
+      "events": [
+        {
+          "year": 2026,
+          "mon": "Apr",
+          "name": "ARIS 2026",
+          "text": "We were proud to be part of ARIS 2026.",
+          "tags": ["Conference"],
+          "full": "",
+          "where": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2026,
+          "mon": "Apr",
+          "name": "OBSCG 2026",
+          "tags": ["Conference"],
+          "full": "",
+          "where": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2026,
+          "mon": "Apr",
+          "name": "JAKASICON 2026",
+          "tags": ["Conference"],
+          "full": "",
+          "where": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2025,
+          "mon": "Apr",
+          "name": "DFSI Mid-Term Conference",
+          "full": "4–6 April",
+          "where": "Chennai",
+          "text": "We showcased IRILLIC .nm for real-time blood-flow visualisation in diabetic foot management.",
+          "tags": [".nm", "Diabetic foot"],
+          "linkedInUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7313070404745474048/"
+        },
+        {
+          "year": 2025,
+          "mon": "Mar",
+          "name": "AWR DI Surge 2025",
+          "full": "6–8 March",
+          "where": "Chennai",
+          "text": "IRILLIC L.nm, India’s first True 4K NIR/ICG laparoscopic system, in the Live Surgery Workshop.",
+          "tags": ["L.nm", "Live surgery"],
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2025,
+          "mon": "Mar",
+          "name": "Webinar: Role of Fluorescence Imaging in Breast Reconstruction",
+          "full": "With Dr Ashutosh Mishra, Associate Professor, Surgical Oncology, AIIMS New Delhi",
+          "where": "Online",
+          "text": "Chest wall perforator flaps, SLNB in breast surgery, nipple-areola sparing mastectomy, and autologous and implant-based reconstruction.",
+          "tags": ["Webinar", "Breast"],
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2025,
+          "mon": "Jan",
+          "name": "Arab Health 2025",
+          "full": "27–30 January · Booth OS.A50",
+          "where": "Dubai World Trade Centre",
+          "text": "Our fluorescence imaging for open and minimally invasive surgery. Thank you to everyone who visited our booth!",
+          "tags": ["International"],
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "Dec",
+          "name": "ASICON 2024",
+          "full": "84th Annual Conference of the Association of Surgeons of India",
+          "tags": ["Conference"],
+          "where": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "Nov",
+          "name": "PUNSURGICON 2024",
+          "where": "Amritsar",
+          "tags": ["Conference"],
+          "full": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "Nov",
+          "name": "MinimallyInvasive360° Workshop",
+          "where": "Nagpur",
+          "tags": ["Workshop"],
+          "full": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "Nov",
+          "name": "Unveiling IRILLIC L.nm",
+          "text": "India’s first True 4K NIR laparoscopic imaging system, unveiled with surgeons including Prof. Dr Subhash Khanna, Prof. Dr Barry Salky and Prof. Dr Eduardo Targarona.",
+          "tags": ["L.nm", "Launch"],
+          "full": "",
+          "where": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "",
+          "name": "WCES & IAGES Congress",
+          "full": "20th WCES and 22nd Annual Congress of IAGES",
+          "where": "Biswa Bangla Convention Centre, Kolkata",
+          "text": "Leading the way in fluorescence imaging in India, with a live surgery workshop in Hall 7 on 23 October.",
+          "tags": ["Live surgery"],
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "",
+          "name": "CPHI South East Asia",
+          "where": "Bangkok",
+          "tags": ["International"],
+          "full": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "",
+          "name": "NATCON 2024",
+          "full": "Emerge, Evolve, Excel",
+          "where": "Bengaluru",
+          "tags": ["Conference"],
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "",
+          "name": "APSICON",
+          "where": "Coimbatore",
+          "tags": ["Conference"],
+          "full": "",
+          "text": "",
+          "linkedInUrl": ""
+        },
+        {
+          "year": 2024,
+          "mon": "Aug",
+          "name": "BRASCON 2024",
+          "full": "12th Breast Reconstructive and Aesthetic Surgery Conference",
+          "where": "Patna",
+          "tags": ["Breast"],
+          "text": "",
+          "linkedInUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7225836366599741440/"
+        },
+        {
+          "year": 2024,
+          "mon": "Aug",
+          "name": "ABSICON 2024",
+          "full": "2–4 August",
+          "where": "Lucknow",
+          "text": "IRILLIC .nm for sentinel lymph node biopsy.",
+          "tags": [".nm", "SLNB"],
+          "linkedInUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7225036124879011840/"
+        },
+        {
+          "year": 2024,
+          "mon": "Jun",
+          "name": "ISTS Annual Conference",
+          "full": "Indian Society of Thyroid Surgeons",
+          "tags": ["Thyroid"],
+          "where": "",
+          "text": "",
+          "linkedInUrl": ""
+        }
+      ]
+    }
+  },
+  "privacy-policy": {
+    "title": "Privacy Policy",
+    "summary": "How IRILLIC Private Limited handles information when you interact with our website, chatbot, or services.",
+    "seo": {
+      "title": "Privacy Policy | IRILLIC",
+      "description": "How IRILLIC Private Limited handles information when you interact with our website, chatbot, or services."
+    },
+    "content": {
+      "policyIntro": {
+        "label": "Legal",
+        "title": "Privacy Policy",
+        "lastUpdated": "Last updated: 12 December 2025",
+        "text": "IRILLIC Private Limited (“IRILLIC”, “we”, “our”, “us”) is committed to protecting your privacy.",
+        "text2": "This Privacy Policy explains how we process information when you interact with our website, chatbot, or services."
+      },
+      "policyScope": {
+        "title": "1. Scope of This Policy",
+        "text": "This Privacy Policy applies to users visiting our website or interacting with our chatbot.",
+        "text2": "We do not store, save, retain, or maintain any personal or non-personal data from user interactions.",
+        "text3": "All information shared via the chatbot is processed in real time solely for delivering responses."
+      },
+      "policyNotStored": {
+        "title": "2. Information We Do Not Store",
+        "text": "IRILLIC Private Limited does NOT store:",
+        "listItem": "Personal data such as name, phone number, email, organisation, designation, or location.",
+        "listItem2": "Chatbot conversation logs.",
+        "listItem3": "Cookies, device identifiers, IP addresses, or usage analytics.",
+        "listItem4": "Any sensitive personal information, including medical or health-related information.",
+        "text2": "Any data temporarily processed is used only for generating instant responses and is not retained on our servers."
+      },
+      "policyPurpose": {
+        "title": "3. Purpose of Processing",
+        "text": "Since we do not store any information, we only use real-time inputs for:",
+        "listItem": "Responding to user queries",
+        "listItem2": "Providing product information",
+        "listItem3": "Assisting with navigation of our services"
+      },
+      "policySharing": {
+        "title": "4. Third-Party Sharing",
+        "text": "We do not store or share any user data with third-party vendors, internal departments, or external agencies."
+      },
+      "policyCookies": {
+        "title": "5. Cookies & Tracking Technologies",
+        "text": "Our website and chatbot do not use cookies or tracking technologies for collecting or storing user information."
+      },
+      "policyRetention": {
+        "title": "6. Data Retention",
+        "text": "There is no data retention. All information entered by users is processed in real time and immediately discarded."
+      },
+      "policySecurity": {
+        "title": "7. Data Security",
+        "text": "Even though we do not store data, secure communication protocols such as HTTPS/SSL are used."
+      },
+      "policyRights": {
+        "title": "8. User Rights",
+        "text": "Since no personal data is stored, users do not need to request access, correction, deletion, or withdrawal of consent."
+      },
+      "policyChildren": {
+        "title": "9. Children’s Privacy",
+        "text": "Our services are not intended for users under 18."
+      },
+      "policyChanges": {
+        "title": "10. Changes to This Policy",
+        "text": "We may update this Privacy Policy periodically."
+      },
+      "policyContact": {
+        "title": "11. Contact Us",
+        "text": "IRILLIC Private Limited",
+        "text2": "3rd Floor, Kalyani Neptune, Doraisanipalya, Bilekahalli, Begur Hobli,",
+        "text3": "Bannerghatta Road, Bangalore – 560076, India",
+        "text4": "Email: ",
+        "href": "mailto:info@irillic.com",
+        "linkLabel": "info@irillic.com",
+        "text5": "| Phone: ",
+        "href2": "tel:+917624973228"
+      }
+    }
+  },
+  "terms-and-conditions": {
+    "title": "Terms & Conditions",
+    "summary": "Terms of Use and Terms of Service for accessing IRILLIC's website and services.",
+    "seo": {
+      "title": "Terms & Conditions | IRILLIC",
+      "description": "Terms of Use and Terms of Service for accessing IRILLIC's website and services."
+    },
+    "content": {
+      "policyIntro": {
+        "label": "Legal",
+        "title": "Terms of Use / Terms of Service",
+        "lastUpdated": "Last updated: 12 December 2025"
+      },
+      "policyAcceptance": {
+        "title": "1. Acceptance of Terms",
+        "text": "By accessing this website, you agree to these Terms of Use."
+      },
+      "policyRestrictions": {
+        "title": "2. Use Restrictions",
+        "text": "Users may not:",
+        "listItem": "Misuse content or attempt unauthorized access.",
+        "listItem2": "Copy, distribute, or reproduce material without permission."
+      },
+      "policyIp": {
+        "title": "3. Intellectual Property",
+        "text": "All content belongs to IRILLIC and may not be reused without consent."
+      },
+      "policyThirdParty": {
+        "title": "4. Third-Party Integrations",
+        "text": "The website may use Zoho or other platforms for communication, lead collection, or chatbot functionality."
+      },
+      "policyTermination": {
+        "title": "5. Termination",
+        "text": "IRILLIC may restrict access for policy violations."
+      },
+      "policyLaw": {
+        "title": "6. Governing Law",
+        "text": "These terms are governed under Indian law."
+      }
+    }
+  },
+  "data-deletion-policy": {
+    "title": "User Data Deletion Policy",
+    "summary": "How to ask IRILLIC to delete your personal data, and what happens next.",
+    "seo": {
+      "title": "User Data Deletion Policy | IRILLIC",
+      "description": "How to ask IRILLIC to delete your personal data, and what happens next."
+    },
+    "content": {
+      "policyIntro": {
+        "label": "Legal",
+        "title": "User Data Deletion Policy",
+        "lastUpdated": "Last updated: 12 December 2025"
+      },
+      "policyPurpose": {
+        "title": "1. Purpose",
+        "text": "This User Data Deletion Policy outlines how IRILLIC Private Limited (“IRILLIC”, “we”, “us”) handles user requests to delete personal data collected through our website, chatbot, demo request forms, or CRM systems.",
+        "text2": "This policy complies with the Digital Personal Data Protection Act (DPDP Act) 2023, IT Act 2000, and applicable data protection standards."
+      },
+      "policyScope": {
+        "title": "2. Scope",
+        "text": "This Policy applies to:",
+        "listItem": "Website users",
+        "listItem2": "Chatbot interactions (non-AI chatbot)",
+        "listItem3": "Demo or enquiry submissions",
+        "listItem4": "Data stored in third-party systems such as Zoho CRM, SalesIQ, Desk",
+        "text2": "It covers personal data such as:",
+        "listItem5": "Name",
+        "listItem6": "Email address",
+        "listItem7": "Phone number",
+        "listItem8": "Organisation details",
+        "listItem9": "Enquiry or demo request information"
+      },
+      "policyRights": {
+        "title": "3. User Rights to Data Deletion",
+        "text": "Users have the right to request deletion of their personal information at any time, including data processed through:",
+        "listItem": "Website or chatbot lead forms",
+        "listItem2": "CRM lead entries",
+        "listItem3": "Email/SMS communication tools",
+        "text2": "Upon receiving a valid deletion request, IRILLIC will:",
+        "listItem4": "Acknowledge the request",
+        "listItem5": "Verify the identity of the requester (if required)",
+        "listItem6": "Delete personal data from all relevant systems",
+        "listItem7": "Send confirmation once deletion is complete"
+      },
+      "policyNotEligible": {
+        "title": "4. Data Not Eligible for Deletion",
+        "text": "Certain data may not be deleted if it is required for:",
+        "listItem": "Legal compliance",
+        "listItem2": "Audit or regulatory obligations",
+        "listItem3": "Transactional or contractual records",
+        "text2": "In such cases, IRILLIC will inform the user of the reason the request cannot be fulfilled."
+      },
+      "policyProcedure": {
+        "title": "5. Deletion Procedure",
+        "text": "Upon receiving a deletion request via email at",
+        "href": "mailto:info@irillic.com",
+        "linkLabel": "info@irillic.com",
+        "text2": ", IRILLIC will:",
+        "listItem": "Step 1: Identify all records associated with the requester",
+        "listItem2": "Step 2: Remove user data from:",
+        "listItem3": "Zoho CRM",
+        "listItem4": "Zoho SalesIQ",
+        "listItem5": "Zoho Desk",
+        "listItem6": "Internal communication logs",
+        "listItem7": "Step 3: Remove backups or anonymize data where applicable",
+        "listItem8": "Step 4: Provide written confirmation within 7–21 business days"
+      },
+      "policyRetention": {
+        "title": "6. Retention Exceptions",
+        "text": "IRILLIC may retain limited information for:",
+        "listItem": "Legal obligations",
+        "listItem2": "Financial compliance",
+        "listItem3": "Fraud prevention",
+        "listItem4": "Security monitoring",
+        "text2": "Such retained data is securely stored and access-restricted."
+      },
+      "policyThirdParty": {
+        "title": "7. Third-Party Systems",
+        "text": "Where user data resides in third-party platforms (e.g., Zoho), IRILLIC will trigger deletion as per those vendors’ data removal APIs and compliance workflows.",
+        "text2": "All vendors used by IRILLIC adhere to strict confidentiality and data protection agreements."
+      },
+      "policyContact": {
+        "title": "8. Contact for Data Deletion",
+        "text": "To request deletion of your personal data, contact:",
+        "text2": "Email:",
+        "href": "mailto:info@irillic.com?subject=User%20Data%20Deletion%20Request%20%E2%80%93%20IRILLIC",
+        "linkLabel": "info@irillic.com",
+        "text3": "Subject Line: “User Data Deletion Request – IRILLIC”"
+      },
+      "policyUpdates": {
+        "title": "9. Policy Updates",
+        "text": "IRILLIC may update this policy periodically.",
+        "text2": "Revised versions will be published with an updated effective date."
+      }
+    }
+  }
+}

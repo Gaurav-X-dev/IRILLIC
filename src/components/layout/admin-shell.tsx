@@ -98,6 +98,8 @@ const sections: AdminNavSection[] = [
         icon: PanelTop,
         adminOnly: true,
       },
+      { label: "Careers page", href: "/dashboard/page-careers", icon: Building2 },
+      { label: "News & Events page", href: "/dashboard/page-news-events", icon: BookOpenText },
       { label: "All website pages", href: "/dashboard/pages", icon: Layers },
     ],
   },

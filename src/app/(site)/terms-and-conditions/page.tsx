@@ -1,59 +1,54 @@
 import type { Metadata } from "next";
+import {
+  getNewRouteContent,
+  getNewRouteMetadata,
+} from "@/lib/new-route-content";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | IRILLIC",
-  description:
-    "Terms of Use and Terms of Service for accessing IRILLIC's website and services.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getNewRouteMetadata("terms-and-conditions");
+}
 
 /**
  * Static legal reading page for IRILLIC's Terms & Conditions.
  * Inherits the global site Header, Footer, and .policy-doc styling.
  */
-export default function TermsAndConditionsPage() {
+export default async function TermsAndConditionsPage() {
+  const copy = await getNewRouteContent("terms-and-conditions");
   return (
     <main id="main">
       <section className="section" aria-labelledby="policy-title">
         <div className="wrap">
           <article className="policy-doc">
-            <span className="label">Legal</span>
+            <span className="label">{copy.policyIntro.label}</span>
             <h1 className="policy-doc__title" id="policy-title">
-              Terms of Use / Terms of Service
+              {copy.policyIntro.title}
             </h1>
             <p className="policy-doc__updated">
-              Last updated: 12 December 2025
+              {copy.policyIntro.lastUpdated}
             </p>
 
             <div className="policy-doc__body">
-              <h2 id="acceptance">1. Acceptance of Terms</h2>
-              <p>
-                By accessing this website, you agree to these Terms of Use.
-              </p>
+              <h2 id="acceptance">{copy.policyAcceptance.title}</h2>
+              <p>{copy.policyAcceptance.text}</p>
 
-              <h2 id="restrictions">2. Use Restrictions</h2>
-              <p>Users may not:</p>
+              <h2 id="restrictions">{copy.policyRestrictions.title}</h2>
+              <p>{copy.policyRestrictions.text}</p>
               <ul>
-                <li>Misuse content or attempt unauthorized access.</li>
-                <li>Copy, distribute, or reproduce material without permission.</li>
+                <li>{copy.policyRestrictions.listItem}</li>
+                <li>{copy.policyRestrictions.listItem2}</li>
               </ul>
 
-              <h2 id="ip">3. Intellectual Property</h2>
-              <p>
-                All content belongs to IRILLIC and may not be reused without
-                consent.
-              </p>
+              <h2 id="ip">{copy.policyIp.title}</h2>
+              <p>{copy.policyIp.text}</p>
 
-              <h2 id="third-party">4. Third-Party Integrations</h2>
-              <p>
-                The website may use Zoho or other platforms for communication,
-                lead collection, or chatbot functionality.
-              </p>
+              <h2 id="third-party">{copy.policyThirdParty.title}</h2>
+              <p>{copy.policyThirdParty.text}</p>
 
-              <h2 id="termination">5. Termination</h2>
-              <p>IRILLIC may restrict access for policy violations.</p>
+              <h2 id="termination">{copy.policyTermination.title}</h2>
+              <p>{copy.policyTermination.text}</p>
 
-              <h2 id="law">6. Governing Law</h2>
-              <p>These terms are governed under Indian law.</p>
+              <h2 id="law">{copy.policyLaw.title}</h2>
+              <p>{copy.policyLaw.text}</p>
             </div>
           </article>
         </div>
