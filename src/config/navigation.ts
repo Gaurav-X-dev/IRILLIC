@@ -53,7 +53,7 @@ export const MEGA_MENU: MegaSection[] = [
           { label: "Quality & Certifications", href: "/about-us#quality" },
           { label: "Make in India", href: "/about-us#quality" },
           { label: "Contact Us", href: "/contact" },
-          { label: "Careers", href: EXTERNAL.careers, external: true },
+          { label: "Careers", href: "/careers" },
         ],
       },
     ],
@@ -212,7 +212,7 @@ export const MEGA_MENU: MegaSection[] = [
     heading: "News, literature and group updates",
     intro:
       "Press releases, media resources and product literature, plus investor information through the Motherson Group.",
-    cta: { label: "Media centre", href: "/#media" },
+    cta: { label: "Media centre", href: "/news-events" },
     columns: [
       {
         title: "Media",
@@ -422,7 +422,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "Leadership", href: "/about-us#leadership" },
       { label: "Quality & Certifications", href: "/about-us#quality" },
       { label: "Sustainability & ESG", href: "/#media" },
-      { label: "Careers", href: EXTERNAL.careers, external: true },
+      { label: "Careers", href: "/careers" },
     ],
   },
   {
@@ -446,10 +446,10 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
 ];
 
 export const LEGAL_LINKS: NavLink[] = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Cookie Policy", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Data Deletion Policy", href: "#" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Cookie Policy", href: "/privacy-policy#cookies" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Data Deletion Policy", href: "/data-deletion-policy" },
 ];
 
 export const CONTACT = {

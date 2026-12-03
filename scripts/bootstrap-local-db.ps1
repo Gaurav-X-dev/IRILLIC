@@ -12,11 +12,22 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $localRoot = Join-Path $projectRoot ".local-postgres"
 $dataDir = Join-Path $localRoot "data"
 $envFile = Join-Path $projectRoot ".env.local"
-$pgBin = "C:\Program Files\PostgreSQL\16\bin"
+$pgBin = $null
+$pgDirs = Get-ChildItem "C:\Program Files\PostgreSQL" -Directory -ErrorAction SilentlyContinue | Sort-Object { try { [int]$_.Name } catch { 0 } } -Descending
+foreach ($dir in $pgDirs) {
+  $candidate = Join-Path $dir.FullName "bin"
+  if (Test-Path -LiteralPath (Join-Path $candidate "initdb.exe")) {
+    $pgBin = $candidate
+    break
+  }
+}
+if (-not $pgBin -and ($cmd = Get-Command "initdb.exe" -ErrorAction SilentlyContinue)) {
+  $pgBin = Split-Path -Parent $cmd.Source
+}
+if (-not $pgBin) { throw "PostgreSQL binaries (initdb.exe) not found in 'C:\Program Files\PostgreSQL' or PATH." }
 $initDb = Join-Path $pgBin "initdb.exe"
 $psql = Join-Path $pgBin "psql.exe"
 $createdb = Join-Path $pgBin "createdb.exe"
-if (-not (Test-Path -LiteralPath $initDb)) { throw "PostgreSQL 16 is not installed at $pgBin" }
 New-Item -ItemType Directory -Path $localRoot -Force | Out-Null
 $clusterExists = Test-Path -LiteralPath (Join-Path $dataDir "PG_VERSION")
 
@@ -47,7 +58,7 @@ if (-not $clusterExists) {
 & (Join-Path $PSScriptRoot "start-local-db.ps1")
 $env:PGPASSWORD = $dbPassword
 $databaseExists = & $psql -h 127.0.0.1 -p 5433 -U irillic_app -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='irillic'"
-if ($databaseExists.Trim() -ne "1") {
+if (-not $databaseExists -or "$databaseExists".Trim() -ne "1") {
   & $createdb -h 127.0.0.1 -p 5433 -U irillic_app -O irillic_app irillic
   if ($LASTEXITCODE -ne 0) { throw "IRILLIC database creation failed." }
 }
