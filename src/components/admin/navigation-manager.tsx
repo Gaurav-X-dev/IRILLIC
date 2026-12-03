@@ -48,16 +48,49 @@ export function NavigationManager({
     setMenus(copy);
     setSelected(target);
   }
+
+  function addTab() {
+    let number = menus.length + 1;
+    while (menus.some((item) => item.key === `tab-${number}`)) number += 1;
+    setMenus([
+      ...menus,
+      {
+        key: `tab-${number}`,
+        label: "",
+        mode: "link",
+        heading: "",
+        intro: "",
+        cta: { label: "", href: "" },
+        columns: [
+          { title: "", links: [] },
+          { title: "", links: [] },
+        ],
+        feature: { image: "", href: "", label: "", title: "", cta: "" },
+        downloadsLabel: "",
+        match: [],
+      },
+    ]);
+    setSelected(menus.length);
+    setNotice("");
+  }
   /**
    * The asterisks in this builder promise the tab cannot be saved half
    * finished, so the empty one is named before the request is made — the
    * server would otherwise accept a blank label and hide the tab on the site.
    */
   function missingRequired(): string | null {
+    const keys = new Set<string>();
     for (const [index, item] of menus.entries()) {
       const where = `tab ${index + 1}`;
       if (!item.label.trim()) return `Tab label is required on ${where}.`;
       if (!item.key.trim()) return `Unique key is required on ${where}.`;
+      if (keys.has(item.key)) return `Unique key is already used on ${where}.`;
+      keys.add(item.key);
+      if (item.mode === "link") {
+        if (!item.cta.href.trim())
+          return `Destination URL is required on ${where}.`;
+        continue;
+      }
       if (!item.heading.trim()) return `Heading is required on ${where}.`;
       if (!item.cta.label.trim())
         return `Button label is required on ${where}.`;
@@ -115,6 +148,14 @@ export function NavigationManager({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={addTab}
+            disabled={busy}
+            className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs font-semibold text-ad-accent ring-1 ring-ad-line hover:bg-ad-accent-soft disabled:opacity-50"
+          >
+            <Plus size={14} aria-hidden="true" /> Add tab
+          </button>
           <Link
             href="/"
             target="_blank"
@@ -158,8 +199,8 @@ export function NavigationManager({
             ))}
           </div>
           <p className="mt-5 rounded-xl bg-blue-50 p-3 text-[10px] leading-5 text-blue-800">
-            First create its destination under <b>Website pages</b>, then use
-            that page URL here.
+            Use an existing page URL, such as <b>/careers</b>, to link a new
+            tab.
           </p>
         </aside>
         <main className="p-4 sm:p-6">
@@ -170,7 +211,9 @@ export function NavigationManager({
                   <p className="text-[10px] font-bold uppercase tracking-wider text-red-600">
                     Editing tab {selected + 1}
                   </p>
-                  <h3 className="text-xl font-semibold">{menu.label}</h3>
+                  <h3 className="text-xl font-semibold">
+                    {menu.label || "New tab"}
+                  </h3>
                 </div>
                 <div className="flex gap-2">
                   <Btn disabled={selected === 0} onClick={() => move(-1)}>
@@ -201,152 +244,193 @@ export function NavigationManager({
                     value={menu.key}
                     set={(key) => update({ key: slug(key) })}
                   />
-                  <Field
-                    label="Active page route"
-                    value={menu.match[0] ?? ""}
-                    set={(v) => update({ match: v ? [v] : [] })}
-                    placeholder="/technologies"
-                  />
-                  <Field
-                    label="Download strip label"
-                    value={menu.downloadsLabel}
-                    set={(downloadsLabel) => update({ downloadsLabel })}
-                  />
+                  <label>
+                    <span className="mb-1.5 block text-[11px] font-semibold text-ad-muted">
+                      Tab type
+                    </span>
+                    <select
+                      value={menu.mode ?? "mega"}
+                      onChange={(event) =>
+                        update({
+                          mode: event.target.value === "link" ? "link" : "mega",
+                        })
+                      }
+                      className="h-10 w-full rounded-lg px-3 text-xs ring-1 ring-ad-line outline-none focus:border-ad-accent"
+                    >
+                      <option value="link">Direct link</option>
+                      <option value="mega">Mega menu</option>
+                    </select>
+                  </label>
+                  {menu.mode === "link" ? (
+                    <Field
+                      label="Destination URL"
+                      required
+                      value={menu.cta.href}
+                      set={(href) => update({ cta: { ...menu.cta, href } })}
+                      placeholder="/careers"
+                    />
+                  ) : (
+                    <>
+                      <Field
+                        label="Active page route"
+                        value={menu.match[0] ?? ""}
+                        set={(v) =>
+                          update({
+                            match: v
+                              ? [v, ...menu.match.slice(1)]
+                              : menu.match.slice(1),
+                          })
+                        }
+                        placeholder="/technologies"
+                      />
+                      <Field
+                        label="Download strip label"
+                        value={menu.downloadsLabel}
+                        set={(downloadsLabel) => update({ downloadsLabel })}
+                      />
+                    </>
+                  )}
                 </Grid>
               </Box>
-              <Box
-                title="Dropdown introduction"
-                help="Large left block visible when the tab opens."
-              >
-                <Field
-                  label="Heading"
-                  required
-                  value={menu.heading}
-                  set={(heading) => update({ heading })}
-                />
-                <Area
-                  label="Description"
-                  value={menu.intro}
-                  set={(intro) => update({ intro })}
-                />
-                <Grid>
-                  <Field
-                    label="Button label"
-                    required
-                    value={menu.cta.label}
-                    set={(label) => update({ cta: { ...menu.cta, label } })}
-                  />
-                  <Field
-                    label="Button URL"
-                    required
-                    value={menu.cta.href}
-                    set={(href) => update({ cta: { ...menu.cta, href } })}
-                  />
-                </Grid>
-              </Box>
-              <div className="grid gap-5 xl:grid-cols-2">
-                {menu.columns.map((col, c) => (
+              {menu.mode !== "link" && (
+                <>
                   <Box
-                    key={c}
-                    title={`Dropdown column ${c + 1}`}
-                    help="Links shown in this column."
+                    title="Dropdown introduction"
+                    help="Large left block visible when the tab opens."
                   >
                     <Field
-                      label="Column heading"
+                      label="Heading"
                       required
-                      value={col.title}
-                      set={(title) => column(c as 0 | 1, { title })}
+                      value={menu.heading}
+                      set={(heading) => update({ heading })}
                     />
-                    {col.links.map((ln, i) => (
-                      <div
-                        key={i}
-                        className="grid gap-2 rounded-xl bg-ad-sunken p-3 sm:grid-cols-[1fr_1fr_auto]"
+                    <Area
+                      label="Description"
+                      value={menu.intro}
+                      set={(intro) => update({ intro })}
+                    />
+                    <Grid>
+                      <Field
+                        label="Button label"
+                        required
+                        value={menu.cta.label}
+                        set={(label) => update({ cta: { ...menu.cta, label } })}
+                      />
+                      <Field
+                        label="Button URL"
+                        required
+                        value={menu.cta.href}
+                        set={(href) => update({ cta: { ...menu.cta, href } })}
+                      />
+                    </Grid>
+                  </Box>
+                  <div className="grid gap-5 xl:grid-cols-2">
+                    {menu.columns.map((col, c) => (
+                      <Box
+                        key={c}
+                        title={`Dropdown column ${c + 1}`}
+                        help="Links shown in this column."
                       >
                         <Field
-                          label="Label"
+                          label="Column heading"
                           required
-                          value={ln.label}
-                          set={(label) => link(c as 0 | 1, i, { label })}
+                          value={col.title}
+                          set={(title) => column(c as 0 | 1, { title })}
                         />
-                        <Field
-                          label="URL"
-                          required
-                          value={ln.href}
-                          set={(href) => link(c as 0 | 1, i, { href })}
-                        />
+                        {col.links.map((ln, i) => (
+                          <div
+                            key={i}
+                            className="grid gap-2 rounded-xl bg-ad-sunken p-3 sm:grid-cols-[1fr_1fr_auto]"
+                          >
+                            <Field
+                              label="Label"
+                              required
+                              value={ln.label}
+                              set={(label) => link(c as 0 | 1, i, { label })}
+                            />
+                            <Field
+                              label="URL"
+                              required
+                              value={ln.href}
+                              set={(href) => link(c as 0 | 1, i, { href })}
+                            />
+                            <button
+                              onClick={() =>
+                                column(c as 0 | 1, {
+                                  links: col.links.filter((_, x) => x !== i),
+                                })
+                              }
+                              className="mt-5 h-10 rounded-lg border border-red-200 px-3 text-red-600"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        ))}
                         <button
                           onClick={() =>
                             column(c as 0 | 1, {
-                              links: col.links.filter((_, x) => x !== i),
+                              links: [
+                                ...col.links,
+                                { label: "New link", href: "/" },
+                              ],
                             })
                           }
-                          className="mt-5 h-10 rounded-lg border border-red-200 px-3 text-red-600"
+                          className="inline-flex items-center gap-2 rounded-lg border border-dashed border-cyan-300 px-3 py-2 text-xs font-semibold text-ad-accent"
                         >
-                          <Trash2 size={14} />
+                          <Plus size={14} />
+                          Add link
                         </button>
-                      </div>
+                      </Box>
                     ))}
-                    <button
-                      onClick={() =>
-                        column(c as 0 | 1, {
-                          links: [
-                            ...col.links,
-                            { label: "New link", href: "/" },
-                          ],
-                        })
-                      }
-                      className="inline-flex items-center gap-2 rounded-lg border border-dashed border-cyan-300 px-3 py-2 text-xs font-semibold text-ad-accent"
-                    >
-                      <Plus size={14} />
-                      Add link
-                    </button>
+                  </div>
+                  <Box
+                    title="Featured card"
+                    help="Image card on the right side of the mega menu."
+                  >
+                    <Grid>
+                      <Field
+                        label="Small label"
+                        value={menu.feature.label}
+                        set={(label) =>
+                          update({ feature: { ...menu.feature, label } })
+                        }
+                      />
+                      <Field
+                        label="Title"
+                        required
+                        value={menu.feature.title}
+                        set={(title) =>
+                          update({ feature: { ...menu.feature, title } })
+                        }
+                      />
+                      <Field
+                        label="Image path"
+                        value={menu.feature.image}
+                        set={(image) =>
+                          update({ feature: { ...menu.feature, image } })
+                        }
+                      />
+                      <Field
+                        label="Destination URL"
+                        required
+                        value={menu.feature.href}
+                        set={(href) =>
+                          update({ feature: { ...menu.feature, href } })
+                        }
+                      />
+                      <Field
+                        label="Link text"
+                        value={menu.feature.cta}
+                        set={(cta) =>
+                          update({ feature: { ...menu.feature, cta } })
+                        }
+                      />
+                    </Grid>
                   </Box>
-                ))}
-              </div>
-              <Box
-                title="Featured card"
-                help="Image card on the right side of the mega menu."
-              >
-                <Grid>
-                  <Field
-                    label="Small label"
-                    value={menu.feature.label}
-                    set={(label) =>
-                      update({ feature: { ...menu.feature, label } })
-                    }
-                  />
-                  <Field
-                    label="Title"
-                    required
-                    value={menu.feature.title}
-                    set={(title) =>
-                      update({ feature: { ...menu.feature, title } })
-                    }
-                  />
-                  <Field
-                    label="Image path"
-                    value={menu.feature.image}
-                    set={(image) =>
-                      update({ feature: { ...menu.feature, image } })
-                    }
-                  />
-                  <Field
-                    label="Destination URL"
-                    required
-                    value={menu.feature.href}
-                    set={(href) =>
-                      update({ feature: { ...menu.feature, href } })
-                    }
-                  />
-                  <Field
-                    label="Link text"
-                    value={menu.feature.cta}
-                    set={(cta) => update({ feature: { ...menu.feature, cta } })}
-                  />
-                </Grid>
-              </Box>
+                </>
+              )}
               <div className="flex items-center justify-between border-t pt-5">
-                <p className="text-xs text-ad-muted">
+                <p role="status" className="text-xs text-ad-muted">
                   {notice ||
                     "Fields marked * are required. Fill valid URLs, then save."}
                 </p>

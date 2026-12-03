@@ -27,6 +27,8 @@ function pathOf(href: string): string {
 }
 
 function isSectionCurrent(section: MegaSection, pathname: string): boolean {
+  if (section.mode === "link")
+    return section.cta.href.split(/[?#]/, 1)[0] === pathname;
   return section.match.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
@@ -43,7 +45,12 @@ function MegaLink({
 }) {
   if (link.external) {
     return (
-      <SmartLink href={link.href} target="_blank" rel="noopener" onClick={onNavigate}>
+      <SmartLink
+        href={link.href}
+        target="_blank"
+        rel="noopener"
+        onClick={onNavigate}
+      >
         {link.label} <ArrowUpRight className="i" aria-hidden="true" />
         <span className="sr-only">(opens in a new tab)</span>
       </SmartLink>
@@ -251,6 +258,9 @@ export function Header({
   };
 
   const scrimVisible = (desktop && openKey !== null) || searchOpen;
+  const currentDirectTab = megaMenu.find(
+    (section) => section.mode === "link" && isSectionCurrent(section, pathname),
+  );
   const contactCurrent = pathname === "/contact";
 
   return (
@@ -282,7 +292,28 @@ export function Header({
           >
             <ul className="nav__list">
               {megaMenu.map((section) => {
-                const current = isSectionCurrent(section, pathname);
+                const current = currentDirectTab
+                  ? section.key === currentDirectTab.key
+                  : isSectionCurrent(section, pathname);
+                if (section.mode === "link") {
+                  return (
+                    <li className="nav__item" key={section.key}>
+                      <SmartLink
+                        className={cn("nav__trigger", current && "is-current")}
+                        href={section.cta.href}
+                        onClick={closeAll}
+                        onMouseEnter={() => {
+                          if (!desktop) return;
+                          window.clearTimeout(openTimer.current);
+                          setOpenKey(null);
+                        }}
+                        aria-current={current ? "page" : undefined}
+                      >
+                        {section.label}
+                      </SmartLink>
+                    </li>
+                  );
+                }
                 const expanded = openKey === section.key;
                 return (
                   <li

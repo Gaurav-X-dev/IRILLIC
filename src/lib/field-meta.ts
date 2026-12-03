@@ -203,6 +203,8 @@ export function isImageField(key: string, value: unknown): boolean {
 /** True when the field holds an MP4 selected from the media library. */
 export function isVideoField(key: string, value: unknown): boolean {
   if (typeof value !== "string") return false;
-  if (/^(video|videoUrl|videoFile)$/i.test(key)) return true;
-  return /\.(mp4|webm|mov)$/i.test(value.trim());
+  const path = value.trim();
+  if (/^(video|videoUrl|videoSrc|videoFile)\d*$/i.test(key))
+    return !path || /^(\/|https?:\/\/)/i.test(path);
+  return /\.(mp4|webm|mov)(?:[?#].*)?$/i.test(path);
 }

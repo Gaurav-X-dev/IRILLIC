@@ -28,7 +28,10 @@ export async function GET(request: Request) {
     const { params, page, limit, offset } = paginationFromUrl(request);
     const search = params.get("search")?.trim();
     const folder = params.get("folder")?.trim();
+    const videoOnly = params.get("kind") === "video";
+    const videoMime = ilike(mediaAssets.mimeType, "video/%");
     const conditions = [
+      videoOnly ? videoMime : undefined,
       folder ? eq(mediaAssets.folder, folder) : undefined,
       search
         ? or(
@@ -39,21 +42,29 @@ export async function GET(request: Request) {
         : undefined,
     ].filter(Boolean);
     const where = conditions.length ? and(...conditions) : undefined;
-    const [rows, totalRows] = await Promise.all([
+    const [rows, totalRows, folders] = await Promise.all([
       db
         .select()
         .from(mediaAssets)
         .where(where)
-        .orderBy(desc(mediaAssets.createdAt))
+        .orderBy(desc(mediaAssets.createdAt), desc(mediaAssets.id))
         .limit(limit)
         .offset(offset),
       db.select({ value: count() }).from(mediaAssets).where(where),
+      videoOnly
+        ? db
+            .selectDistinct({ name: mediaAssets.folder })
+            .from(mediaAssets)
+            .where(videoMime)
+            .orderBy(mediaAssets.folder)
+        : [],
     ]);
     const total = totalRows[0]?.value ?? 0;
     return NextResponse.json({
       success: true,
       data: rows,
       pagination: paginationMeta(page, limit, total),
+      ...(videoOnly ? { folders: folders.map(({ name }) => name) } : {}),
     });
   } catch (error) {
     return apiError(error);

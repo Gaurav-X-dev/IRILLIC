@@ -522,37 +522,73 @@ const navLinkSchema = z.object({
   href: safeUrl,
   external: z.boolean().optional(),
 });
-export const siteChromeContentSchema = z.object({
-  megaMenu: z.array(
-    z.object({
-      key: z
-        .string()
-        .trim()
-        .min(1)
-        .max(60)
-        .regex(
-          /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-          "Use a lowercase key such as technologies",
-        ),
-      label: z.string(),
-      heading: z.string(),
-      intro: z.string(),
-      cta: navLinkSchema,
-      columns: z.tuple([
-        z.object({ title: z.string(), links: z.array(navLinkSchema) }),
-        z.object({ title: z.string(), links: z.array(navLinkSchema) }),
-      ]),
-      feature: z.object({
-        image: z.string(),
-        href: z.string(),
-        label: z.string(),
-        title: z.string(),
-        cta: z.string(),
+const headerTabUrl = safeUrl.refine(
+  (href) =>
+    !href.includes("\\") &&
+    (/^https?:\/\//i.test(href) || href.startsWith("/")),
+  "Use an existing page path such as /careers or a full HTTP(S) URL",
+);
+export const headerTabsSchema = z
+  .array(
+    z
+      .object({
+        key: z
+          .string()
+          .trim()
+          .min(1)
+          .max(60)
+          .regex(
+            /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+            "Use a lowercase key such as technologies",
+          ),
+        label: z.string().trim().min(1).max(100),
+        mode: z.enum(["link", "mega"]).optional(),
+        heading: z.string(),
+        intro: z.string(),
+        cta: navLinkSchema,
+        columns: z.tuple([
+          z.object({ title: z.string(), links: z.array(navLinkSchema) }),
+          z.object({ title: z.string(), links: z.array(navLinkSchema) }),
+        ]),
+        feature: z.object({
+          image: z.string(),
+          href: z.string(),
+          label: z.string(),
+          title: z.string(),
+          cta: z.string(),
+        }),
+        downloadsLabel: z.string(),
+        match: z.array(z.string()),
+      })
+      .superRefine((tab, ctx) => {
+        if (
+          tab.mode === "link" &&
+          !headerTabUrl.safeParse(tab.cta.href).success
+        ) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["cta", "href"],
+            message:
+              "Use an existing page path such as /careers or a full HTTP(S) URL",
+          });
+        }
       }),
-      downloadsLabel: z.string(),
-      match: z.array(z.string()),
-    }),
-  ),
+  )
+  .superRefine((tabs, ctx) => {
+    const keys = new Set<string>();
+    tabs.forEach((tab, index) => {
+      if (keys.has(tab.key)) {
+        ctx.addIssue({
+          code: "custom",
+          path: [index, "key"],
+          message: "Each navbar tab must have a different key",
+        });
+      }
+      keys.add(tab.key);
+    });
+  });
+export const siteChromeContentSchema = z.object({
+  megaMenu: headerTabsSchema,
   megaDownloads: z.array(navLinkSchema),
   searchChips: z.array(z.object({ label: z.string(), query: z.string() })),
   searchIndex: z.array(

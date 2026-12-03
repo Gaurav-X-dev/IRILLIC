@@ -22,6 +22,7 @@ export interface MegaFeature {
 export interface MegaSection {
   key: string;
   label: string;
+  mode?: "link" | "mega";
   heading: string;
   intro: string;
   cta: NavLink;

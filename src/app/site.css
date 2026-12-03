@@ -5625,7 +5625,8 @@ dialog.modal[open] {
   font-size: 12.5px;
   font-weight: 600;
 }
-.cr-player iframe {
+.cr-player iframe,
+.cr-player video {
   position: absolute;
   inset: 0;
   width: 100%;

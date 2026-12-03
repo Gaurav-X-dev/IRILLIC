@@ -150,7 +150,15 @@ export function CareersView({ copy }: { copy: NewRouteContent<"careers"> }) {
           </div>
 
           <div className="cr-player">
-            {playingVideo ? (
+            {copy.film.video ? (
+              <video
+                src={copy.film.video}
+                poster={copy.film.image}
+                controls
+                playsInline
+                preload="metadata"
+              />
+            ) : playingVideo ? (
               <iframe
                 src={`https://player.vimeo.com/video/${copy.film.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
                 title="IRILLIC video"

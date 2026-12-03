@@ -42,7 +42,8 @@
         "text4": "Our video · 3 min",
         "image": "https://i.vimeocdn.com/video/1948441704-b988d15cf690a32fd6f4dbfa553384d82de76f9a2b6c2cf7494bcd91bd5df9b7-d_1280x720?region=us",
         "text5": "3:00",
-        "vimeoId": "1028309106"
+        "vimeoId": "1028309106",
+        "video": ""
       },
       "hiring": {
         "label": "Teams we hire for",

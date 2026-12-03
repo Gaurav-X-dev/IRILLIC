@@ -119,14 +119,16 @@ const schemas = Object.fromEntries(
                     ? href
                     : /^image\d*$/.test(field)
                       ? webAsset
-                      : field === "vimeoId"
-                        ? z
-                            .string()
-                            .regex(
-                              /^\d{1,12}$/,
-                              "Enter a numeric Vimeo video ID",
-                            )
-                        : copyText,
+                      : field === "video"
+                        ? z.union([webAsset, z.literal("")]).default("")
+                        : field === "vimeoId"
+                          ? z
+                              .string()
+                              .regex(
+                                /^\d{1,12}$/,
+                                "Enter a numeric Vimeo video ID",
+                              )
+                          : copyText,
                 ]),
               ),
             ),
