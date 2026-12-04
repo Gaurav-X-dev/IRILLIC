@@ -461,14 +461,12 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
       { label: "About Irillic", href: "/about-us" },
       { label: "Leadership", href: "/about-us#leadership" },
       { label: "Quality & Certifications", href: "/about-us#quality" },
-      { label: "Sustainability & ESG", href: "/#media" },
       { label: "Careers", href: "/careers" },
     ],
   },
   {
     title: "Systems",
     links: [
-      { label: "All Systems", href: "/products" },
       { label: "Irillic nm", href: "/products#nm" },
       { label: "Irillic L nm", href: "/products/irillic-l-nm" },
       { label: "Compare Systems", href: "/products#matrix" },
@@ -478,11 +476,30 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
     title: "Clinical",
     links: [
       { label: "Clinical Applications", href: "/clinical-applications" },
-      { label: "Clinical Resources", href: "/clinical-resources" },
       { label: "Expert Talks", href: "/expert-talks" },
       { label: "IFU Downloads", href: "/clinical-resources#ifu" },
       { label: "OR Demonstration", href: "/contact#form" },
       { label: "Lymphedema Corner", href: "/lymphedema-corner" },
+    ],
+  },
+  {
+    title: "Follow us",
+    links: [
+      {
+        label: "YouTube",
+        href: "https://www.youtube.com/@irillicindia",
+        external: true,
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/irillicindia/",
+        external: true,
+      },
+      {
+        label: "WhatsApp",
+        href: "https://wa.me/919900086946?text=Hi%20IRILLIC%2C%20I%27d%20like%20to%20know%20more%20about%20your%20imaging%20systems.",
+        external: true,
+      },
     ],
   },
 ];

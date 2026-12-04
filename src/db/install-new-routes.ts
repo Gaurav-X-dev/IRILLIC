@@ -1,6 +1,11 @@
 import { and, eq, sql } from "drizzle-orm";
 import type { Database } from "@/db";
-import { EXTERNAL, LEGAL_LINKS, SEARCH_INDEX } from "@/config/navigation";
+import {
+  EXTERNAL,
+  FOOTER_COLUMNS,
+  LEGAL_LINKS,
+  SEARCH_INDEX,
+} from "@/config/navigation";
 import { assemblePageContent } from "@/lib/page-sections";
 import { siteChromeContentSchema } from "@/validations/public-content.validation";
 import {
@@ -139,10 +144,31 @@ export async function installNewRoutes(db: Database) {
           ]),
         ],
       })),
-      footerColumns: chrome.footerColumns.map((column) => ({
-        ...column,
-        links: column.links.map(careersLink),
-      })),
+      footerColumns: (() => {
+        const retiredFooterLinks = new Set([
+          "all systems",
+          "sustainability & esg",
+          "clinical resources",
+        ]);
+        const mapped = chrome.footerColumns.map((column) => ({
+          ...column,
+          links: column.links
+            .map(careersLink)
+            .filter(
+              (link) => !retiredFooterLinks.has(link.label.trim().toLowerCase()),
+            ),
+        }));
+        const followUs = FOOTER_COLUMNS.find(
+          (column) => column.title.toLowerCase() === "follow us",
+        );
+        if (
+          followUs &&
+          !mapped.some((column) => column.title.toLowerCase() === "follow us")
+        ) {
+          mapped.push(followUs);
+        }
+        return mapped;
+      })(),
       legalLinks: chrome.legalLinks.map((link) =>
         link.href === "#"
           ? {

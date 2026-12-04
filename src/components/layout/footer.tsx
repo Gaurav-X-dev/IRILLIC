@@ -16,9 +16,10 @@ import { SmartLink } from "@/components/shared/smart-link";
 
 function FooterLink({ link }: { link: NavLink }) {
   const icon = <ArrowUpRight className="i" aria-hidden="true" />;
-  if (link.external) {
+  const isExternal = Boolean(link.external) || /^https?:\/\//i.test(link.href);
+  if (isExternal) {
     return (
-      <SmartLink href={link.href} target="_blank" rel="noopener">
+      <SmartLink href={link.href} target="_blank" rel="noopener noreferrer">
         {icon} {link.label}
         <span className="sr-only">(opens in a new tab)</span>
       </SmartLink>
@@ -107,7 +108,10 @@ export function Footer({
             </p>
           </div>
 
-          <nav className="footer__cols" aria-label="Footer">
+          <nav
+            className={`footer__cols${footerColumns.length >= 4 ? " footer__cols--5" : ""}`}
+            aria-label="Footer"
+          >
             {footerColumns.map((column) => (
               <div key={column.title}>
                 <p className="footer__title">{column.title}</p>

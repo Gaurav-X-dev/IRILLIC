@@ -4593,8 +4593,16 @@ dialog.modal[open] {
 .footer__top {
   grid-template-columns: 1fr 2.1fr;
 }
+.footer__top:has(.footer__cols--5) {
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 48px;
+}
 .footer__cols {
   grid-template-columns: 1fr 1fr 1fr 1.35fr;
+}
+.footer__cols--5 {
+  grid-template-columns: 1fr 1fr 1fr 0.85fr 1.35fr;
+  gap: 24px;
 }
 .footer__addr p {
   display: flex;
@@ -4665,8 +4673,13 @@ dialog.modal[open] {
     flex-direction: column;
     align-items: flex-start;
   }
-  .footer__top {
+  .footer__top,
+  .footer__top:has(.footer__cols--5) {
     grid-template-columns: 1fr;
+  }
+  .footer__cols--5 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
   }
 }
 @media (max-width: 960px) {
