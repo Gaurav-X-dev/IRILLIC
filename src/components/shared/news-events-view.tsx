@@ -119,9 +119,6 @@ export function NewsEventsView({
                 <span className="dot">.</span>
               </h2>
             </div>
-            <p style={{ maxWidth: "44ch", fontSize: 15 }}>
-              {copy.timeline.text}
-            </p>
           </div>
 
           <ol className="ne-timeline" ref={timelineRef}>

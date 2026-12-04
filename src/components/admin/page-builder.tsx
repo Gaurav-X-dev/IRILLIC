@@ -204,7 +204,7 @@ export function PageBuilder({
     <div className="space-y-4">
       {pages.length > 1 ? (
         <div
-          className="flex gap-1.5 overflow-x-auto rounded-2xl bg-ad-surface p-1.5 ring-1 ring-ad-line"
+          className="flex flex-wrap gap-1.5 rounded-2xl bg-ad-surface p-1.5 ring-1 ring-ad-line"
           role="tablist"
           aria-label="Website pages"
         >
@@ -214,19 +214,15 @@ export function PageBuilder({
               type="button"
               role="tab"
               aria-selected={page.id === pageId}
+              title={`/${page.slug}`}
               onClick={() => choosePage(page.id)}
-              className={`shrink-0 rounded-xl px-4 py-2.5 text-left text-xs transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-left text-xs transition-colors ${
                 page.id === pageId
-                  ? "bg-ad-accent font-semibold text-white"
-                  : "font-medium text-ad-muted hover:bg-ad-sunken"
+                  ? "bg-ad-accent font-semibold text-white shadow-ad-sm"
+                  : "font-medium text-ad-muted hover:bg-ad-sunken hover:text-ad-ink"
               }`}
             >
-              <span className="block">{page.title}</span>
-              <span
-                className={`mt-0.5 block font-mono text-[10px] ${page.id === pageId ? "text-white/70" : "text-ad-faint"}`}
-              >
-                /{page.slug}
-              </span>
+              <span>{page.title}</span>
             </button>
           ))}
         </div>

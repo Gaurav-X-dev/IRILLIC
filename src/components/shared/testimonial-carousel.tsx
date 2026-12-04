@@ -2,14 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Linkedin,
-  Pause,
-  Play,
-  Quote,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Linkedin, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export type TestimonialItem = {
@@ -50,13 +43,16 @@ export function TestimonialCarousel({
     if (!viewport) return;
     const update = () => {
       const width = viewport.clientWidth;
-      setVisible(width >= 960 ? 3 : width >= 620 ? 2 : 1);
+      const count = activeItems.length;
+      if (width >= 1100) setVisible(Math.min(Math.max(count, 1), 4));
+      else if (width >= 640) setVisible(Math.min(Math.max(count, 1), 2));
+      else setVisible(1);
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, []);
+  }, [activeItems.length]);
 
   useEffect(
     () => setIndex((current) => Math.min(current, lastIndex)),
@@ -66,7 +62,7 @@ export function TestimonialCarousel({
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
-    const gap = 22;
+    const gap = 18;
     const cardWidth = (viewport.clientWidth - gap * (visible - 1)) / visible;
     viewport.scrollTo({
       left: index * (cardWidth + gap),
@@ -120,7 +116,7 @@ export function TestimonialCarousel({
           className="testimonial-carousel__track"
           style={
             {
-              "--testimonial-width": `calc(${100 / visible}% - ${(22 * (visible - 1)) / visible}px)`,
+              "--testimonial-width": `calc(${100 / visible}% - ${(18 * (visible - 1)) / visible}px)`,
             } as React.CSSProperties
           }
         >
@@ -143,9 +139,9 @@ export function TestimonialCarousel({
                     <Image
                       className="testimonial__portrait"
                       src={testimonial.image}
-                      alt={testimonial.imageAlt}
-                      width={600}
-                      height={450}
+                      alt={testimonial.imageAlt || testimonial.name}
+                      width={208}
+                      height={208}
                       unoptimized
                     />
                   ) : (
@@ -159,23 +155,24 @@ export function TestimonialCarousel({
                       href={testimonial.linkedInUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`View ${testimonial.name}'s LinkedIn profile`}
                     >
                       <Linkedin aria-hidden="true" />
-                      <span className="sr-only">View LinkedIn profile</span>
                     </a>
                   ) : null}
                 </div>
                 <figcaption>
                   <span className="testimonial__person">
                     <strong>{testimonial.name}</strong>
-                    <span>{testimonial.role}</span>
-                    <small>{testimonial.organisation}</small>
+                    {testimonial.role ? <span>{testimonial.role}</span> : null}
+                    {testimonial.organisation ? (
+                      <small>{testimonial.organisation}</small>
+                    ) : null}
                   </span>
                 </figcaption>
                 <div className="testimonial__body">
-                  <Quote className="testimonial__quote" aria-hidden="true" />
                   <blockquote>
-                    <p>“{testimonial.quote}”</p>
+                    <p>{testimonial.quote}</p>
                   </blockquote>
                 </div>
               </figure>

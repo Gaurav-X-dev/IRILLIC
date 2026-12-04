@@ -151,6 +151,7 @@ export const MEGA_MENU: MegaSection[] = [
         title: "Evidence & education",
         links: [
           { label: "Clinical Resources", href: "/clinical-resources" },
+      { label: "Expert Talks", href: "/expert-talks" },
           { label: "Clinical Studies", href: "/clinical-resources#studies" },
           { label: "Video Guides", href: "/clinical-resources#videos" },
           { label: "Request an OR Demonstration", href: "/contact#form" },
@@ -244,6 +245,33 @@ export const MEGA_MENU: MegaSection[] = [
     },
     downloadsLabel: "Quick downloads",
     match: ["/news-events"],
+  },
+  {
+    key: "academy",
+    label: "IRILLIC Academy",
+    heading: "IRILLIC Care & surgical learning",
+    intro:
+      "Training and education programmes for the IRILLIC team, distributors, partners and biomedical engineers.",
+    cta: { label: "Explore IRILLIC Care", href: "/irillic-care" },
+    columns: [
+      {
+        title: "Learning Portal",
+        links: [{ label: "IRILLIC Care", href: "/irillic-care" }],
+      },
+      {
+        title: "",
+        links: [],
+      },
+    ],
+    feature: {
+      image: "/images/theme/division-training.svg",
+      href: "/irillic-care",
+      label: "Education",
+      title: "IRILLIC Care learning portal",
+      cta: "Open IRILLIC Care",
+    },
+    downloadsLabel: "Quick downloads",
+    match: ["/irillic-care", "/expert-talks"],
   },
 ];
 
@@ -451,8 +479,10 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Clinical Applications", href: "/clinical-applications" },
       { label: "Clinical Resources", href: "/clinical-resources" },
+      { label: "Expert Talks", href: "/expert-talks" },
       { label: "IFU Downloads", href: "/clinical-resources#ifu" },
       { label: "OR Demonstration", href: "/contact#form" },
+      { label: "Lymphedema Corner", href: "/lymphedema-corner" },
     ],
   },
 ];
