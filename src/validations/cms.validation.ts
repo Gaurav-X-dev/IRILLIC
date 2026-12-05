@@ -74,6 +74,7 @@ export const enquiryInputSchema = z.object({
     .max(5000, "Message must be 5000 characters or fewer"),
   website: z.string().max(255).optional(),
   metadata: z.record(z.string(), z.string().max(500)).optional().default({}),
+  systems: z.array(z.string().trim().min(1).max(255)).max(40).optional(),
 });
 
 export const ENQUIRY_STATUSES = [

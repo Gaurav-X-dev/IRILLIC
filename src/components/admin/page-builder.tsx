@@ -798,6 +798,23 @@ export function VisualEditor({
     return <ImageField label={label} value={text} onChange={onChange} />;
   if (isDocumentField(label, value))
     return <FileField label={label} value={text} onChange={onChange} />;
+  const educationChoices = label === "cat" && depth > 1
+    ? [["screening", "Screening"], ["clinic", "Patient clinic"], ["inclinic", "In clinic"]]
+    : label === "series" && depth > 1
+      ? [["spotlight", "IRILLIC Spotlight"], ["webinar", "Webinars"], ["btp", "Beyond the Patient"], ["speaks", "Surgeon Speaks"], ["workshop", "Workshops"], ["linkedin", "LinkedIn"]]
+      : /^topics\s+\d+$/.test(label)
+        ? [["breast", "Breast cancer"], ["thyroid", "Thyroid"], ["headneck", "Head & neck"], ["slnb", "Sentinel node biopsy"], ["reconstruction", "Breast reconstruction"], ["lymphedema", "Lymphedema"]]
+        : null;
+  if (educationChoices)
+    return (
+      <FieldLabel label={label}>
+        <select value={text} onChange={(event) => onChange(event.target.value)}
+          className="h-10 w-full rounded-lg px-3 text-sm ring-1 ring-ad-line">
+          <option value="">Choose an option</option>
+          {educationChoices.map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+        </select>
+      </FieldLabel>
+    );
   // Icons are a closed set, so offer the registry rather than a free-text box
   // an editor could misspell.
   if (label.toLowerCase() === "icon")
@@ -1111,6 +1128,16 @@ function blankLike(value: unknown): unknown {
 
 function blankArrayItem(label: string, example: unknown): unknown {
   const normalized = label.replace(/\s+\d+$/, "").toLowerCase();
+  if (normalized === "expertvideos")
+    return { yt: "", li: "", org: "", restricted: false, series: "webinar", title: "", who: [], date: "", len: 0, topics: [] };
+  if (["testvideos", "methodsvideos", "irillicvideos"].includes(normalized))
+    return { yt: "", title: "", meta: "", restricted: false, light: false };
+  if (normalized === "galleryitems")
+    return { cat: "screening", caption: "", place: "", date: "", image: "", imageAlt: "" };
+  if (normalized === "clinicstories")
+    return { name: "", meta: "", quote: "", photo: "" };
+  if (normalized === "who")
+    return { name: "", role: "" };
   if (normalized === "events")
     return { year: new Date().getFullYear(), mon: "", name: "", full: "", where: "", text: "", tags: [], linkedInUrl: "" };
   if (normalized === "stories")

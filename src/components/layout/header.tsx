@@ -397,15 +397,17 @@ export function Header({
                           href={section.feature.href}
                           onClick={closeAll}
                         >
-                          <span className="mega__feature-img">
-                            <Image
-                              src={section.feature.image}
-                              alt=""
-                              width={800}
-                              height={500}
-                              unoptimized
-                            />
-                          </span>
+                          {section.feature.image ? (
+                            <span className="mega__feature-img">
+                              <Image
+                                src={section.feature.image}
+                                alt=""
+                                width={800}
+                                height={500}
+                                unoptimized
+                              />
+                            </span>
+                          ) : null}
                           <span className="label">{section.feature.label}</span>
                           <span className="mega__feature-title">
                             {section.feature.title}

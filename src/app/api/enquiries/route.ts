@@ -7,6 +7,8 @@ import { enquiryInputSchema } from "@/validations/cms.validation";
 import { sendMail } from "@/services/mail.service";
 import { renderEmail } from "@/services/email-template";
 import { getSettingGroup } from "@/services/settings.service";
+import { getPublishedEntry } from "@/services/cms.service";
+import { parseNewRouteContent } from "@/validations/new-route-content";
 
 export async function POST(request: Request) {
   const ip = clientIp(request);
@@ -28,6 +30,56 @@ export async function POST(request: Request) {
       );
     const input = enquiryInputSchema.parse(await request.json());
     if (input.website) return NextResponse.json({ success: true });
+    if (
+      input.kind === "irillic-care-access" ||
+      input.kind === "lymphedema-screening"
+    ) {
+      const care = input.kind === "irillic-care-access";
+      const slug = care ? "irillic-care" : "lymphedema-corner";
+      const entry = await getPublishedEntry("page", slug);
+      if (!entry)
+        return NextResponse.json(
+          { success: false, error: "This form is currently unavailable." },
+          { status: 404 },
+        );
+
+      const { role, city, consent, demo } = input.metadata;
+      const careContent = care
+        ? parseNewRouteContent("irillic-care", entry.content)
+        : null;
+      const systems = input.systems ?? [];
+      const valid = care
+        ? Boolean(
+            input.organisation &&
+            (city?.length ?? 0) <= 120 &&
+            careContent?.accessRoles.includes(role) &&
+            new Set(systems).size === systems.length &&
+            systems.every((system) =>
+              careContent.accessSystems.includes(system),
+            ),
+          )
+        : Boolean(
+            input.phone &&
+            city?.trim() &&
+            city.length <= 120 &&
+            ["patient", "family", "doctor", "therapist", "hospital"].includes(
+              role,
+            ) &&
+            (demo === "false" ||
+              (demo === "true" &&
+                ["doctor", "therapist", "hospital"].includes(role))),
+          );
+      if (consent !== "true" || !valid) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Check the required fields and agree to be contacted.",
+          },
+          { status: 422 },
+        );
+      }
+      input.metadata.page = `/${slug}`;
+    }
     const [created] = await db
       .insert(enquiries)
       .values({

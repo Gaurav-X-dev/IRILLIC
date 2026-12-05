@@ -4,6 +4,7 @@ import {
   EXTERNAL,
   FOOTER_COLUMNS,
   LEGAL_LINKS,
+  MEGA_MENU,
   SEARCH_INDEX,
 } from "@/config/navigation";
 import { assemblePageContent } from "@/lib/page-sections";
@@ -11,16 +12,18 @@ import { siteChromeContentSchema } from "@/validations/public-content.validation
 import {
   isNewRouteSlug,
   parseNewRouteContent,
+  routeDefaults as defaults,
 } from "@/validations/new-route-content";
-import defaults from "./new-route-defaults.json";
+import educationDefaults from "./education-route-defaults.json";
 import { contentEntries, pageSections } from "./schema";
 
 export async function installNewRoutes(db: Database) {
   await db.transaction(async (tx) => {
+    let installedEducationPage = false;
     for (const [slug, page] of Object.entries(defaults)) {
       if (!isNewRouteSlug(slug)) continue;
       parseNewRouteContent(slug, page.content);
-      await tx
+      const [inserted] = await tx
         .insert(contentEntries)
         .values({
           ...page,
@@ -31,7 +34,10 @@ export async function installNewRoutes(db: Database) {
         })
         .onConflictDoNothing({
           target: [contentEntries.type, contentEntries.slug],
-        });
+        })
+        .returning({ id: contentEntries.id });
+      if (inserted && Object.hasOwn(educationDefaults, slug))
+        installedEducationPage = true;
       const [entry] = await tx
         .select()
         .from(contentEntries)
@@ -110,6 +116,15 @@ export async function installNewRoutes(db: Database) {
       ? assemblePageContent(sections)
       : entry.content;
     const chrome = siteChromeContentSchema.parse(current);
+    const academy = MEGA_MENU.find((menu) => menu.key === "academy");
+    const menus =
+      installedEducationPage &&
+      academy &&
+      !chrome.megaMenu.some((menu) => menu.key === academy.key)
+        ? [...chrome.megaMenu, academy]
+        : chrome.megaMenu;
+    const clinicalFooterLinks =
+      FOOTER_COLUMNS.find((column) => column.title === "Clinical")?.links ?? [];
     const careersLink = <
       T extends { label: string; href: string; external?: boolean },
     >(
@@ -119,15 +134,26 @@ export async function installNewRoutes(db: Database) {
         ? { ...link, href: "/careers", external: false }
         : link;
     const updates = {
-      megaMenu: chrome.megaMenu.map((menu) => ({
+      megaMenu: menus.map((menu) => ({
         ...menu,
         cta:
           menu.key === "media" && menu.cta.href === "/#media"
             ? { ...menu.cta, href: "/news-events" }
             : menu.cta,
-        columns: menu.columns.map((column) => ({
+        columns: menu.columns.map((column, index) => ({
           ...column,
-          links: column.links.map(careersLink),
+          links: [
+            ...column.links.map(careersLink),
+            ...(installedEducationPage &&
+            menu.key === "clinical" &&
+            menu.mode !== "link" &&
+            index === 1 &&
+            !menu.columns.some((item) =>
+              item.links.some((link) => link.href === "/expert-talks"),
+            )
+              ? [{ label: "Expert Talks", href: "/expert-talks" }]
+              : []),
+          ],
         })),
         match: [
           ...new Set([
@@ -141,6 +167,11 @@ export async function installNewRoutes(db: Database) {
                   )
                 ? ["/careers"]
                 : []),
+            ...(installedEducationPage &&
+            menu.key === "clinical" &&
+            menu.mode !== "link"
+              ? ["/expert-talks", "/lymphedema-corner"]
+              : []),
           ]),
         ],
       })),
@@ -152,11 +183,28 @@ export async function installNewRoutes(db: Database) {
         ]);
         const mapped = chrome.footerColumns.map((column) => ({
           ...column,
-          links: column.links
-            .map(careersLink)
-            .filter(
-              (link) => !retiredFooterLinks.has(link.label.trim().toLowerCase()),
-            ),
+          links: [
+            ...column.links
+              .map(careersLink)
+              .filter(
+                (link) =>
+                  !retiredFooterLinks.has(link.label.trim().toLowerCase()),
+              ),
+            ...(installedEducationPage &&
+            column.title.trim().toLowerCase() === "clinical"
+              ? clinicalFooterLinks.filter(
+                  (link) =>
+                    ["/expert-talks", "/lymphedema-corner"].includes(
+                      link.href,
+                    ) &&
+                    !chrome.footerColumns.some((item) =>
+                      item.links.some(
+                        (currentLink) => currentLink.href === link.href,
+                      ),
+                    ),
+                )
+              : []),
+          ],
         }));
         const followUs = FOOTER_COLUMNS.find(
           (column) => column.title.toLowerCase() === "follow us",
@@ -183,7 +231,10 @@ export async function installNewRoutes(db: Database) {
         ...chrome.searchIndex,
         ...SEARCH_INDEX.filter(
           (item) =>
-            (item.href === "/careers" || item.href === "/news-events") &&
+            (item.href === "/careers" ||
+              item.href === "/news-events" ||
+              (installedEducationPage &&
+                Object.hasOwn(educationDefaults, item.href.slice(1)))) &&
             !chrome.searchIndex.some((existing) => existing.href === item.href),
         ),
       ],

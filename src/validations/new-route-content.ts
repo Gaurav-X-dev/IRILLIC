@@ -1,7 +1,10 @@
 import { z } from "zod";
-import defaults from "@/db/new-route-defaults.json";
+import existingDefaults from "@/db/new-route-defaults.json";
+import educationDefaults from "@/db/education-route-defaults.json";
 import { isSafePublicUrl } from "@/lib/safe-url";
 
+export const routeDefaults = { ...existingDefaults, ...educationDefaults };
+const defaults = routeDefaults;
 export type NewRouteSlug = keyof typeof defaults;
 
 const shortText = z.string().trim().min(1).max(255);
@@ -23,7 +26,103 @@ const webAsset = href.refine(
 );
 const links = z.array(z.strictObject({ label: shortText, href })).max(20);
 const optionalText = z.string().trim().max(6000);
+const youtubeId = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{11}$/, "Enter the 11-character YouTube video ID");
+const httpsUrl = href.refine(
+  (value) => /^https:\/\//i.test(value),
+  "Enter a full HTTPS address",
+);
+const optionalImage = z.union([webAsset, z.literal("")]);
+const educationVideos = z
+  .array(
+    z.strictObject({
+      yt: youtubeId,
+      title: shortText,
+      meta: optionalText,
+      restricted: z.boolean(),
+      light: z.boolean(),
+    }),
+  )
+  .max(40);
+const uniqueOptions = z
+  .array(shortText)
+  .min(1)
+  .max(40)
+  .refine(
+    (items) => new Set(items).size === items.length,
+    "Each option must be unique",
+  );
 const listSchemas = {
+  expertVideos: z
+    .array(
+      z
+        .strictObject({
+          yt: z.union([youtubeId, z.literal("")]),
+          li: z.union([httpsUrl, z.literal("")]),
+          org: optionalText,
+          restricted: z.boolean(),
+          series: z.enum([
+            "spotlight",
+            "webinar",
+            "btp",
+            "speaks",
+            "workshop",
+            "linkedin",
+          ]),
+          title: shortText,
+          who: z
+            .array(z.strictObject({ name: shortText, role: optionalText }))
+            .max(20),
+          date: z.iso.date(),
+          len: z.number().int().min(0).max(86400),
+          topics: z
+            .array(
+              z.enum([
+                "breast",
+                "thyroid",
+                "headneck",
+                "slnb",
+                "reconstruction",
+                "lymphedema",
+              ]),
+            )
+            .max(6),
+        })
+        .refine(
+          (item) => Boolean(item.yt || item.li),
+          "Enter a YouTube ID or an HTTPS video link",
+        ),
+    )
+    .min(1)
+    .max(200),
+  testVideos: educationVideos,
+  methodsVideos: educationVideos,
+  irillicVideos: educationVideos,
+  accessRoles: uniqueOptions,
+  accessSystems: uniqueOptions,
+  galleryItems: z
+    .array(
+      z.strictObject({
+        cat: z.enum(["screening", "clinic", "inclinic"]),
+        caption: shortText,
+        place: optionalText,
+        date: optionalText,
+        image: optionalImage,
+        imageAlt: optionalText,
+      }),
+    )
+    .max(100),
+  clinicStories: z
+    .array(
+      z.strictObject({
+        name: shortText,
+        meta: optionalText,
+        quote: copyText,
+        photo: optionalImage,
+      }),
+    )
+    .max(100),
   reasons: z
     .array(
       z.strictObject({
@@ -120,15 +219,21 @@ const schemas = Object.fromEntries(
                     : /^image\d*$/.test(field)
                       ? webAsset
                       : field === "video"
-                        ? z.union([webAsset, z.literal("")]).default("")
-                        : field === "vimeoId"
-                          ? z
-                              .string()
-                              .regex(
-                                /^\d{1,12}$/,
-                                "Enter a numeric Vimeo video ID",
-                              )
-                          : copyText,
+                        ? slug === "careers"
+                          ? optionalImage.default("")
+                          : webAsset
+                        : field === "yt"
+                          ? youtubeId
+                          : field === "portalUrl"
+                            ? z.union([httpsUrl, z.literal("")])
+                            : field === "vimeoId"
+                              ? z
+                                  .string()
+                                  .regex(
+                                    /^\d{1,12}$/,
+                                    "Enter a numeric Vimeo video ID",
+                                  )
+                              : copyText,
                 ]),
               ),
             ),

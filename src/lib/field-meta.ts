@@ -76,6 +76,24 @@ const FIELDS: Record<string, FieldMeta> = {
     hint: "Describes the image for screen readers and when it fails to load.",
     weight: 41,
   },
+  yt: {
+    label: "YouTube video ID",
+    hint: "The 11-character ID from the YouTube link.",
+    weight: 43,
+  },
+  li: {
+    label: "External video URL",
+    hint: "Use a full HTTPS link, for example a LinkedIn video.",
+    weight: 44,
+  },
+  who: { label: "Speakers", weight: 28 },
+  portalUrl: {
+    label: "Learning portal URL",
+    hint: "A full HTTPS address. Leave empty to direct visitors to Request access.",
+    weight: 50,
+  },
+  len: { label: "Duration in seconds", weight: 62 },
+  cat: { label: "Gallery category", weight: 64 },
   alt: { label: "Image description", weight: 41 },
   icon: { label: "Icon", weight: 42 },
   video: { label: "Video", weight: 43 },
@@ -196,7 +214,7 @@ export function isDocumentField(key: string, value: unknown): boolean {
 /** True when the value is an image path the editor should preview. */
 export function isImageField(key: string, value: unknown): boolean {
   if (typeof value !== "string") return false;
-  if (/^(image|photo|logo|thumbnail|cover|banner)$/i.test(key)) return true;
+  if (/^(image|photo|logo|thumbnail|cover|banner)\d*$/i.test(key)) return true;
   return /\.(png|jpe?g|webp|svg|gif|avif)$/i.test(value.trim());
 }
 

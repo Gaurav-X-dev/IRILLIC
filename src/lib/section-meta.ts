@@ -66,6 +66,52 @@ const HEADING_KEYS: Record<string, { label: string; description: string }> = {
 
 /** Keys that hold the actual content of a block. */
 const CONTENT_KEYS: Record<string, SectionMeta> = {
+  expertVideos: {
+    label: "Expert video library",
+    description: "Add talks, speakers, topics and video destinations.",
+    group: "Lists and cards",
+  },
+  featuredSettings: {
+    label: "Featured talk",
+    description: "Choose the featured talk by its YouTube video ID.",
+    group: "Top of the page",
+  },
+  galleryItems: {
+    label: "Clinic gallery",
+    description:
+      "Choose images and update their categories, captions and dates.",
+    group: "Lists and cards",
+  },
+  clinicStories: {
+    label: "Clinic stories",
+    description: "Update approved quotes, speaker names and portraits.",
+    group: "Lists and cards",
+  },
+  testVideos: {
+    label: "Screening videos",
+    description: "YouTube videos shown in the screening section.",
+    group: "Lists and cards",
+  },
+  methodsVideos: {
+    label: "Clinical methods videos",
+    description: "YouTube videos shown with the clinical methods.",
+    group: "Lists and cards",
+  },
+  irillicVideos: {
+    label: "IRILLIC videos",
+    description: "YouTube videos shown in the IRILLIC section.",
+    group: "Lists and cards",
+  },
+  accessRoles: {
+    label: "Access form roles",
+    description: "Edit the roles offered by the IRILLIC Care request form.",
+    group: "Lists and cards",
+  },
+  accessSystems: {
+    label: "Access form systems",
+    description: "Edit the systems offered by the IRILLIC Care request form.",
+    group: "Lists and cards",
+  },
   film: {
     label: "Careers video",
     description: "The Vimeo video ID, poster and introductory copy.",

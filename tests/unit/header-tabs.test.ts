@@ -36,6 +36,28 @@ test("a direct link can be saved alongside existing mega menus", () => {
   assert.equal(tabs.at(-1)?.cta.href, "/careers");
 });
 
+test("the editor exposes Delete tab and can save after deleting the final tab", () => {
+  const markup = renderToStaticMarkup(
+    createElement(NavigationManager, {
+      sectionId: "test",
+      initialMenus: MEGA_MENU,
+    }),
+  );
+  assert.match(markup, /Delete tab/);
+  assert.deepEqual(headerTabsSchema.parse([]), []);
+});
+
+test("mega menus reject unsafe feature links and unlabeled dropdown items", () => {
+  const [menu] = structuredClone(MEGA_MENU);
+  const unsafe = {
+    ...menu,
+    feature: { ...menu.feature, href: "javascript:alert(1)" },
+  };
+  assert.equal(headerTabsSchema.safeParse([unsafe]).success, false);
+  menu.columns[0].links[0].label = " ";
+  assert.equal(headerTabsSchema.safeParse([menu]).success, false);
+});
+
 test("direct tabs reject missing labels, duplicate keys, and unsafe destinations", () => {
   assert.equal(
     headerTabsSchema.safeParse([{ ...careers, label: "" }]).success,

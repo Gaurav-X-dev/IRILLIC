@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import type { MegaSection, NavLink } from "@/types/site.types";
 import { Req } from "@/components/admin/ui";
+import { useConfirm } from "@/components/admin/confirm";
+import { isSafePublicUrl } from "@/lib/safe-url";
 
 export function NavigationManager({
   sectionId,
@@ -25,6 +27,7 @@ export function NavigationManager({
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
   const menu = menus[selected];
+  const confirm = useConfirm();
   const update = (patch: Partial<MegaSection>) =>
     setMenus((all) =>
       all.map((item, i) => (i === selected ? { ...item, ...patch } : item)),
@@ -73,6 +76,23 @@ export function NavigationManager({
     setSelected(menus.length);
     setNotice("");
   }
+
+  async function deleteTab() {
+    if (!menu || busy) return;
+    const label = menu.label.trim() || "Untitled tab";
+    const confirmed = await confirm({
+      title: `Delete “${label}” from the header?`,
+      message:
+        "Save navigation to apply the removal. The linked page and its content will stay available.",
+      confirmLabel: "Delete tab",
+      tone: "danger",
+    });
+    if (!confirmed) return;
+
+    setMenus(menus.filter((_, index) => index !== selected));
+    setSelected(Math.max(0, Math.min(selected, menus.length - 2)));
+    setNotice(`“${label}” removed from the draft. Save navigation to apply.`);
+  }
   /**
    * The asterisks in this builder promise the tab cannot be saved half
    * finished, so the empty one is named before the request is made — the
@@ -87,28 +107,30 @@ export function NavigationManager({
       if (keys.has(item.key)) return `Unique key is already used on ${where}.`;
       keys.add(item.key);
       if (item.mode === "link") {
-        if (!item.cta.href.trim())
-          return `Destination URL is required on ${where}.`;
+        const href = item.cta.href.trim();
+        if (!isSafePublicUrl(href) || !/^(\/|https?:\/\/)/i.test(href))
+          return `Enter a page path or HTTP(S) destination on ${where}.`;
         continue;
       }
       if (!item.heading.trim()) return `Heading is required on ${where}.`;
       if (!item.cta.label.trim())
         return `Button label is required on ${where}.`;
-      if (!item.cta.href.trim()) return `Button URL is required on ${where}.`;
+      if (!isSafePublicUrl(item.cta.href))
+        return `Enter a valid button URL on ${where}.`;
       for (const [c, col] of item.columns.entries()) {
-        if (!col.title.trim())
+        if (col.links.length && !col.title.trim())
           return `Column heading is required on column ${c + 1} of ${where}.`;
         for (const [l, navLink] of col.links.entries()) {
           if (!navLink.label.trim())
             return `Label is required on link ${l + 1} of column ${c + 1}, ${where}.`;
-          if (!navLink.href.trim())
-            return `URL is required on link ${l + 1} of column ${c + 1}, ${where}.`;
+          if (!isSafePublicUrl(navLink.href))
+            return `Enter a valid URL for link ${l + 1} of column ${c + 1}, ${where}.`;
         }
       }
       if (!item.feature.title.trim())
         return `Featured card title is required on ${where}.`;
-      if (!item.feature.href.trim())
-        return `Featured card destination URL is required on ${where}.`;
+      if (!isSafePublicUrl(item.feature.href))
+        return `Enter a valid featured card URL on ${where}.`;
     }
     return null;
   }
@@ -174,6 +196,14 @@ export function NavigationManager({
           </button>
         </div>
       </header>
+      {notice && (
+        <p
+          role="status"
+          className="border-b border-ad-hairline px-5 py-3 text-xs text-ad-ink"
+        >
+          {notice}
+        </p>
+      )}
       <div className="grid min-h-0 lg:min-h-[650px] lg:grid-cols-[270px_1fr]">
         <aside className="border-b border-ad-line bg-ad-sunken p-4 lg:border-b-0 lg:border-r">
           <div className="mb-3 flex items-center justify-between">
@@ -188,6 +218,8 @@ export function NavigationManager({
             {menus.map((item, i) => (
               <button
                 key={`${item.key}-${i}`}
+                type="button"
+                disabled={busy}
                 onClick={() => setSelected(i)}
                 className={`w-44 shrink-0 rounded-xl border p-3 text-left lg:w-full ${i === selected ? "border-ad-accent bg-ad-surface shadow-ad-sm" : "border-transparent hover:bg-ad-surface"}`}
               >
@@ -205,7 +237,7 @@ export function NavigationManager({
         </aside>
         <main className="p-4 sm:p-6">
           {menu ? (
-            <div className="space-y-6">
+            <fieldset disabled={busy} className="min-w-0 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-red-600">
@@ -215,7 +247,14 @@ export function NavigationManager({
                     {menu.label || "New tab"}
                   </h3>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={deleteTab}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-red-600 ring-1 ring-red-200 hover:bg-red-50 disabled:opacity-50"
+                  >
+                    <Trash2 size={14} aria-hidden="true" /> Delete tab
+                  </button>
                   <Btn disabled={selected === 0} onClick={() => move(-1)}>
                     <ArrowUp size={15} />
                   </Btn>
@@ -430,9 +469,8 @@ export function NavigationManager({
                 </>
               )}
               <div className="flex items-center justify-between border-t pt-5">
-                <p role="status" className="text-xs text-ad-muted">
-                  {notice ||
-                    "Fields marked * are required. Fill valid URLs, then save."}
+                <p className="text-xs text-ad-muted">
+                  Fields marked * are required.
                 </p>
                 <button
                   onClick={save}
@@ -443,7 +481,7 @@ export function NavigationManager({
                   Save navigation
                 </button>
               </div>
-            </div>
+            </fieldset>
           ) : (
             <p className="py-20 text-center text-sm text-ad-faint">
               Add your first navbar tab.

@@ -151,7 +151,7 @@ export const MEGA_MENU: MegaSection[] = [
         title: "Evidence & education",
         links: [
           { label: "Clinical Resources", href: "/clinical-resources" },
-      { label: "Expert Talks", href: "/expert-talks" },
+          { label: "Expert Talks", href: "/expert-talks" },
           { label: "Clinical Studies", href: "/clinical-resources#studies" },
           { label: "Video Guides", href: "/clinical-resources#videos" },
           { label: "Request an OR Demonstration", href: "/contact#form" },
@@ -166,7 +166,12 @@ export const MEGA_MENU: MegaSection[] = [
       cta: "Explore application",
     },
     downloadsLabel: "Quick IFU downloads",
-    match: ["/clinical-applications", "/clinical-resources"],
+    match: [
+      "/clinical-applications",
+      "/clinical-resources",
+      "/expert-talks",
+      "/lymphedema-corner",
+    ],
   },
   {
     key: "global",
@@ -271,7 +276,7 @@ export const MEGA_MENU: MegaSection[] = [
       cta: "Open IRILLIC Care",
     },
     downloadsLabel: "Quick downloads",
-    match: ["/irillic-care", "/expert-talks"],
+    match: ["/irillic-care"],
   },
 ];
 
@@ -296,6 +301,24 @@ export const SEARCH_CHIPS: { label: string; query: string }[] = [
 ];
 
 export const SEARCH_INDEX: SearchEntry[] = [
+  {
+    title: "Expert Talks",
+    section: "Clinical",
+    href: "/expert-talks",
+    keywords: "videos speakers webinar surgeon education",
+  },
+  {
+    title: "Lymphedema Corner",
+    section: "Clinical",
+    href: "/lymphedema-corner",
+    keywords: "screening patient clinic gallery",
+  },
+  {
+    title: "IRILLIC Care",
+    section: "Academy",
+    href: "/irillic-care",
+    keywords: "learning portal training access",
+  },
   {
     title: "Careers",
     section: "Company",

@@ -5,13 +5,7 @@ import { useEffect, useState } from "react";
 import { Plus, X } from "lucide-react";
 import type { Leader } from "@/types/site.types";
 
-function LinkedInPill({
-  href,
-  name,
-}: {
-  href: string;
-  name: string;
-}) {
+function LinkedInPill({ href, name }: { href: string; name: string }) {
   return (
     <a
       className="leader__connect"
@@ -46,7 +40,7 @@ function LeaderCard({
   const name = leader.name?.trim() || leader.role;
   const role = leader.name?.trim() ? leader.role : "";
   const description = leader.description?.trim() || leader.focusLine;
-  const paragraphs = (leader.bio ?? "")
+  const paragraphs = (leader.bio?.trim() || description || "")
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -153,7 +147,12 @@ export function LeadersGrid({ leaders }: { leaders: Leader[] }) {
   const management = leaders.filter((leader) => leader.group === "Leadership");
   const board = leaders.filter((leader) => leader.group !== "Leadership");
   const hasAnyBio = leaders.some(
-    (leader) => Boolean(leader.bio?.trim()) || (leader.focus?.length ?? 0) > 0,
+    (leader) =>
+      Boolean(
+        leader.bio?.trim() ||
+        leader.description?.trim() ||
+        leader.focusLine?.trim(),
+      ) || (leader.focus?.length ?? 0) > 0,
   );
   const bioHint = finePointer
     ? "Hover over a card to read the bio."

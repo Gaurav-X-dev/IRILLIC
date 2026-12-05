@@ -1,20 +1,22 @@
-import type { Metadata } from "next";
+import {
+  getNewRouteContent,
+  getNewRouteMetadata,
+} from "@/lib/new-route-content";
 import { ExpertTalksView } from "@/components/shared/expert-talks-view";
 
-export const metadata: Metadata = {
-  title: "IRILLIC Expert Talks",
-  description:
-    "Expert Talks: IRILLIC Spotlight conversations, webinars, Beyond the Patient videos and short messages from surgeons across India.",
-};
+export function generateMetadata() {
+  return getNewRouteMetadata("expert-talks");
+}
 
 /**
  * Frontend Expert Talks page (/expert-talks) showcasing surgeon videos,
  * series/topic/speaker filters, and in-page modal playback.
  */
-export default function ExpertTalksPage() {
+export default async function ExpertTalksPage() {
+  const copy = await getNewRouteContent("expert-talks");
   return (
     <main id="main" className="et-page">
-      <ExpertTalksView />
+      <ExpertTalksView copy={copy} />
     </main>
   );
 }

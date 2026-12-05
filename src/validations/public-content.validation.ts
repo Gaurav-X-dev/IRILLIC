@@ -519,7 +519,11 @@ export const listingPageContentSchema = z.object({
 
 const navLinkSchema = z.object({
   label: z.string(),
-  href: safeUrl,
+  href: z
+    .string()
+    .trim()
+    .max(1500)
+    .refine(isSafePublicUrl, "Enter a valid page path or URL"),
   external: z.boolean().optional(),
 });
 const headerTabUrl = safeUrl.refine(
@@ -551,27 +555,84 @@ export const headerTabsSchema = z
           z.object({ title: z.string(), links: z.array(navLinkSchema) }),
         ]),
         feature: z.object({
-          image: z.string(),
-          href: z.string(),
+          image: z.string().trim(),
+          href: z.string().trim(),
           label: z.string(),
           title: z.string(),
           cta: z.string(),
         }),
         downloadsLabel: z.string(),
-        match: z.array(z.string()),
+        match: z.array(
+          z
+            .string()
+            .trim()
+            .max(240)
+            .refine(
+              (path) =>
+                path.startsWith("/") &&
+                isSafePublicUrl(path) &&
+                !/[?#]/.test(path),
+              "Enter an internal page route",
+            ),
+        ),
       })
       .superRefine((tab, ctx) => {
-        if (
-          tab.mode === "link" &&
-          !headerTabUrl.safeParse(tab.cta.href).success
+        function requireField(
+          valid: boolean,
+          path: Array<string | number>,
+          message: string,
         ) {
-          ctx.addIssue({
-            code: "custom",
-            path: ["cta", "href"],
-            message:
-              "Use an existing page path such as /careers or a full HTTP(S) URL",
-          });
+          if (!valid) ctx.addIssue({ code: "custom", path, message });
         }
+        if (tab.mode === "link") {
+          requireField(
+            headerTabUrl.safeParse(tab.cta.href).success,
+            ["cta", "href"],
+            "Use an existing page path such as /careers or a full HTTP(S) URL",
+          );
+          return;
+        }
+        requireField(
+          Boolean(tab.heading.trim()),
+          ["heading"],
+          "Enter a menu heading",
+        );
+        requireField(
+          Boolean(tab.cta.label.trim()),
+          ["cta", "label"],
+          "Enter a button label",
+        );
+        requireField(
+          Boolean(tab.feature.title.trim()),
+          ["feature", "title"],
+          "Enter a featured card title",
+        );
+        requireField(
+          isSafePublicUrl(tab.feature.href),
+          ["feature", "href"],
+          "Enter a valid featured card URL",
+        );
+        if (tab.feature.image.trim())
+          requireField(
+            headerTabUrl.safeParse(tab.feature.image.trim()).success,
+            ["feature", "image"],
+            "Enter an image path or HTTP(S) URL",
+          );
+        tab.columns.forEach((column, index) => {
+          if (column.links.length)
+            requireField(
+              Boolean(column.title.trim()),
+              ["columns", index, "title"],
+              "Enter a heading for this column",
+            );
+          column.links.forEach((link, linkIndex) =>
+            requireField(
+              Boolean(link.label.trim()),
+              ["columns", index, "links", linkIndex, "label"],
+              "Enter a link label",
+            ),
+          );
+        });
       }),
   )
   .superRefine((tabs, ctx) => {
@@ -595,7 +656,7 @@ export const siteChromeContentSchema = z.object({
     z.object({
       title: z.string(),
       section: z.string(),
-      href: z.string(),
+      href: safeUrl,
       keywords: z.string(),
     }),
   ),

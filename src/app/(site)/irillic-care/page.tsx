@@ -1,4 +1,7 @@
-import type { Metadata } from "next";
+import {
+  getNewRouteContent,
+  getNewRouteMetadata,
+} from "@/lib/new-route-content";
 import Link from "next/link";
 import { Building2, Handshake, Info, UserCheck, Wrench } from "lucide-react";
 import {
@@ -6,61 +9,54 @@ import {
   IrillicCareHero,
 } from "@/components/shared/irillic-care-view";
 
-export const metadata: Metadata = {
-  title: "IRILLIC Care | Learning Portal",
-  description:
-    "IRILLIC Care: learning portal for IRILLIC employees, distributors, partners and biomedical engineers.",
-};
+export function generateMetadata() {
+  return getNewRouteMetadata("irillic-care");
+}
 
 /**
  * Frontend IRILLIC Care page (/irillic-care) for internal teams, distributors,
  * partners, and biomedical engineers.
  */
-export default function IrillicCarePage() {
+export default async function IrillicCarePage() {
+  const copy = await getNewRouteContent("irillic-care");
   return (
     <main id="main" className="ic-page">
-      <IrillicCareHero />
+      <IrillicCareHero copy={copy} />
 
       <section className="ic-band" id="who" aria-labelledby="h-who">
         <div className="wrap">
           <div className="ic-sec-head">
-            <h2 id="h-who">Who IRILLIC Care is for</h2>
-            <p className="ic-lead">Four groups can sign in to IRILLIC Care.</p>
+            <h2 id="h-who">{copy.who.title}</h2>
+            <p className="ic-lead">{copy.who.text}</p>
           </div>
           <ul className="ic-aud">
             <li>
               <span className="ic-aud__ic">
                 <UserCheck size={28} aria-hidden="true" />
               </span>
-              <h3>IRILLIC team</h3>
-              <p>Learning for everyone at IRILLIC.</p>
+              <h3>{copy.who.heading}</h3>
+              <p>{copy.who.text2}</p>
             </li>
             <li>
               <span className="ic-aud__ic">
                 <Building2 size={28} aria-hidden="true" />
               </span>
-              <h3>Distributors</h3>
-              <p>
-                Learning for the partners who represent .nm HD and L.nm in their
-                regions.
-              </p>
+              <h3>{copy.who.heading2}</h3>
+              <p>{copy.who.text3}</p>
             </li>
             <li>
               <span className="ic-aud__ic">
                 <Handshake size={28} aria-hidden="true" />
               </span>
-              <h3>Partners</h3>
-              <p>Programmes for organisations working with IRILLIC.</p>
+              <h3>{copy.who.heading3}</h3>
+              <p>{copy.who.text4}</p>
             </li>
             <li>
               <span className="ic-aud__ic">
                 <Wrench size={28} aria-hidden="true" />
               </span>
-              <h3>Biomedical engineers and technicians</h3>
-              <p>
-                Learning for the hospital teams who keep IRILLIC systems ready
-                for every case.
-              </p>
+              <h3>{copy.who.heading4}</h3>
+              <p>{copy.who.text5}</p>
             </li>
           </ul>
           <div className="ic-surgeon">
@@ -68,12 +64,11 @@ export default function IrillicCarePage() {
               <Info size={22} color="#120304" />
             </span>
             <p>
-              <b>Surgeons:</b> IRILLIC Care is not open to surgeons yet. For
-              clinical training, workshops and case support, our clinical team
-              is happy to help.
+              <b>{copy.who.text6}</b>
+              {copy.who.text7}
             </p>
-            <Link className="ic-btn ic-btn--ink" href="/contact">
-              Talk to the clinical team
+            <Link className="ic-btn ic-btn--ink" href={copy.who.href}>
+              {copy.who.text8}
             </Link>
           </div>
         </div>
@@ -86,45 +81,38 @@ export default function IrillicCarePage() {
       >
         <div className="wrap">
           <div className="ic-sec-head">
-            <h2 id="h-how">How to get access</h2>
-            <p className="ic-lead">
-              IRILLIC Care is invite-only. Your login is linked to your work
-              email.
-            </p>
+            <h2 id="h-how">{copy.how.title}</h2>
+            <p className="ic-lead">{copy.how.text}</p>
           </div>
           <ol className="ic-steps">
             <li>
-              <h3>Get registered</h3>
-              <p>
-                Your IRILLIC contact registers your work email ID. New to
-                IRILLIC Care? Request access and we will set you up.
-              </p>
+              <h3>{copy.how.heading}</h3>
+              <p>{copy.how.text2}</p>
               <a className="ic-btn ic-btn--blue" href="#access">
-                Request access
+                {copy.how.linkLabel}
               </a>
             </li>
             <li>
-              <h3>Sign in</h3>
-              <p>
-                Open the IRILLIC Care portal and sign in with your email ID and
-                password.
-              </p>
-              <a className="ic-btn ic-btn--ink" href="#access">
-                Log in to IRILLIC Care
+              <h3>{copy.how.heading2}</h3>
+              <p>{copy.how.text3}</p>
+              <a
+                className="ic-btn ic-btn--ink"
+                href={copy.hero.portalUrl || "#access"}
+                target={copy.hero.portalUrl ? "_blank" : undefined}
+                rel={copy.hero.portalUrl ? "noopener noreferrer" : undefined}
+              >
+                {copy.how.linkLabel2}
               </a>
             </li>
             <li>
-              <h3>Start learning</h3>
-              <p>
-                Everything else happens on the IRILLIC Care portal, at your own
-                pace.
-              </p>
+              <h3>{copy.how.heading3}</h3>
+              <p>{copy.how.text4}</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <IrillicCareAccessForm />
+      <IrillicCareAccessForm copy={copy} />
 
       <section
         className="ic-band ic-band--canvas"
@@ -133,49 +121,32 @@ export default function IrillicCarePage() {
       >
         <div className="wrap ic-faq-grid">
           <div>
-            <h2 id="h-help">Help</h2>
+            <h2 id="h-help">{copy.help.title}</h2>
             <p className="ic-lead">
-              Still stuck? Write to{" "}
-              <a href="mailto:info@irillic.com">info@irillic.com</a>.
+              {copy.help.text}{" "}
+              <a href={copy.help.href}>{copy.help.linkLabel}</a>.
             </p>
           </div>
           <div>
             <details>
-              <summary>Who can join IRILLIC Care?</summary>
-              <p>
-                IRILLIC employees, distributors, partners, and biomedical
-                engineers and technicians at hospitals that use IRILLIC systems.
-              </p>
+              <summary>{copy.help.question}</summary>
+              <p>{copy.help.text2}</p>
             </details>
             <details>
-              <summary>Is IRILLIC Care open to surgeons?</summary>
-              <p>
-                Not yet. For clinical training, workshops and case support,
-                please contact our clinical team.
-              </p>
+              <summary>{copy.help.question2}</summary>
+              <p>{copy.help.text3}</p>
             </details>
             <details>
-              <summary>I forgot my password.</summary>
-              <p>
-                Use the password reset option on the IRILLIC Care sign-in page.
-                If that does not work, request access again with your work email
-                and we will help.
-              </p>
+              <summary>{copy.help.question3}</summary>
+              <p>{copy.help.text4}</p>
             </details>
             <details>
-              <summary>Is the portal part of this website?</summary>
-              <p>
-                No. IRILLIC Care is a separate learning application. This page
-                links to it, and you only enter your password on the portal
-                itself.
-              </p>
+              <summary>{copy.help.question4}</summary>
+              <p>{copy.help.text5}</p>
             </details>
             <details>
-              <summary>Can I use a personal email ID?</summary>
-              <p>
-                Please use your work email ID, so we can link your account to
-                your organisation and the systems you work with.
-              </p>
+              <summary>{copy.help.question5}</summary>
+              <p>{copy.help.text6}</p>
             </details>
           </div>
         </div>

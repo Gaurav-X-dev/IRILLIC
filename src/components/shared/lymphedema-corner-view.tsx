@@ -1,7 +1,12 @@
 "use client";
 
+import type { NewRouteContent } from "@/validations/new-route-content";
+
+type PageCopy = NewRouteContent<"lymphedema-corner">;
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { normalizeEducationPhone } from "@/lib/education-phone";
 
 interface VideoCardItem {
   yt: string;
@@ -11,74 +16,11 @@ interface VideoCardItem {
   light?: boolean;
 }
 
-const GALLERY = [
-  {
-    cat: "screening",
-    caption: "Lymphedema screening camp",
-    place: "Partner hospital, city",
-    date: "Month 2026",
-  },
-  {
-    cat: "screening",
-    caption: "ICG lymphography with IRILLIC .nm HD",
-    place: "Lymphedema clinic, city",
-    date: "Month 2026",
-  },
-  {
-    cat: "clinic",
-    caption: "Patient clinic: life after breast cancer",
-    place: "Partner hospital, city",
-    date: "Month 2026",
-  },
-  {
-    cat: "clinic",
-    caption: "Q&A with the lymphedema team",
-    place: "Partner hospital, city",
-    date: "Month 2026",
-  },
-  {
-    cat: "inclinic",
-    caption: "Reading the scan together",
-    place: "Lymphedema clinic, city",
-    date: "Month 2026",
-  },
-  {
-    cat: "inclinic",
-    caption: "Planning care with the therapist",
-    place: "Lymphedema clinic, city",
-    date: "Month 2026",
-  },
-] as const;
-
 const CAT_LABELS: Record<string, string> = {
   screening: "Lymphedema screening",
   clinic: "Patient clinic discussion",
   inclinic: "In-clinic conversation",
 };
-
-const STORIES = [
-  {
-    name: "Dr. Ashok B. C.",
-    meta: "HOD, Department of Plastic, Reconstructive and Aesthetic Surgery, and Chief of Medical Services, Aster Whitefield Hospital, Bangalore",
-    quote:
-      "ICG fluorescence imaging has completely changed the way I do breast reconstructions using DIEP flaps. It has also added a new dimension to preventing and treating lymphedema in patients.",
-    photo: "/images/lymphedema-corner/dr-ashok.jpg",
-  },
-  {
-    name: "Dr. Sanjit Agrawal",
-    meta: "Senior Consultant, Oncoplastic Breast Surgeon, Tata Cancer Hospital, Kolkata",
-    quote:
-      "I am grateful to IRILLIC for pioneering fluorescence technology in India since 2017. This cutting-edge equipment offers surgeons valuable insights, with the added benefit of adjustable sensitivity (1 to 5). This allows precise mapping of dye, lymphatics, lymph nodes, and flap perfusion, tailored to each procedure for improved outcomes.",
-    photo: "/images/lymphedema-corner/dr-sanjit.jpg",
-  },
-  {
-    name: "Dr. Ashutosh Mishra",
-    meta: "Associate Professor, Department of Surgical Oncology, AIIMS New Delhi",
-    quote:
-      "It is encouraging to see Indian companies such as IRILLIC contributing to fluorescence-guided surgery. The IRILLIC .nm system offers adjustable sensitivity, flexible probe positioning and a mobile platform suited to different OT environments and OPD based procedures.",
-    photo: "/images/lymphedema-corner/dr-ashutosh.jpg",
-  },
-];
 
 const ROLE_LABELS: Record<string, string> = {
   patient: "Woman after breast cancer treatment",
@@ -93,23 +35,35 @@ const CLINICIAN_ROLES = new Set(["doctor", "therapist", "hospital"]);
 /**
  * Interactive Colour/Mono camera view toggle for the Hero ICG lymphography lens.
  */
-export function HeroLensToggle() {
+export function HeroLensToggle({ copy }: { copy: PageCopy }) {
   const [view, setView] = useState<"colour" | "mono">("colour");
 
   return (
     <figure className="lc-lensfig">
       <div className="lc-lens">
         <Image
-          src={`/images/lymphedema-corner/ly-hand-${view}.jpg`}
+          src={
+            view === "colour"
+              ? copy.lensAndPlayer.image
+              : copy.lensAndPlayer.image2
+          }
           width={640}
           height={640}
-          alt="ICG lymphography of a hand: two bright injection points between the fingers and glowing lymph channels running towards the wrist"
+          alt={copy.lensAndPlayer.imageAlt}
           unoptimized
         />
-        <span className="lc-pin" style={{ left: "33%", top: "71%" }} aria-hidden="true">
+        <span
+          className="lc-pin"
+          style={{ left: "33%", top: "71%" }}
+          aria-hidden="true"
+        >
           1
         </span>
-        <span className="lc-pin" style={{ left: "47%", top: "37%" }} aria-hidden="true">
+        <span
+          className="lc-pin"
+          style={{ left: "47%", top: "37%" }}
+          aria-hidden="true"
+        >
           2
         </span>
       </div>
@@ -119,37 +73,32 @@ export function HeroLensToggle() {
           aria-pressed={view === "colour"}
           onClick={() => setView("colour")}
         >
-          Colour view
+          {copy.lensAndPlayer.linkLabel}
         </button>
         <button
           type="button"
           aria-pressed={view === "mono"}
           onClick={() => setView("mono")}
         >
-          Mono view
+          {copy.lensAndPlayer.linkLabel2}
         </button>
       </div>
       <ol className="lc-legend">
         <li>
           <b>1</b>
-          <span>A few tiny injections of ICG dye between the fingers</span>
+          <span>{copy.lensAndPlayer.text}</span>
         </li>
         <li>
           <b>2</b>
-          <span>
-            Lymph carries the dye along its channels, up the hand and arm
-          </span>
+          <span>{copy.lensAndPlayer.text2}</span>
         </li>
         <li className="lc-cam">
-          <b aria-hidden="true">&#9678;</b>
-          <span>
-            A near-infrared camera, held above the arm, shows the channels
-            glowing. No radiation.
-          </span>
+          <b aria-hidden="true">{copy.lensAndPlayer.text3}</b>
+          <span>{copy.lensAndPlayer.text4}</span>
         </li>
       </ol>
       <figcaption className="lc-credit">
-        Real ICG lymphography, IRILLIC .nm HD fluorescence imaging.
+        {copy.lensAndPlayer.caption}
       </figcaption>
     </figure>
   );
@@ -160,9 +109,11 @@ export function HeroLensToggle() {
  */
 export function LymphedemaVideoRow({
   videos,
+  copy,
   singleColumn = false,
 }: {
   videos: VideoCardItem[];
+  copy: PageCopy;
   singleColumn?: boolean;
 }) {
   const [activeVideo, setActiveVideo] = useState<{
@@ -205,9 +156,7 @@ export function LymphedemaVideoRow({
                   src={`https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/mqdefault.jpg`}
                   alt=""
                   loading="lazy"
-                  onError={() =>
-                    setBroken((prev) => new Set(prev).add(v.yt))
-                  }
+                  onError={() => setBroken((prev) => new Set(prev).add(v.yt))}
                 />
               ) : null}
               <svg viewBox="0 0 34 34" aria-hidden="true">
@@ -244,7 +193,7 @@ export function LymphedemaVideoRow({
           <div className="et-vd__bar">
             <span>{activeVideo?.title ?? ""}</span>
             <button type="button" onClick={() => setActiveVideo(null)}>
-              Close
+              {copy.player.linkLabel}
             </button>
           </div>
         </div>
@@ -318,20 +267,19 @@ function GalleryArtwork({ cat }: { cat: string }) {
 /**
  * Filterable screening camps & clinic photo gallery.
  */
-export function GallerySection() {
+export function GallerySection({ copy }: { copy: PageCopy }) {
   const [cat, setCat] = useState("all");
   const visible =
-    cat === "all" ? GALLERY : GALLERY.filter((g) => g.cat === cat);
+    cat === "all"
+      ? copy.galleryItems
+      : copy.galleryItems.filter((g) => g.cat === cat);
 
   return (
     <section className="lc-band" id="moments" aria-labelledby="h-moments">
       <div className="wrap">
         <div className="lc-sec-head">
-          <h2 id="h-moments">From our screening camps and clinics</h2>
-          <p className="lc-lead">
-            Lymphedema screening, patient clinic discussions and conversations
-            in the clinic.
-          </p>
+          <h2 id="h-moments">{copy.moments.title}</h2>
+          <p className="lc-lead">{copy.moments.text}</p>
         </div>
         <div className="lc-gtabs" role="group" aria-label="Filter photos">
           {[
@@ -354,10 +302,24 @@ export function GallerySection() {
           {visible.map((item) => (
             <li key={item.caption}>
               <div className="lc-ph">
-                <GalleryArtwork cat={item.cat} />
-                <span className="lc-ph__slot">
-                  Photo slot &middot; {CAT_LABELS[item.cat]}
-                </span>
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt || item.caption}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 350px"
+                    unoptimized
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <>
+                    <GalleryArtwork cat={item.cat} />
+                    <span className="lc-ph__slot">
+                      {copy.moments.text2}
+                      {CAT_LABELS[item.cat]}
+                    </span>
+                  </>
+                )}
               </div>
               <div>
                 <b>{item.caption}</b>
@@ -368,9 +330,7 @@ export function GallerySection() {
             </li>
           ))}
         </ul>
-        <p className="lc-consentnote">
-          Every photo is shared with the written consent of the people in it.
-        </p>
+        <p className="lc-consentnote">{copy.moments.text3}</p>
       </div>
     </section>
   );
@@ -379,7 +339,7 @@ export function GallerySection() {
 /**
  * Voices from the clinic + Share your story trigger, paired with the Screening Ask Form.
  */
-export function VoicesAndScreeningSection() {
+export function VoicesAndScreeningSection({ copy }: { copy: PageCopy }) {
   const [role, setRole] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -405,7 +365,8 @@ export function VoicesAndScreeningSection() {
     const nextErrors: Record<string, string> = {};
     if (!role) nextErrors.role = "Please fill this in.";
     if (!name.trim()) nextErrors.name = "Please fill this in.";
-    if (!phone.trim() || phone.replace(/\D/g, "").length < 8)
+    const mobile = normalizeEducationPhone(phone);
+    if (!mobile)
       nextErrors.phone = phone.trim()
         ? "Please check the number."
         : "Please fill this in.";
@@ -443,14 +404,21 @@ export function VoicesAndScreeningSection() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          kind: wantsDemo ? "demonstration" : "contact",
+          kind: "lymphedema-screening",
           name: name.trim(),
           email: email.trim(),
-          phone: phone.trim() || undefined,
+          phone: mobile ?? undefined,
           organisation: organisation.trim() || undefined,
           subject,
           message: fullMessage,
           website: honeypot,
+          metadata: {
+            page: "/lymphedema-corner",
+            role,
+            city: city.trim(),
+            demo: String(wantsDemo),
+            consent: String(consent),
+          },
         }),
       });
       const json = await response.json().catch(() => ({}));
@@ -476,14 +444,11 @@ export function VoicesAndScreeningSection() {
       >
         <div className="wrap">
           <div className="lc-sec-head">
-            <h2 id="h-stories">Voices from the clinic</h2>
-            <p className="lc-lead">
-              Surgeons on what ICG fluorescence imaging has changed in breast
-              cancer care and lymphedema.
-            </p>
+            <h2 id="h-stories">{copy.clinicVoices.title}</h2>
+            <p className="lc-lead">{copy.clinicVoices.text}</p>
           </div>
           <ul className="lc-stories">
-            {STORIES.map((story) => (
+            {copy.clinicStories.map((story) => (
               <li key={story.name} className="lc-story">
                 <q>{story.quote}</q>
                 <div className="lc-story__who">
@@ -504,18 +469,15 @@ export function VoicesAndScreeningSection() {
               </li>
             ))}
             <li className="lc-story lc-story--share">
-              <h3>Would you like to share your story?</h3>
-              <p>
-                Your experience can help another woman notice the signs sooner.
-                We only publish with your written consent.
-              </p>
+              <h3>{copy.clinicVoices.heading}</h3>
+              <p>{copy.clinicVoices.text2}</p>
               <p>
                 <a
                   className="lc-btn lc-btn--red"
                   href="#ask"
                   onClick={() => setMessage("I would like to share my story.")}
                 >
-                  Share your story
+                  {copy.clinicVoices.linkLabel}
                 </a>
               </p>
             </li>
@@ -526,88 +488,69 @@ export function VoicesAndScreeningSection() {
       <section className="lc-band" id="faq" aria-labelledby="h-faq">
         <div className="wrap lc-faq-grid">
           <div>
-            <h2 id="h-faq">Questions women ask</h2>
+            <h2 id="h-faq">{copy.faq.title}</h2>
             <p className="lc-lead">
-              Something else on your mind? <a href="#ask">Ask us</a>.
+              {copy.faq.text}
+              <a href="#ask">{copy.faq.linkLabel}</a>.
             </p>
           </div>
           <div>
             <details>
-              <summary>Can lymphedema be cured?</summary>
+              <summary>{copy.faq.question}</summary>
               <p>
-                There is no cure yet, but it can be managed well, and treatment
-                works better when it starts early. Care can include compression,
-                exercise, skin care, special massage and, for some women,
-                surgery.
+                {copy.faq.text2}
                 <sup>
                   <a href="#s5">5</a>
                 </sup>
               </p>
             </details>
             <details>
-              <summary>
-                My surgery was years ago. Can I still get lymphedema?
-              </summary>
+              <summary>{copy.faq.question2}</summary>
               <p>
-                Yes. It can start months or years after surgery or radiation,
-                and the risk stays for life. Keep watching for the early signs
-                on the side of your surgery.
+                {copy.faq.text3}
                 <sup>
                   <a href="#s5">5</a>
                 </sup>
               </p>
             </details>
             <details>
-              <summary>Does the ICG test hurt?</summary>
-              <p>
-                You feel a few small pinpricks from the injections between the
-                fingers and at the wrist. The camera is held above your arm.
-              </p>
+              <summary>{copy.faq.question3}</summary>
+              <p>{copy.faq.text4}</p>
             </details>
             <details>
-              <summary>Is ICG safe?</summary>
+              <summary>{copy.faq.question4}</summary>
               <p>
-                ICG has been used in medicine since 1959, and reactions are very
-                rare.
+                {copy.faq.text5}
                 <sup>
                   <a href="#s10">10</a>
                 </sup>
                 <sup>
                   <a href="#s11">11</a>
                 </sup>{" "}
-                Tell your doctor about any allergies, especially to iodine or
-                contrast dyes.
+                {copy.faq.text6}
               </p>
             </details>
             <details>
-              <summary>Is there any radiation?</summary>
+              <summary>{copy.faq.question5}</summary>
               <p>
-                No. The test uses near-infrared light and a dye, with no X-rays
-                or radioactive tracers.
+                {copy.faq.text7}
                 <sup>
                   <a href="#s9">9</a>
                 </sup>
               </p>
             </details>
             <details>
-              <summary>What can I do to lower my risk?</summary>
+              <summary>{copy.faq.question6}</summary>
               <p>
-                Look after the skin of that arm, stay active and keep to a
-                healthy weight, as your care team advises. Avoid tight bangles,
-                rings and sleeves on that side, and carry heavy bags with the
-                other arm.
+                {copy.faq.text8}
                 <sup>
                   <a href="#s5">5</a>
                 </sup>
               </p>
             </details>
             <details>
-              <summary>Where can I get an ICG lymphedema check?</summary>
-              <p>
-                Ask your breast surgeon or oncologist. You can also send us your
-                city below, and we will tell you about centres using IRILLIC
-                imaging near you.
-              </p>
+              <summary>{copy.faq.question7}</summary>
+              <p>{copy.faq.text9}</p>
             </details>
           </div>
         </div>
@@ -620,27 +563,25 @@ export function VoicesAndScreeningSection() {
       >
         <div className="wrap lc-ask-grid">
           <div>
-            <h2 id="h-ask">Ask about lymphedema screening</h2>
-            <p className="lc-lead">
-              For women, families and doctors. Tell us a little, and our team
-              will get back to you.
-            </p>
+            <h2 id="h-ask">{copy.ask.title}</h2>
+            <p className="lc-lead">{copy.ask.text}</p>
             <ul className="lc-ask-points">
               <li>
                 <span>
-                  <b>Women and families:</b> we will tell you about centres near
-                  you that use IRILLIC imaging.
+                  <b>{copy.ask.text2}</b>
+                  {copy.ask.text3}
                 </span>
               </li>
               <li>
                 <span>
-                  <b>Doctors and therapists:</b> bring ICG lymphography to your
-                  clinic with IRILLIC .nm HD.
+                  <b>{copy.ask.text4}</b>
+                  {copy.ask.text5}
                 </span>
               </li>
               <li>
                 <span>
-                  <b>Hospitals:</b> plan a lymphedema screening camp with us.
+                  <b>{copy.ask.text6}</b>
+                  {copy.ask.text7}
                 </span>
               </li>
             </ul>
@@ -649,7 +590,12 @@ export function VoicesAndScreeningSection() {
           <div className="lc-formcard">
             {submitted ? (
               <div className="lc-done">
-                <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                <svg
+                  width="56"
+                  height="56"
+                  viewBox="0 0 56 56"
+                  aria-hidden="true"
+                >
                   <circle cx="28" cy="28" r="28" fill="#fde7ef" />
                   <path
                     d="M18 29l7 7 13-15"
@@ -660,18 +606,16 @@ export function VoicesAndScreeningSection() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <h3>Thank you. We&rsquo;ll be in touch.</h3>
-                <p>
-                  Our team will get back to you soon. If your arm is red, hot or
-                  painful, or you have a fever, please see a doctor today.
-                </p>
+                <h3>{copy.ask.heading}</h3>
+                <p>{copy.ask.text8}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 <div className="lc-fgrid2">
                   <div className="lc-field lc-field--full">
                     <label htmlFor="a-role">
-                      I am <span className="lc-req">*</span>
+                      {copy.ask.fieldLabel}
+                      <span className="lc-req">{copy.ask.text9}</span>
                     </label>
                     <select
                       id="a-role"
@@ -685,18 +629,12 @@ export function VoicesAndScreeningSection() {
                       }}
                       required
                     >
-                      <option value="">Choose</option>
-                      <option value="patient">
-                        A woman who had breast cancer treatment
-                      </option>
-                      <option value="family">A family member or caregiver</option>
-                      <option value="doctor">A doctor</option>
-                      <option value="therapist">
-                        A lymphedema therapist or physiotherapist
-                      </option>
-                      <option value="hospital">
-                        From a hospital or clinic team
-                      </option>
+                      <option value="">{copy.ask.text10}</option>
+                      <option value="patient">{copy.ask.text11}</option>
+                      <option value="family">{copy.ask.text12}</option>
+                      <option value="doctor">{copy.ask.text13}</option>
+                      <option value="therapist">{copy.ask.text14}</option>
+                      <option value="hospital">{copy.ask.text15}</option>
                     </select>
                     {errors.role ? (
                       <span className="lc-err">{errors.role}</span>
@@ -705,7 +643,8 @@ export function VoicesAndScreeningSection() {
 
                   <div className="lc-field">
                     <label htmlFor="a-name">
-                      Your name <span className="lc-req">*</span>
+                      {copy.ask.fieldLabel2}
+                      <span className="lc-req">{copy.ask.text16}</span>
                     </label>
                     <input
                       id="a-name"
@@ -727,7 +666,8 @@ export function VoicesAndScreeningSection() {
 
                   <div className="lc-field">
                     <label htmlFor="a-phone">
-                      Mobile number <span className="lc-req">*</span>
+                      {copy.ask.fieldLabel3}
+                      <span className="lc-req">{copy.ask.text17}</span>
                     </label>
                     <input
                       id="a-phone"
@@ -751,7 +691,8 @@ export function VoicesAndScreeningSection() {
 
                   <div className="lc-field">
                     <label htmlFor="a-email">
-                      Email <span className="lc-req">*</span>
+                      {copy.ask.fieldLabel4}
+                      <span className="lc-req">{copy.ask.text18}</span>
                     </label>
                     <input
                       id="a-email"
@@ -774,7 +715,8 @@ export function VoicesAndScreeningSection() {
 
                   <div className="lc-field">
                     <label htmlFor="a-city">
-                      City <span className="lc-req">*</span>
+                      {copy.ask.fieldLabel5}
+                      <span className="lc-req">{copy.ask.text19}</span>
                     </label>
                     <input
                       id="a-city"
@@ -796,7 +738,7 @@ export function VoicesAndScreeningSection() {
 
                   {isClinician ? (
                     <div className="lc-field lc-field--full">
-                      <label htmlFor="a-org">Hospital or clinic</label>
+                      <label htmlFor="a-org">{copy.ask.fieldLabel6}</label>
                       <input
                         id="a-org"
                         name="organisation"
@@ -808,19 +750,15 @@ export function VoicesAndScreeningSection() {
                   ) : null}
 
                   <div className="lc-field lc-field--full">
-                    <label htmlFor="a-msg">
-                      Anything you would like to tell us?
-                    </label>
+                    <label htmlFor="a-msg">{copy.ask.fieldLabel7}</label>
                     <textarea
                       id="a-msg"
                       name="message"
-                      placeholder="For example, when you had surgery, or what you have noticed"
+                      placeholder={copy.ask.placeholder}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                     />
-                    <span className="lc-note">
-                      Please don&rsquo;t attach or type medical reports here.
-                    </span>
+                    <span className="lc-note">{copy.ask.text20}</span>
                   </div>
 
                   {isClinician ? (
@@ -831,10 +769,7 @@ export function VoicesAndScreeningSection() {
                           checked={demo}
                           onChange={(e) => setDemo(e.target.checked)}
                         />
-                        <span>
-                          I&rsquo;d like a demo of IRILLIC .nm HD for lymphedema
-                          screening
-                        </span>
+                        <span>{copy.ask.text21}</span>
                       </label>
                     </div>
                   ) : null}
@@ -852,8 +787,8 @@ export function VoicesAndScreeningSection() {
                         required
                       />
                       <span>
-                        I agree to be contacted by IRILLIC about this request.{" "}
-                        <span className="lc-req">*</span>
+                        {copy.ask.text22}{" "}
+                        <span className="lc-req">{copy.ask.text23}</span>
                       </span>
                     </label>
                     {errors.consent ? (
@@ -872,7 +807,7 @@ export function VoicesAndScreeningSection() {
                     overflow: "hidden",
                   }}
                 >
-                  <label htmlFor="a-web">Website</label>
+                  <label htmlFor="a-web">{copy.ask.fieldLabel8}</label>
                   <input
                     id="a-web"
                     name="website"

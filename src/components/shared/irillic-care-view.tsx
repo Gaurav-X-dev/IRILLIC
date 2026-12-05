@@ -1,26 +1,21 @@
 "use client";
 
+import type { NewRouteContent } from "@/validations/new-route-content";
+
+type PageCopy = NewRouteContent<"irillic-care">;
+
 import { useRef, useState } from "react";
 import { ArrowRight, Lock, LogIn, ShieldCheck } from "lucide-react";
-
-const ROLES = [
-  "IRILLIC employee",
-  "Distributor",
-  "Partner",
-  "Biomedical engineer",
-  "Technician",
-  "Other",
-];
-
-const SYSTEMS = [".nm HD", "L.nm 4K NIR", "L.nm White Light"];
+import { normalizeEducationPhone } from "@/lib/education-phone";
 
 /**
  * Interactive Hero actions (portal login notice) and Request Access form for /irillic-care.
  */
-export function IrillicCareHero() {
+export function IrillicCareHero({ copy }: { copy: PageCopy }) {
   const [showSoon, setShowSoon] = useState(false);
 
   const handleLoginClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (copy.hero.portalUrl) return;
     event.preventDefault();
     setShowSoon(true);
     document.getElementById("access")?.scrollIntoView({ behavior: "smooth" });
@@ -37,42 +32,31 @@ export function IrillicCareHero() {
     <section className="ic-band ic-hero" aria-labelledby="h1">
       <div className="wrap ic-hero__grid">
         <div>
-          <h1 id="h1">IRILLIC Care</h1>
-          <p className="ic-h-sub">
-            Learning for the people who sell, install and look after IRILLIC
-            imaging
-          </p>
-          <p className="ic-h-intro">
-            IRILLIC Care is our education programme for the IRILLIC team, our
-            distributors and partners, and the biomedical engineers and
-            technicians who keep our systems running. All learning happens on
-            the IRILLIC Care portal, a separate website.
-          </p>
+          <h1 id="h1">{copy.hero.title}</h1>
+          <p className="ic-h-sub">{copy.hero.text}</p>
+          <p className="ic-h-intro">{copy.hero.text2}</p>
           <div className="ic-cta">
             <a
               className="ic-btn ic-btn--white"
-              href="#access"
+              href={copy.hero.portalUrl || "#access"}
+              target={copy.hero.portalUrl ? "_blank" : undefined}
+              rel={copy.hero.portalUrl ? "noopener noreferrer" : undefined}
               onClick={handleLoginClick}
             >
               <LogIn size={18} aria-hidden="true" />
-              Log in to IRILLIC Care
+              {copy.hero.linkLabel}
             </a>
             <a className="ic-btn ic-btn--wline" href="#access">
-              Request access
+              {copy.hero.linkLabel2}
             </a>
           </div>
           <p className="ic-signin">
             <Lock size={18} aria-hidden="true" />
-            <span>
-              You sign in on the IRILLIC Care learning portal, a separate
-              application, with your work email ID and password. It opens in a
-              new tab.
-            </span>
+            <span>{copy.hero.text3}</span>
           </p>
           {showSoon ? (
             <p className="ic-soon" role="status">
-              The IRILLIC Care portal link is being set up. Request access below
-              and we will send it to you.
+              {copy.hero.text4}
             </p>
           ) : null}
         </div>
@@ -80,31 +64,29 @@ export function IrillicCareHero() {
         <div className="ic-passwrap" aria-label="Example learner pass">
           <div className="ic-pass">
             <div className="ic-pass__top">
-              <span className="ic-pass__brand">IRILLIC Care</span>
-              <span className="ic-pass__kind">Learner pass &middot; example</span>
+              <span className="ic-pass__brand">{copy.hero.text5}</span>
+              <span className="ic-pass__kind">{copy.hero.text6}</span>
             </div>
             <div className="ic-pass__me">
               <span className="ic-pass__av" aria-hidden="true">
-                RK
+                {copy.hero.text7}
               </span>
               <div>
-                <b>R. Kumar</b>
-                <span>Biomedical engineer &middot; Hospital, Bengaluru</span>
+                <b>{copy.hero.text8}</b>
+                <span>{copy.hero.text9}</span>
               </div>
             </div>
             <div className="ic-pass__sys">
-              <span>.nm HD</span>
-              <span>L.nm 4K NIR</span>
-              <span>L.nm White Light</span>
+              <span>{copy.hero.text10}</span>
+              <span>{copy.hero.text11}</span>
+              <span>{copy.hero.text12}</span>
             </div>
-            <p className="ic-pass__portal">
-              Your learning lives on the IRILLIC Care portal. Sign in with your
-              work email ID.
-            </p>
+            <p className="ic-pass__portal">{copy.hero.text13}</p>
             <div className="ic-pass__foot">
-              <small>Example pass</small>
+              <small>{copy.hero.text14}</small>
               <span className="ic-pass__go">
-                Open IRILLIC Care <ArrowRight size={14} aria-hidden="true" />
+                {copy.hero.text15}
+                <ArrowRight size={14} aria-hidden="true" />
               </span>
             </div>
           </div>
@@ -117,7 +99,7 @@ export function IrillicCareHero() {
 /**
  * Request access form connected to POST /api/enquiries.
  */
-export function IrillicCareAccessForm() {
+export function IrillicCareAccessForm({ copy }: { copy: PageCopy }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -152,8 +134,8 @@ export function IrillicCareAccessForm() {
       nextErrors.email = email.trim()
         ? "Please check the email ID."
         : "Please fill this in.";
-    if (phone.trim() && phone.replace(/\D/g, "").length < 8)
-      nextErrors.phone = "Please check the number.";
+    const mobile = normalizeEducationPhone(phone);
+    if (phone.trim() && !mobile) nextErrors.phone = "Please check the number.";
     if (!organisation.trim()) nextErrors.organisation = "Please fill this in.";
     if (!role) nextErrors.role = "Please fill this in.";
     if (!consent) nextErrors.consent = "Please tick to continue.";
@@ -177,14 +159,21 @@ export function IrillicCareAccessForm() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          kind: "contact",
+          kind: "irillic-care-access",
           name: name.trim(),
           email: email.trim(),
-          phone: phone.trim() || undefined,
+          phone: mobile ?? undefined,
           organisation: organisation.trim(),
-          subject: `IRILLIC Care access request (${role})`,
+          subject: "IRILLIC Care access request",
           message: fullMessage,
           website: honeypot,
+          systems: selectedSystems,
+          metadata: {
+            page: "/irillic-care",
+            role,
+            city: city.trim(),
+            consent: String(consent),
+          },
         }),
       });
       const json = await response.json().catch(() => ({}));
@@ -205,24 +194,23 @@ export function IrillicCareAccessForm() {
     <section className="ic-band" id="access" aria-labelledby="h-access">
       <div className="wrap ic-acc-grid">
         <div>
-          <h2 id="h-access">Request access</h2>
-          <p className="ic-lead">
-            Tell us who you are and the systems you work with. We will register
-            your work email and send you the sign-in details.
-          </p>
+          <h2 id="h-access">{copy.access.title}</h2>
+          <p className="ic-lead">{copy.access.text}</p>
           <p className="ic-safe">
             <ShieldCheck size={22} color="#0079ad" aria-hidden="true" />
-            <span>
-              We never ask for your password on this website. You only enter it
-              on the IRILLIC Care portal.
-            </span>
+            <span>{copy.access.text2}</span>
           </p>
         </div>
 
         <div className="ic-formcard">
           {submitted ? (
             <div className="ic-done">
-              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+              <svg
+                width="56"
+                height="56"
+                viewBox="0 0 56 56"
+                aria-hidden="true"
+              >
                 <circle cx="28" cy="28" r="28" fill="#e6f4fb" />
                 <path
                   d="M18 29l7 7 13-15"
@@ -233,18 +221,16 @@ export function IrillicCareAccessForm() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <h3>Thank you. Request received.</h3>
-              <p>
-                We will register your work email and send you the IRILLIC Care
-                sign-in details.
-              </p>
+              <h3>{copy.access.heading}</h3>
+              <p>{copy.access.text3}</p>
             </div>
           ) : (
             <form ref={formRef} onSubmit={handleSubmit} noValidate>
               <div className="ic-fgrid2">
                 <div className="ic-field">
                   <label htmlFor="c-name">
-                    Full name <span className="ic-req">*</span>
+                    {copy.access.fieldLabel}
+                    <span className="ic-req">{copy.access.text4}</span>
                   </label>
                   <input
                     id="c-name"
@@ -266,7 +252,8 @@ export function IrillicCareAccessForm() {
 
                 <div className="ic-field">
                   <label htmlFor="c-email">
-                    Work email ID <span className="ic-req">*</span>
+                    {copy.access.fieldLabel2}
+                    <span className="ic-req">{copy.access.text5}</span>
                   </label>
                   <input
                     id="c-email"
@@ -288,7 +275,7 @@ export function IrillicCareAccessForm() {
                 </div>
 
                 <div className="ic-field">
-                  <label htmlFor="c-phone">Mobile number</label>
+                  <label htmlFor="c-phone">{copy.access.fieldLabel3}</label>
                   <input
                     id="c-phone"
                     name="phone"
@@ -313,7 +300,8 @@ export function IrillicCareAccessForm() {
 
                 <div className="ic-field">
                   <label htmlFor="c-org">
-                    Organisation <span className="ic-req">*</span>
+                    {copy.access.fieldLabel4}
+                    <span className="ic-req">{copy.access.text6}</span>
                   </label>
                   <input
                     id="c-org"
@@ -335,7 +323,8 @@ export function IrillicCareAccessForm() {
 
                 <div className="ic-field">
                   <label htmlFor="c-role">
-                    Your role <span className="ic-req">*</span>
+                    {copy.access.fieldLabel5}
+                    <span className="ic-req">{copy.access.text7}</span>
                   </label>
                   <select
                     id="c-role"
@@ -349,8 +338,8 @@ export function IrillicCareAccessForm() {
                     }}
                     required
                   >
-                    <option value="">Choose</option>
-                    {ROLES.map((item) => (
+                    <option value="">{copy.access.text8}</option>
+                    {copy.accessRoles.map((item) => (
                       <option key={item} value={item}>
                         {item}
                       </option>
@@ -362,7 +351,7 @@ export function IrillicCareAccessForm() {
                 </div>
 
                 <div className="ic-field">
-                  <label htmlFor="c-city">City</label>
+                  <label htmlFor="c-city">{copy.access.fieldLabel6}</label>
                   <input
                     id="c-city"
                     name="city"
@@ -374,9 +363,9 @@ export function IrillicCareAccessForm() {
 
                 <div className="ic-field ic-field--full">
                   <fieldset>
-                    <legend>Systems you work with</legend>
+                    <legend>{copy.access.text9}</legend>
                     <div className="ic-checks">
-                      {SYSTEMS.map((sys) => (
+                      {copy.accessSystems.map((sys) => (
                         <label key={sys} className="ic-check">
                           <input
                             type="checkbox"
@@ -391,11 +380,11 @@ export function IrillicCareAccessForm() {
                 </div>
 
                 <div className="ic-field ic-field--full">
-                  <label htmlFor="c-msg">Anything else?</label>
+                  <label htmlFor="c-msg">{copy.access.fieldLabel7}</label>
                   <textarea
                     id="c-msg"
                     name="message"
-                    placeholder="Your IRILLIC contact, or the training you need"
+                    placeholder={copy.access.placeholder}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                   />
@@ -414,8 +403,8 @@ export function IrillicCareAccessForm() {
                       required
                     />
                     <span>
-                      I agree to be contacted by IRILLIC about IRILLIC Care
-                      access. <span className="ic-req">*</span>
+                      {copy.access.text10}
+                      <span className="ic-req">{copy.access.text11}</span>
                     </span>
                   </label>
                   {errors.consent ? (
@@ -434,7 +423,7 @@ export function IrillicCareAccessForm() {
                   overflow: "hidden",
                 }}
               >
-                <label htmlFor="c-web">Website</label>
+                <label htmlFor="c-web">{copy.access.fieldLabel8}</label>
                 <input
                   id="c-web"
                   name="website"

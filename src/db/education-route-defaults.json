@@ -1,0 +1,1008 @@
+{
+  "expert-talks": {
+    "title": "Expert Talks",
+    "summary": "Expert Talks: IRILLIC Spotlight conversations, webinars, Beyond the Patient videos and short messages from surgeons across India.",
+    "seo": {
+      "title": "IRILLIC Expert Talks",
+      "description": "Expert Talks: IRILLIC Spotlight conversations, webinars, Beyond the Patient videos and short messages from surgeons across India."
+    },
+    "content": {
+      "seriesLabels": {
+        "spotlight": "IRILLIC Spotlight",
+        "webinar": "Webinars & talks",
+        "btp": "Beyond the Patient",
+        "speaks": "Surgeon Speaks",
+        "workshop": "Workshops",
+        "linkedin": "LinkedIn"
+      },
+      "topicLabels": {
+        "breast": "Breast cancer",
+        "thyroid": "Thyroid",
+        "headneck": "Head & neck",
+        "slnb": "Sentinel node biopsy",
+        "reconstruction": "Breast reconstruction",
+        "lymphedema": "Lymphedema"
+      },
+      "featuredSettings": {
+        "yt": "iugF9UbbOXc"
+      },
+      "expertVideos": [
+        {
+          "yt": "iugF9UbbOXc",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "btp",
+          "title": "What every family should know about breast cancer",
+          "who": [
+            {
+              "name": "Prof. Chintamani",
+              "role": "Chairman, Surgical Oncology, Sir Ganga Ram Hospital, New Delhi"
+            }
+          ],
+          "date": "2026-10-15",
+          "len": 771,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "V7tl36ugdZc",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "btp",
+          "title": "Fluorescence imaging in breast surgery and reconstruction",
+          "who": [
+            {
+              "name": "Dr. Ashutosh Mishra",
+              "role": "Associate Professor, Surgical Oncology, AIIMS New Delhi"
+            }
+          ],
+          "date": "2026-10-22",
+          "len": 199,
+          "topics": ["breast", "reconstruction"]
+        },
+        {
+          "yt": "h5Mzwnrv8Ug",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "Preserving the parathyroid glands in thyroid surgery",
+          "who": [
+            {
+              "name": "Dr. Mandeep Singh Malhotra",
+              "role": "Director, Surgical & Molecular Oncology, CK Birla Hospital, New Delhi"
+            }
+          ],
+          "date": "2026-10-22",
+          "len": 209,
+          "topics": ["thyroid"]
+        },
+        {
+          "yt": "PjUp7uo96hE",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "ICG imaging in breast onco-surgery",
+          "who": [
+            {
+              "name": "Dr. Abhishek Sharma",
+              "role": "Senior Consultant, Breast Oncosurgery, Tata Medical Center, Kolkata"
+            }
+          ],
+          "date": "2026-07-02",
+          "len": 362,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "bG8PoveczbI",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "speaks",
+          "title": "A day in a breast cancer surgeon’s life",
+          "who": [
+            {
+              "name": "Dr. Neha Choudhary",
+              "role": "Head, Breast Oncology & Oncoplastic Surgery, Manipal Hospital, Kolkata"
+            }
+          ],
+          "date": "2025-11-12",
+          "len": 102,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "yPQ0CkLAm4I",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "workshop",
+          "title": "Head and neck surgery live workshop with IRILLIC .nm",
+          "who": [
+            {
+              "name": "Dr. Harsh Dhar",
+              "role": "Manipal Hospitals EM Bypass, Kolkata"
+            }
+          ],
+          "date": "2025-11-12",
+          "len": 29,
+          "topics": ["headneck"]
+        },
+        {
+          "yt": "dOSF6jk3D7A",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "speaks",
+          "title": "Fluorescence imaging in thyroid cancer surgery",
+          "who": [
+            {
+              "name": "Dr. Bhavin Vadodariya",
+              "role": "Surgical Oncologist, Head & Neck Cancer Surgeon, Epic Multispeciality Hospital, Ahmedabad"
+            }
+          ],
+          "date": "2025-09-22",
+          "len": 83,
+          "topics": ["thyroid"]
+        },
+        {
+          "yt": "qg6c1amKgfk",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "Fluorescence-guided thyroid surgery, part 2",
+          "who": [
+            {
+              "name": "Dr. Bhavin Vadodariya",
+              "role": "Surgical Oncologist, Head & Neck Cancer Surgeon, Epic Multispeciality Hospital, Ahmedabad"
+            }
+          ],
+          "date": "2025-04-22",
+          "len": 262,
+          "topics": ["thyroid"]
+        },
+        {
+          "yt": "LrQMx7XgZjU",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "Autofluorescence and ICG fluorescence in thyroid surgery, part 1",
+          "who": [
+            {
+              "name": "Dr. Bhavin Vadodariya",
+              "role": "Surgical Oncologist, Head & Neck Cancer Surgeon, Epic Multispeciality Hospital, Ahmedabad"
+            }
+          ],
+          "date": "2025-04-02",
+          "len": 524,
+          "topics": ["thyroid"]
+        },
+        {
+          "yt": "JrjzRHmnIbA",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "speaks",
+          "title": "Women’s Day: taking charge of your health",
+          "who": [
+            {
+              "name": "Dr. Seema Singh",
+              "role": "Principal Consultant, Surgical Oncology, Yashoda Hospitals; Founder, Astitva Foundation"
+            }
+          ],
+          "date": "2025-04-02",
+          "len": 254,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "rRCNJ2lh-Cw",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Current guidelines for sentinel lymph node biopsy",
+          "who": [
+            {
+              "name": "Prof. Dr. S. P. Somashekhar",
+              "role": "Chairman, Medical Advisory Board, Aster DM Healthcare"
+            }
+          ],
+          "date": "2025-04-02",
+          "len": 1511,
+          "topics": ["slnb", "breast"]
+        },
+        {
+          "yt": "Q4RDqmBv-gQ",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Applications of ICG in surgery",
+          "who": [
+            {
+              "name": "Prof. Dr. S. P. Somashekhar",
+              "role": "Chairman, Medical Advisory Board, Aster DM Healthcare"
+            }
+          ],
+          "date": "2025-04-02",
+          "len": 544,
+          "topics": ["slnb"]
+        },
+        {
+          "yt": "OkhJZeuPZJM",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Breast-conserving surgery with ICG-guided SLNB",
+          "who": [
+            {
+              "name": "Dr. Ashwin K. R.",
+              "role": ""
+            },
+            {
+              "name": "Prof. Dr. S. P. Somashekhar",
+              "role": "Chairman, Medical Advisory Board, Aster DM Healthcare"
+            }
+          ],
+          "date": "2025-04-02",
+          "len": 549,
+          "topics": ["slnb", "breast"]
+        },
+        {
+          "yt": "lR_SwjjGuuQ",
+          "li": "",
+          "org": "Association of Breast Surgeons of India",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Address to the Association of Breast Surgeons of India",
+          "who": [],
+          "date": "2025-04-02",
+          "len": 422,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "OvliyXVEw9o",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "speaks",
+          "title": "World Cancer Day message",
+          "who": [
+            {
+              "name": "Dr. Kanyadhara Lohita Krishna",
+              "role": "Consultant Oncoplastic Breast Surgeon, Sri Shankara Cancer Hospital & Research Centre"
+            }
+          ],
+          "date": "2025-02-10",
+          "len": 70,
+          "topics": ["breast"]
+        },
+        {
+          "yt": "apNpVGaZfQA",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "In conversation with Dr. Mandeep Singh Malhotra, part 1",
+          "who": [
+            {
+              "name": "Dr. Mandeep Singh Malhotra",
+              "role": "Director, Surgical & Molecular Oncology, CK Birla Hospital, New Delhi"
+            }
+          ],
+          "date": "2024-09-30",
+          "len": 472,
+          "topics": ["thyroid"]
+        },
+        {
+          "yt": "4EMkv67wL9M",
+          "li": "",
+          "org": "",
+          "restricted": true,
+          "series": "webinar",
+          "title": "Surgical management of post-mastectomy lymphedema",
+          "who": [
+            {
+              "name": "Dr. Ashok B. C.",
+              "role": "HOD, Plastic, Reconstructive & Aesthetic Surgery, Aster Whitefield Hospital, Bangalore"
+            }
+          ],
+          "date": "2024-09-04",
+          "len": 1074,
+          "topics": ["lymphedema", "breast"]
+        },
+        {
+          "yt": "WD9Wk_dl5BI",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "ICG in breast reconstruction: Chest Wall Perforator Webinar Series",
+          "who": [
+            {
+              "name": "Dr. Paloma",
+              "role": ""
+            }
+          ],
+          "date": "2024-09-04",
+          "len": 3760,
+          "topics": ["reconstruction", "breast"]
+        },
+        {
+          "yt": "BLJ62rKbIiE",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Indian solutions for Indian problems in breast cancer (ASICON 2020)",
+          "who": [
+            {
+              "name": "Prof. Dr. S. P. Somashekhar",
+              "role": "Chairman, Medical Advisory Board, Aster DM Healthcare"
+            }
+          ],
+          "date": "2024-09-04",
+          "len": 1369,
+          "topics": ["breast", "slnb"]
+        },
+        {
+          "yt": "KkOjMccKBHg",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "speaks",
+          "title": "A message from Dr. Narayana Subramaniam",
+          "who": [
+            {
+              "name": "Dr. Narayana Subramaniam",
+              "role": "Director, Head & Neck Surgery, SPARSH Hospital, Bengaluru"
+            }
+          ],
+          "date": "2024-09-04",
+          "len": 33,
+          "topics": ["headneck"]
+        },
+        {
+          "yt": "AOHNlkDlEBw",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "ICG-based SLNB as a standard of care, part 2",
+          "who": [
+            {
+              "name": "Dr. Sanjit Agrawal",
+              "role": "Senior Consultant, Breast Oncosurgery, Tata Medical Center, Kolkata"
+            }
+          ],
+          "date": "2024-08-23",
+          "len": 531,
+          "topics": ["slnb", "breast"]
+        },
+        {
+          "yt": "qd8bJLrzeoA",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "webinar",
+          "title": "Use of ICG in oncoplastic breast surgeries",
+          "who": [
+            {
+              "name": "Dr. Sanjit Agrawal",
+              "role": "Senior Consultant, Breast Oncosurgery, Tata Medical Center, Kolkata"
+            }
+          ],
+          "date": "2024-08-23",
+          "len": 2676,
+          "topics": ["breast", "slnb", "reconstruction", "lymphedema"]
+        },
+        {
+          "yt": "P7RrlMTfCVU",
+          "li": "",
+          "org": "",
+          "restricted": false,
+          "series": "spotlight",
+          "title": "ICG fluorescence in breast oncoplastic surgery, part 1",
+          "who": [
+            {
+              "name": "Dr. Sanjit Agrawal",
+              "role": "Senior Consultant, Breast Oncosurgery, Tata Medical Center, Kolkata"
+            }
+          ],
+          "date": "2024-06-13",
+          "len": 401,
+          "topics": ["breast", "slnb"]
+        }
+      ],
+      "hero": {
+        "title": "Expert Talks",
+        "text": "IRILLIC Spotlight conversations, webinars, Beyond the Patient videos and short messages from surgeons across India.",
+        "text2": "videos",
+        "text3": "surgeons",
+        "text4": "series",
+        "linkLabel": "Browse the library",
+        "href": "https://www.youtube.com/@irillicindia",
+        "linkLabel2": "Subscribe on YouTube",
+        "href2": "https://www.linkedin.com/company/irillicindia/",
+        "linkLabel3": "Follow us on LinkedIn"
+      },
+      "filters": {
+        "linkLabel": "All ",
+        "text": "All topics",
+        "placeholder": "Search a surgeon, hospital or topic"
+      },
+      "library": {
+        "title": "The library",
+        "text": " of ",
+        "text2": " videos",
+        "text3": "Opens on YouTube",
+        "listItem": "No videos match.",
+        "linkLabel": "Clear the filters"
+      },
+      "speakers": {
+        "title": "Speakers",
+        "text": " video"
+      },
+      "follow": {
+        "title": "New videos every month",
+        "text": "Follow IRILLIC for the next Spotlight, webinar and surgeon story.",
+        "href": "https://www.youtube.com/@irillicindia",
+        "linkLabel": "Subscribe on YouTube",
+        "href2": "https://www.linkedin.com/company/irillicindia/",
+        "linkLabel2": "Follow us on LinkedIn"
+      },
+      "player": {
+        "linkLabel": "Close"
+      }
+    }
+  },
+  "irillic-care": {
+    "title": "IRILLIC Care",
+    "summary": "IRILLIC Care: learning portal for IRILLIC employees, distributors, partners and biomedical engineers.",
+    "seo": {
+      "title": "IRILLIC Care | Learning Portal",
+      "description": "IRILLIC Care: learning portal for IRILLIC employees, distributors, partners and biomedical engineers."
+    },
+    "content": {
+      "who": {
+        "title": "Who IRILLIC Care is for",
+        "text": "Four groups can sign in to IRILLIC Care.",
+        "heading": "IRILLIC team",
+        "text2": "Learning for everyone at IRILLIC.",
+        "heading2": "Distributors",
+        "text3": "Learning for the partners who represent .nm HD and L.nm in their regions.",
+        "heading3": "Partners",
+        "text4": "Programmes for organisations working with IRILLIC.",
+        "heading4": "Biomedical engineers and technicians",
+        "text5": "Learning for the hospital teams who keep IRILLIC systems ready for every case.",
+        "text6": "Surgeons:",
+        "text7": " IRILLIC Care is not open to surgeons yet. For clinical training, workshops and case support, our clinical team is happy to help.",
+        "href": "/contact",
+        "text8": "Talk to the clinical team"
+      },
+      "how": {
+        "title": "How to get access",
+        "text": "IRILLIC Care is invite-only. Your login is linked to your work email.",
+        "heading": "Get registered",
+        "text2": "Your IRILLIC contact registers your work email ID. New to IRILLIC Care? Request access and we will set you up.",
+        "linkLabel": "Request access",
+        "heading2": "Sign in",
+        "text3": "Open the IRILLIC Care portal and sign in with your email ID and password.",
+        "linkLabel2": "Log in to IRILLIC Care",
+        "heading3": "Start learning",
+        "text4": "Everything else happens on the IRILLIC Care portal, at your own pace."
+      },
+      "help": {
+        "title": "Help",
+        "text": "Still stuck? Write to",
+        "href": "mailto:info@irillic.com",
+        "linkLabel": "info@irillic.com",
+        "question": "Who can join IRILLIC Care?",
+        "text2": "IRILLIC employees, distributors, partners, and biomedical engineers and technicians at hospitals that use IRILLIC systems.",
+        "question2": "Is IRILLIC Care open to surgeons?",
+        "text3": "Not yet. For clinical training, workshops and case support, please contact our clinical team.",
+        "question3": "I forgot my password.",
+        "text4": "Use the password reset option on the IRILLIC Care sign-in page. If that does not work, request access again with your work email and we will help.",
+        "question4": "Is the portal part of this website?",
+        "text5": "No. IRILLIC Care is a separate learning application. This page links to it, and you only enter your password on the portal itself.",
+        "question5": "Can I use a personal email ID?",
+        "text6": "Please use your work email ID, so we can link your account to your organisation and the systems you work with."
+      },
+      "accessRoles": [
+        "IRILLIC employee",
+        "Distributor",
+        "Partner",
+        "Biomedical engineer",
+        "Technician",
+        "Other"
+      ],
+      "accessSystems": [".nm HD", "L.nm 4K NIR", "L.nm White Light"],
+      "hero": {
+        "title": "IRILLIC Care",
+        "text": "Learning for the people who sell, install and look after IRILLIC imaging",
+        "text2": "IRILLIC Care is our education programme for the IRILLIC team, our distributors and partners, and the biomedical engineers and technicians who keep our systems running. All learning happens on the IRILLIC Care portal, a separate website.",
+        "linkLabel": "Log in to IRILLIC Care",
+        "linkLabel2": "Request access",
+        "text3": "You sign in on the IRILLIC Care learning portal, a separate application, with your work email ID and password. It opens in a new tab.",
+        "text4": "The IRILLIC Care portal link is being set up. Request access below and we will send it to you.",
+        "text5": "IRILLIC Care",
+        "text6": "Learner pass · example",
+        "text7": "RK",
+        "text8": "R. Kumar",
+        "text9": "Biomedical engineer · Hospital, Bengaluru",
+        "text10": ".nm HD",
+        "text11": "L.nm 4K NIR",
+        "text12": "L.nm White Light",
+        "text13": "Your learning lives on the IRILLIC Care portal. Sign in with your work email ID.",
+        "text14": "Example pass",
+        "text15": "Open IRILLIC Care ",
+        "portalUrl": ""
+      },
+      "access": {
+        "title": "Request access",
+        "text": "Tell us who you are and the systems you work with. We will register your work email and send you the sign-in details.",
+        "text2": "We never ask for your password on this website. You only enter it on the IRILLIC Care portal.",
+        "heading": "Thank you. Request received.",
+        "text3": "We will register your work email and send you the IRILLIC Care sign-in details.",
+        "fieldLabel": "Full name ",
+        "text4": "*",
+        "fieldLabel2": "Work email ID ",
+        "text5": "*",
+        "fieldLabel3": "Mobile number",
+        "fieldLabel4": "Organisation ",
+        "text6": "*",
+        "fieldLabel5": "Your role ",
+        "text7": "*",
+        "text8": "Choose",
+        "fieldLabel6": "City",
+        "text9": "Systems you work with",
+        "fieldLabel7": "Anything else?",
+        "placeholder": "Your IRILLIC contact, or the training you need",
+        "text10": "I agree to be contacted by IRILLIC about IRILLIC Care access. ",
+        "text11": "*",
+        "fieldLabel8": "Website"
+      }
+    }
+  },
+  "lymphedema-corner": {
+    "title": "Lymphedema Corner",
+    "summary": "Arm swelling after breast cancer (lymphedema): the early signs, how the ICG test shows lymph flow, the ways ICG is used in lymphedema care, and how IRILLIC is helping.",
+    "seo": {
+      "title": "Lymphedema Corner | IRILLIC",
+      "description": "Arm swelling after breast cancer (lymphedema): the early signs, how the ICG test shows lymph flow, the ways ICG is used in lymphedema care, and how IRILLIC is helping."
+    },
+    "content": {
+      "hero": {
+        "title": "Lymphedema Corner",
+        "text": "Caring for the arm after breast cancer",
+        "text2": "About 1 in 5 women develop swelling in the arm after breast cancer treatment.",
+        "text3": "It is called lymphedema, and it can start months or even years later.",
+        "text4": "Found early, it is easier to manage, and a simple light-based test can show changes in lymph flow before the arm looks swollen.",
+        "linkLabel": "Know the early signs",
+        "linkLabel2": "Ask about screening",
+        "text5": "Doctor or therapist?",
+        "linkLabel3": "See how ICG is used in lymphedema care"
+      },
+      "keyFacts": {
+        "text": "1 in 5",
+        "text2": "women develop arm lymphedema after breast cancer treatment.",
+        "text3": "Months or years",
+        "text4": "after treatment is when it can appear, and the risk stays for life. Keep watching.",
+        "text5": "women in India were diagnosed with breast cancer in 2022."
+      },
+      "what": {
+        "title": "What is lymphedema?",
+        "text": "Your body has a network of thin channels that carries a clear fluid called lymph away from your tissues. On its way, lymph passes through small glands called lymph nodes. Many of the nodes that drain your arm sit in your armpit.",
+        "text2": "Breast cancer surgery often removes some of these nodes to check for cancer, and radiation can scar the area.",
+        "text3": "With fewer working pathways, lymph from the arm can back up. The fluid collects, and the arm, hand, breast or chest swells. That swelling is lymphedema.",
+        "text4": "It is a known side effect of treatment, not something you did wrong. It cannot be cured yet, but it can be managed, and treatment works better when it starts early.",
+        "heading": "Before treatment",
+        "text5": "Hand and arm",
+        "text6": "collect lymph",
+        "text7": "Armpit lymph",
+        "text8": "nodes filter it",
+        "text9": "Back into the",
+        "text10": "blood stream",
+        "heading2": "After surgery or radiation to the armpit",
+        "text11": "Fluid collects:",
+        "text12": "the arm swells",
+        "text13": "Fewer nodes",
+        "text14": "and channels",
+        "text15": "Less lymph",
+        "text16": "gets through",
+        "text17": "The ICG test shows exactly where lymph is still flowing and where it is backing up."
+      },
+      "signs": {
+        "title": "Early signs to watch for",
+        "text": "Changes are often small at first, and you may notice them before anyone else can see them. Check the arm on the side of your surgery.",
+        "text2": "Bangles, rings or a watch feel tighter",
+        "text3": "on one side, or leave marks on the skin.",
+        "text4": "A heavy, full or tight feeling",
+        "text5": "in the arm, hand, breast, chest or back.",
+        "text6": "A sleeve or blouse feels tight",
+        "text7": "on one arm only.",
+        "text8": "Skin feels tight or thicker",
+        "text9": "than on the other arm.",
+        "text10": "Aching, or the arm moves less easily",
+        "text11": "than it used to.",
+        "text12": "Pain, redness or warmth",
+        "text13": "in the arm or hand. With fever, see a doctor the same day.",
+        "heading": "Who is at higher risk?",
+        "listItem": "Women who had lymph nodes removed from the armpit (axillary dissection) are about four times more likely to get it than women who had a sentinel node biopsy.",
+        "listItem2": "Radiation to the armpit lymph nodes.",
+        "listItem3": "Infection or injury in the arm on the treated side.",
+        "listItem4": "Higher body weight. Staying active and at a healthy weight may lower the risk.",
+        "text14": "Noticed any of these?",
+        "text15": " Tell your breast surgeon or oncologist. Any swelling should be checked by a doctor right away.",
+        "linkLabel": "Ask about screening"
+      },
+      "test": {
+        "title": "The ICG test: seeing lymph flow with light",
+        "text": "ICG lymphography is a quick, safe way to map the lymph channels, with no radioactive exposure.",
+        "text2": "This is how it works.",
+        "image": "/images/lymphedema-corner/ly-screening.jpg",
+        "video": "/images/lymphedema-corner/ly-screening.mp4",
+        "text3": "Your browser cannot play this video.",
+        "text4": "Early lymphedema screening with IRILLIC .nm: stages 0 to 3 in women after breast cancer surgery. Video: Dr. Ashok B. C., Manipal Lymphoedema Clinic, Manipal Hospital Bangalore.",
+        "text5": "A few tiny injections",
+        "text6": "A small amount of ICG, a green dye used in medicine since 1959, goes just under the skin between your fingers and at the wrist. You feel small pinpricks.",
+        "text7": "Lymph carries the dye",
+        "text8": "Your lymph channels pick up the dye and carry it up the arm, the same way they carry lymph.",
+        "text9": "The camera shows the pathways",
+        "text10": "In a dimly lit room, a near-infrared camera held above your arm shows the channels glowing on a screen. There is no radiation.",
+        "text11": "Your doctor reads the pattern",
+        "text12": "Healthy channels look like clear lines. Backflow patterns show where lymph is getting stuck, often before the arm looks swollen.",
+        "text13": "Is it safe?",
+        "text14": " Reactions to ICG are very rare.",
+        "text15": "ICG contains a small amount of iodide, so tell your doctor if you have ever reacted to a dye or have an iodine allergy.",
+        "title2": "What the patterns mean",
+        "text16": "As lymphedema progresses, the picture changes from clear lines to spreading backflow.",
+        "image2": "/images/lymphedema-corner/ly-linear.jpg",
+        "imageAlt": "Linear pattern: clear, straight glowing lymph channels",
+        "text17": "Healthy",
+        "heading": "Linear",
+        "text18": "Clear, straight channels carrying lymph up the arm.",
+        "image3": "/images/lymphedema-corner/ly-splash.jpg",
+        "imageAlt2": "Splash pattern: twisted channels with lymph starting to spill into the skin",
+        "text19": "Early sign",
+        "heading2": "Splash",
+        "text20": "Channels twist and lymph starts to spill back into the skin. At this stage, the change can often be reversed.",
+        "image4": "/images/lymphedema-corner/ly-stardust.jpg",
+        "imageAlt3": "Stardust pattern: scattered bright spots of lymph backflow",
+        "text21": "Valve damage",
+        "heading3": "Stardust",
+        "text22": "Scattered spots where lymph is flowing backwards. Harder to reverse.",
+        "image5": "/images/lymphedema-corner/ly-diffuse.jpg",
+        "imageAlt4": "Diffuse pattern: lymph spread widely through the skin",
+        "text23": "Severe",
+        "heading4": "Diffuse",
+        "text24": "Lymph has spread widely through the skin, with damaged valves and channels.",
+        "text25": "For clinicians:",
+        "text26": " these dermal backflow patterns underpin the Arm Dermal Backflow (ADB) and MD Anderson staging systems, both graded 0 to 5.",
+        "text27": "Images: IRILLIC .nm HD."
+      },
+      "testVideos": [
+        {
+          "restricted": false,
+          "light": false,
+          "yt": "PoTOEWBX6wE",
+          "title": "A normal arm and an affected arm, scanned with ICG",
+          "meta": "IRILLIC .nm · 1:20"
+        },
+        {
+          "restricted": false,
+          "light": false,
+          "yt": "ncUN94aMmjY",
+          "title": "New to fluorescence imaging? Our video for patients",
+          "meta": "IRILLIC · 1:47"
+        }
+      ],
+      "methods": {
+        "title": "How ICG helps, from first check to follow-up",
+        "text": "Six ways doctors and therapists use ICG in lymphedema care. Each one is explained in simple words, with a note for clinicians.",
+        "text2": "After surgery",
+        "heading": "Screening before swelling shows",
+        "text3": "A check of lymph flow in the months after breast cancer surgery can pick up changes before the arm swells, when care is simplest.",
+        "text4": "For clinicians:",
+        "text5": " ICG lymphography detects lymphatic disorder before circumference change. In one cohort, ICG-positive patients went on to develop lymphedema far more often (19.1% vs 2.4%).",
+        "text6": "Diagnosis",
+        "heading2": "Finding the stage",
+        "text7": "The pattern shows how far lymphedema has progressed, which helps your doctor choose the right care for you.",
+        "text8": "For clinicians:",
+        "text9": " linear, splash, stardust and diffuse patterns; ADB and MD Anderson stages 0 to 5.",
+        "text10": "Before surgery",
+        "heading3": "Planning lymphatic surgery",
+        "text11": "If an operation could help, ICG maps the channels that still work, so the surgeon knows where to make small cuts.",
+        "text12": "For clinicians:",
+        "text13": " pre-operative mapping of functional linear channels for lymphovenous anastomosis (LVA); ICG lymphography is the reference standard for target lymphatics.",
+        "text14": "In the operating room",
+        "heading4": "Guiding the surgeon",
+        "text15": "During surgery, the camera helps the surgeon find working channels, and protect healthy drainage when lymph nodes are moved from elsewhere in the body.",
+        "text16": "For clinicians:",
+        "text17": " intra-operative navigation for LVA; reverse lymphatic mapping to preserve donor-site drainage in vascularised lymph node transfer (VLNT).",
+        "text18": "Therapy",
+        "heading5": "Guiding lymphatic massage",
+        "text19": "Some lymphedema therapists use the ICG map to guide a special massage, manual lymph drainage, along the routes that still drain.",
+        "text20": "For clinicians:",
+        "text21": " fluoroscopy-guided MLD (“fill and flush”) maps working and alternative routes and needs specific training.",
+        "text22": "Evidence of added benefit over standard MLD is still mixed.",
+        "text23": "Follow-up",
+        "heading6": "Checking how treatment is working",
+        "text24": "Repeat scans show how lymph flow changes after treatment, and the same report can travel with you between clinics.",
+        "text25": "For clinicians:",
+        "text26": " post-operative evaluation of LVA results;",
+        "text27": "a standardised ICG reporting format avoids repeat testing when patients change centres.",
+        "text28": "IRILLIC .nm HD supports",
+        "text29": "Lymphedema screening",
+        "text30": "Early detection and management",
+        "text31": "Lymphography patterns",
+        "text32": "Surgical navigation and treatment planning",
+        "text33": "Mapping for LVA and VLNT",
+        "text34": "For clinicians, on our YouTube channel"
+      },
+      "methodsVideos": [
+        {
+          "restricted": true,
+          "light": true,
+          "yt": "4EMkv67wL9M",
+          "title": "Surgical management of post-mastectomy lymphedema",
+          "meta": "Webinar · Dr. Ashok B. C. · 17:54"
+        },
+        {
+          "restricted": false,
+          "light": true,
+          "yt": "qd8bJLrzeoA",
+          "title": "Use of ICG in oncoplastic breast surgeries",
+          "meta": "Webinar · 44:36"
+        }
+      ],
+      "irillic": {
+        "title": "How IRILLIC is helping",
+        "text": "Lymphedema can stay with a woman for the rest of her life. We want an early check to be a routine part of life after breast cancer, in every city, not only in a few big hospitals.",
+        "text2": "See Her, Not the Disease.",
+        "text3": "From Beyond the Patient, IRILLIC’s breast cancer awareness campaign",
+        "text4": "Watch the Beyond the Patient videos",
+        "heading": "Imaging made in India",
+        "text5": "IRILLIC .nm HD fluorescence imaging is designed and made in India. It shows lymphatic damage in real time and helps doctors detect and manage lymphedema early.",
+        "heading2": "An affordable, radiation-free test",
+        "text6": "ICG is safe, economical and widely available, and the test needs no radioactive tracer or nuclear medicine set-up.",
+        "heading3": "One way to read every scan",
+        "text7": "Surgeons at Manipal Hospital, Bangalore, built a standard ICG reporting format using the IRILLIC .nm system. Three clinicians agreed on 98.7% of findings, and patients carry the report to every review.",
+        "heading4": "Screening camps and clinics",
+        "text8": "With hospital partners, we take lymphedema screening and patient clinics to more women. See the photos below."
+      },
+      "irillicVideos": [
+        {
+          "restricted": false,
+          "light": false,
+          "yt": "iugF9UbbOXc",
+          "title": "What every family should know about breast cancer",
+          "meta": "Prof. Chintamani, Sir Ganga Ram Hospital, New Delhi · 12:51"
+        },
+        {
+          "restricted": false,
+          "light": false,
+          "yt": "V7tl36ugdZc",
+          "title": "Fluorescence imaging in breast surgery and reconstruction",
+          "meta": "Dr. Ashutosh Mishra, AIIMS New Delhi · 3:19"
+        }
+      ],
+      "sources": {
+        "title": "Sources",
+        "listItem": "DiSipio T, et al. Incidence of unilateral arm lymphoedema after breast cancer: a systematic review and meta-analysis. Lancet Oncol 2013.",
+        "href": "https://doi.org/10.1016/S1470-2045(13)70076-7",
+        "linkLabel": "doi.org/10.1016/S1470-2045(13)70076-7",
+        "listItem2": "Johns Hopkins Medicine. Breast cancer: lymphedema after treatment.",
+        "href2": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/breast-cancer/breast-cancer-lymphedema-after-treatment",
+        "linkLabel2": "hopkinsmedicine.org",
+        "listItem3": "World Cancer Research Fund. Breast cancer statistics, GLOBOCAN 2022.",
+        "href3": "https://www.wcrf.org/preventing-cancer/cancer-statistics/breast-cancer-statistics/",
+        "linkLabel3": "wcrf.org",
+        "listItem4": "Susan G. Komen. Lymphedema: signs and symptoms.",
+        "href4": "https://www.komen.org/breast-cancer/survivorship/health-concerns/lymphedema/",
+        "linkLabel4": "komen.org",
+        "listItem5": "University Hospitals. Breast cancer: lymphedema after treatment.",
+        "href5": "https://www.uhhospitals.org/health-information/health-and-wellness-library/article/adult-diseases-and-conditions-v0/lymphedema-following-a-mastectomy",
+        "linkLabel5": "uhhospitals.org",
+        "listItem6": "Yamamoto T. Near-infrared fluorescent lymphography. Springer, 2017.",
+        "href6": "https://rd.springer.com/chapter/10.1007/978-3-319-52423-8_26",
+        "linkLabel6": "springer.com",
+        "listItem7": "Prospective validation of indocyanine green lymphangiography staging of breast cancer-related lymphedema. Cancers 2021.",
+        "href7": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8063087",
+        "linkLabel7": "PMC8063087",
+        "listItem8": "Using ICG lymphography to screen breast cancer patients at high risk for lymphedema. Diagnostics 2022.",
+        "href8": "https://pubmed.ncbi.nlm.nih.gov/35454031/",
+        "linkLabel8": "PubMed 35454031",
+        "listItem9": "Chandrappa AB, et al. A novel way of standardization of ICG lymphangiography reporting. Indian J Plast Surg 2020;53(3):377–380. Manipal Hospital, Bangalore, using the IRILLIC .nm fluorescence imaging system.",
+        "href9": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7775219",
+        "linkLabel9": "PMC7775219",
+        "listItem10": "IC-Green (indocyanine green) prescribing information. US FDA.",
+        "href10": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/011525Orig1s042lbl.pdf",
+        "linkLabel10": "accessdata.fda.gov",
+        "listItem11": "Safety of indocyanine green for sentinel lymph node mapping in endometrial cancer. Int J Gynecol Cancer 2024.",
+        "href11": "https://pubmed.ncbi.nlm.nih.gov/38088181/",
+        "linkLabel11": "PubMed 38088181",
+        "listItem12": "Papadia A. Are allergic reactions to indocyanine green really that uncommon? Obstet Gynecol Rep 2017.",
+        "href12": "https://boris.unibe.ch/111339/1/OGR-1-111.pdf",
+        "linkLabel12": "boris.unibe.ch",
+        "listItem13": "Preoperative imaging for lymphaticovenous anastomosis. Radiology 2022.",
+        "href13": "https://pubs.rsna.org/doi/10.1148/radiol.212351",
+        "linkLabel13": "pubs.rsna.org",
+        "listItem14": "Reverse lymphatic mapping in vascularised lymph node transfer. J Vasc Surg Venous Lymphat Disord 2024.",
+        "href14": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11523469",
+        "linkLabel14": "PMC11523469",
+        "listItem15": "Cancer Research UK. Fluoroscopy guided manual lymphatic drainage.",
+        "href15": "https://www.cancerresearchuk.org/about-cancer/coping/physically/lymphoedema-and-cancer/treating/massage-manual-lymphatic-drainage/fluoroscopy-guided",
+        "linkLabel15": "cancerresearchuk.org",
+        "listItem16": "Devoogdt N, et al. The effectiveness of fluoroscopy-guided manual lymph drainage as part of decongestive lymphatic therapy in breast cancer-related lymphoedema: a randomised controlled trial. Cancers 2023.",
+        "href16": "https://www.mdpi.com/2072-6694/15/5/1545",
+        "linkLabel16": "mdpi.com",
+        "listItem17": "Application of imaging in lymphedema surgical therapies. Gland Surg 2020.",
+        "href17": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7225487",
+        "linkLabel17": "PMC7225487",
+        "listItem18": "Yamamoto T, et al. Indocyanine green lymphography: pre- and intra-operative navigation for lymphatic supermicrosurgery. Springer.",
+        "href18": "https://link.springer.com/chapter/10.1007/978-4-431-55528-5_41",
+        "linkLabel18": "springer.com",
+        "text": "This page is for awareness. It is not medical advice. Please talk to your doctor about your own care."
+      },
+      "galleryItems": [
+        {
+          "cat": "screening",
+          "caption": "Lymphedema screening camp",
+          "place": "Partner hospital, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        },
+        {
+          "cat": "screening",
+          "caption": "ICG lymphography with IRILLIC .nm HD",
+          "place": "Lymphedema clinic, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        },
+        {
+          "cat": "clinic",
+          "caption": "Patient clinic: life after breast cancer",
+          "place": "Partner hospital, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        },
+        {
+          "cat": "clinic",
+          "caption": "Q&A with the lymphedema team",
+          "place": "Partner hospital, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        },
+        {
+          "cat": "inclinic",
+          "caption": "Reading the scan together",
+          "place": "Lymphedema clinic, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        },
+        {
+          "cat": "inclinic",
+          "caption": "Planning care with the therapist",
+          "place": "Lymphedema clinic, city",
+          "date": "Month 2026",
+          "image": "",
+          "imageAlt": ""
+        }
+      ],
+      "clinicStories": [
+        {
+          "name": "Dr. Ashok B. C.",
+          "meta": "HOD, Department of Plastic, Reconstructive and Aesthetic Surgery, and Chief of Medical Services, Aster Whitefield Hospital, Bangalore",
+          "quote": "ICG fluorescence imaging has completely changed the way I do breast reconstructions using DIEP flaps. It has also added a new dimension to preventing and treating lymphedema in patients.",
+          "photo": "/images/lymphedema-corner/dr-ashok.jpg"
+        },
+        {
+          "name": "Dr. Sanjit Agrawal",
+          "meta": "Senior Consultant, Oncoplastic Breast Surgeon, Tata Cancer Hospital, Kolkata",
+          "quote": "I am grateful to IRILLIC for pioneering fluorescence technology in India since 2017. This cutting-edge equipment offers surgeons valuable insights, with the added benefit of adjustable sensitivity (1 to 5). This allows precise mapping of dye, lymphatics, lymph nodes, and flap perfusion, tailored to each procedure for improved outcomes.",
+          "photo": "/images/lymphedema-corner/dr-sanjit.jpg"
+        },
+        {
+          "name": "Dr. Ashutosh Mishra",
+          "meta": "Associate Professor, Department of Surgical Oncology, AIIMS New Delhi",
+          "quote": "It is encouraging to see Indian companies such as IRILLIC contributing to fluorescence-guided surgery. The IRILLIC .nm system offers adjustable sensitivity, flexible probe positioning and a mobile platform suited to different OT environments and OPD based procedures.",
+          "photo": "/images/lymphedema-corner/dr-ashutosh.jpg"
+        }
+      ],
+      "lensAndPlayer": {
+        "image": "/images/lymphedema-corner/ly-hand-colour.jpg",
+        "image2": "/images/lymphedema-corner/ly-hand-mono.jpg",
+        "imageAlt": "ICG lymphography of a hand: two bright injection points between the fingers and glowing lymph channels running towards the wrist",
+        "linkLabel": "Colour view",
+        "linkLabel2": "Mono view",
+        "text": "A few tiny injections of ICG dye between the fingers",
+        "text2": "Lymph carries the dye along its channels, up the hand and arm",
+        "text3": "◎",
+        "text4": "A near-infrared camera, held above the arm, shows the channels glowing. No radiation.",
+        "caption": "Real ICG lymphography, IRILLIC .nm HD fluorescence imaging."
+      },
+      "player": {
+        "linkLabel": "Close"
+      },
+      "moments": {
+        "title": "From our screening camps and clinics",
+        "text": "Lymphedema screening, patient clinic discussions and conversations in the clinic.",
+        "text2": "Photo slot · ",
+        "text3": "Every photo is shared with the written consent of the people in it."
+      },
+      "clinicVoices": {
+        "title": "Voices from the clinic",
+        "text": "Surgeons on what ICG fluorescence imaging has changed in breast cancer care and lymphedema.",
+        "heading": "Would you like to share your story?",
+        "text2": "Your experience can help another woman notice the signs sooner. We only publish with your written consent.",
+        "linkLabel": "Share your story"
+      },
+      "faq": {
+        "title": "Questions women ask",
+        "text": "Something else on your mind? ",
+        "linkLabel": "Ask us",
+        "question": "Can lymphedema be cured?",
+        "text2": "There is no cure yet, but it can be managed well, and treatment works better when it starts early. Care can include compression, exercise, skin care, special massage and, for some women, surgery.",
+        "question2": "My surgery was years ago. Can I still get lymphedema?",
+        "text3": "Yes. It can start months or years after surgery or radiation, and the risk stays for life. Keep watching for the early signs on the side of your surgery.",
+        "question3": "Does the ICG test hurt?",
+        "text4": "You feel a few small pinpricks from the injections between the fingers and at the wrist. The camera is held above your arm.",
+        "question4": "Is ICG safe?",
+        "text5": "ICG has been used in medicine since 1959, and reactions are very rare.",
+        "text6": "Tell your doctor about any allergies, especially to iodine or contrast dyes.",
+        "question5": "Is there any radiation?",
+        "text7": "No. The test uses near-infrared light and a dye, with no X-rays or radioactive tracers.",
+        "question6": "What can I do to lower my risk?",
+        "text8": "Look after the skin of that arm, stay active and keep to a healthy weight, as your care team advises. Avoid tight bangles, rings and sleeves on that side, and carry heavy bags with the other arm.",
+        "question7": "Where can I get an ICG lymphedema check?",
+        "text9": "Ask your breast surgeon or oncologist. You can also send us your city below, and we will tell you about centres using IRILLIC imaging near you."
+      },
+      "ask": {
+        "title": "Ask about lymphedema screening",
+        "text": "For women, families and doctors. Tell us a little, and our team will get back to you.",
+        "text2": "Women and families:",
+        "text3": " we will tell you about centres near you that use IRILLIC imaging.",
+        "text4": "Doctors and therapists:",
+        "text5": " bring ICG lymphography to your clinic with IRILLIC .nm HD.",
+        "text6": "Hospitals:",
+        "text7": " plan a lymphedema screening camp with us.",
+        "heading": "Thank you. We’ll be in touch.",
+        "text8": "Our team will get back to you soon. If your arm is red, hot or painful, or you have a fever, please see a doctor today.",
+        "fieldLabel": "I am ",
+        "text9": "*",
+        "text10": "Choose",
+        "text11": "A woman who had breast cancer treatment",
+        "text12": "A family member or caregiver",
+        "text13": "A doctor",
+        "text14": "A lymphedema therapist or physiotherapist",
+        "text15": "From a hospital or clinic team",
+        "fieldLabel2": "Your name ",
+        "text16": "*",
+        "fieldLabel3": "Mobile number ",
+        "text17": "*",
+        "fieldLabel4": "Email ",
+        "text18": "*",
+        "fieldLabel5": "City ",
+        "text19": "*",
+        "fieldLabel6": "Hospital or clinic",
+        "fieldLabel7": "Anything you would like to tell us?",
+        "placeholder": "For example, when you had surgery, or what you have noticed",
+        "text20": "Please don’t attach or type medical reports here.",
+        "text21": "I’d like a demo of IRILLIC .nm HD for lymphedema screening",
+        "text22": "I agree to be contacted by IRILLIC about this request.",
+        "text23": "*",
+        "fieldLabel8": "Website"
+      }
+    }
+  }
+}
