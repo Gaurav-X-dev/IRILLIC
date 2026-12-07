@@ -1,0 +1,36 @@
+{
+  "qr-chat": {
+    "title": "QR Chat",
+    "summary": "Chat with IRILLIC about fluorescence imaging, conferences and patient information.",
+    "seo": {
+      "title": "Chat with IRILLIC",
+      "description": "Chat with IRILLIC about fluorescence imaging for open and laparoscopic surgery, conferences and patient information."
+    },
+    "content": {
+      "hero": {
+        "label": "IRILLIC Support",
+        "title": "Chat with IRILLIC",
+        "text": "Ask us about IRILLIC fluorescence imaging. Open the chat or message us on WhatsApp."
+      },
+      "chatTopics": [
+        "Open surgery: IRILLIC .nm",
+        "Laparoscopic surgery: IRILLIC L.nm",
+        "Conferences",
+        "Patient information"
+      ],
+      "liveChat": {
+        "widgetCode": "siqaa6d7b0673e34e266772212d523c3558fe2584362b600f1a89b93da8fbdfeab1",
+        "autoOpen": false,
+        "chatButtonLabel": "Open the chat",
+        "chatLoadingMessage": "Opening the chat…",
+        "chatUnavailableMessage": "Chat is unavailable right now. You can reach us on WhatsApp, by phone or by email."
+      },
+      "whatsapp": {
+        "whatsappNumber": "+919900086946",
+        "whatsappMessage": "Hi IRILLIC, I'd like to know more about your imaging systems.",
+        "whatsappButtonLabel": "Message us on WhatsApp",
+        "showFloatingWhatsapp": true
+      }
+    }
+  }
+}

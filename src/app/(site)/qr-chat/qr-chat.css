@@ -1,0 +1,138 @@
+.qr-chat h1 {
+  margin: 14px 0 0;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.qr-chat__lead {
+  max-width: 58ch;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.qr-chat__topics,
+.qr-chat__contact,
+.qr-chat__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qr-chat__topics,
+.qr-chat__contact {
+  list-style: none;
+  padding: 0;
+}
+
+.qr-chat__topics {
+  margin: 22px 0 0;
+}
+
+.qr-chat__topics li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.qr-chat__actions {
+  margin-top: 26px;
+}
+
+.qr-chat__button,
+.qr-chat__contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qr-chat__button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.qr-chat__button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.qr-chat__button--chat {
+  background: var(--red);
+  color: white;
+}
+
+.qr-chat__button--chat:hover {
+  background: #b81b21;
+}
+
+.qr-chat__button--whatsapp,
+.qr-chat__float {
+  background: #25d366;
+  color: #0b3d1f;
+}
+
+.qr-chat__button--whatsapp:hover,
+.qr-chat__float:hover {
+  background: #1fbd5a;
+}
+
+.qr-chat__status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.qr-chat__status:empty {
+  margin-top: 0;
+}
+
+.qr-chat__contact {
+  column-gap: 26px;
+  margin: 22px 0 0;
+}
+
+.qr-chat__contact a {
+  color: var(--ink);
+}
+
+.qr-chat__contact a:hover {
+  text-decoration: underline;
+}
+
+.qr-chat__float {
+  position: fixed;
+  z-index: 120;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px -8px #0007;
+}
+
+body:has(#zsiq_float) .qr-chat__float {
+  bottom: calc(78px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 600px) {
+  .qr-chat__button {
+    width: 100%;
+  }
+  .qr-chat__lead {
+    font-size: 16px;
+  }
+}

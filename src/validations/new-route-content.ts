@@ -1,9 +1,15 @@
 import { z } from "zod";
 import existingDefaults from "@/db/new-route-defaults.json";
 import educationDefaults from "@/db/education-route-defaults.json";
+import qrChatDefaults from "@/db/qr-chat-defaults.json";
 import { isSafePublicUrl } from "@/lib/safe-url";
+import { qrChatContentSchema } from "./qr-chat.validation";
 
-export const routeDefaults = { ...existingDefaults, ...educationDefaults };
+export const routeDefaults = {
+  ...existingDefaults,
+  ...educationDefaults,
+  ...qrChatDefaults,
+};
 const defaults = routeDefaults;
 export type NewRouteSlug = keyof typeof defaults;
 
@@ -203,44 +209,49 @@ export function isNewRouteSlug(slug: string): slug is NewRouteSlug {
 const schemas = Object.fromEntries(
   Object.entries(defaults).map(([slug, page]) => [
     slug,
-    z.strictObject(
-      Object.fromEntries(
-        Object.entries(page.content).map(([section, value]) => {
-          if (Object.hasOwn(listSchemas, section))
-            return [section, listSchemas[section as keyof typeof listSchemas]];
-          return [
-            section,
-            z.strictObject(
-              Object.fromEntries(
-                Object.keys(value).map((field) => [
-                  field,
-                  /^href\d*$/.test(field)
-                    ? href
-                    : /^image\d*$/.test(field)
-                      ? webAsset
-                      : field === "video"
-                        ? slug === "careers"
-                          ? optionalImage.default("")
-                          : webAsset
-                        : field === "yt"
-                          ? youtubeId
-                          : field === "portalUrl"
-                            ? z.union([httpsUrl, z.literal("")])
-                            : field === "vimeoId"
-                              ? z
-                                  .string()
-                                  .regex(
-                                    /^\d{1,12}$/,
-                                    "Enter a numeric Vimeo video ID",
-                                  )
-                              : copyText,
-                ]),
-              ),
-            ),
-          ];
-        }),
-      ),
-    ),
+    slug === "qr-chat"
+      ? qrChatContentSchema
+      : z.strictObject(
+          Object.fromEntries(
+            Object.entries(page.content).map(([section, value]) => {
+              if (Object.hasOwn(listSchemas, section))
+                return [
+                  section,
+                  listSchemas[section as keyof typeof listSchemas],
+                ];
+              return [
+                section,
+                z.strictObject(
+                  Object.fromEntries(
+                    Object.keys(value).map((field) => [
+                      field,
+                      /^href\d*$/.test(field)
+                        ? href
+                        : /^image\d*$/.test(field)
+                          ? webAsset
+                          : field === "video"
+                            ? slug === "careers"
+                              ? optionalImage.default("")
+                              : webAsset
+                            : field === "yt"
+                              ? youtubeId
+                              : field === "portalUrl"
+                                ? z.union([httpsUrl, z.literal("")])
+                                : field === "vimeoId"
+                                  ? z
+                                      .string()
+                                      .regex(
+                                        /^\d{1,12}$/,
+                                        "Enter a numeric Vimeo video ID",
+                                      )
+                                  : copyText,
+                    ]),
+                  ),
+                ),
+              ];
+            }),
+          ),
+        ),
   ]),
 );
 

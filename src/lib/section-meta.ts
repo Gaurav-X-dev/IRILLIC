@@ -66,6 +66,23 @@ const HEADING_KEYS: Record<string, { label: string; description: string }> = {
 
 /** Keys that hold the actual content of a block. */
 const CONTENT_KEYS: Record<string, SectionMeta> = {
+  chatTopics: {
+    label: "Chat topics",
+    description: "The topic chips shown below the page introduction.",
+    group: "Lists and cards",
+  },
+  liveChat: {
+    label: "Zoho live chat",
+    description:
+      "The SalesIQ widget code, opening behaviour and chat feedback.",
+    group: "Page content",
+  },
+  whatsapp: {
+    label: "WhatsApp",
+    description:
+      "The business number, prefilled message and floating shortcut.",
+    group: "Contact",
+  },
   expertVideos: {
     label: "Expert video library",
     description: "Add talks, speakers, topics and video destinations.",

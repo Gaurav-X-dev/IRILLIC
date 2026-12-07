@@ -103,6 +103,7 @@ const sections: AdminNavSection[] = [
       { label: "Expert Talks", href: "/dashboard/page-expert-talks", icon: BookOpenText },
       { label: "Lymphedema Corner", href: "/dashboard/page-lymphedema-corner", icon: Stethoscope },
       { label: "IRILLIC Care", href: "/dashboard/page-irillic-care", icon: BookMarked },
+      { label: "QR Chat", href: "/dashboard/page-qr-chat", icon: MessageSquareText },
       { label: "Footer & global links", href: "/dashboard/page-site-chrome", icon: Layers },
       { label: "All website pages", href: "/dashboard/pages", icon: Layers },
     ],

@@ -17,6 +17,31 @@ export interface FieldMeta {
 }
 
 const FIELDS: Record<string, FieldMeta> = {
+  widgetCode: {
+    label: "Zoho SalesIQ widget code",
+    hint: "Paste the code after wc= from the SalesIQ embed link. Leave blank to disable live chat.",
+    weight: 10,
+  },
+  autoOpen: { label: "Open chat automatically", weight: 12 },
+  chatButtonLabel: { label: "Chat button text", weight: 20 },
+  chatLoadingMessage: { label: "Chat loading message", weight: 25 },
+  chatUnavailableMessage: { label: "Chat unavailable message", weight: 26 },
+  whatsappNumber: {
+    label: "WhatsApp business number",
+    hint: "Include + and the country code, for example +919900086946.",
+    weight: 20,
+  },
+  whatsappMessage: {
+    label: "Prefilled WhatsApp message",
+    weight: 30,
+    long: true,
+  },
+  whatsappButtonLabel: { label: "WhatsApp button text", weight: 35 },
+  showFloatingWhatsapp: {
+    label: "Show floating WhatsApp shortcut",
+    weight: 40,
+  },
+  chatTopics: { label: "Chat topics", weight: 20 },
   // Identity and headings
   label: {
     label: "Eyebrow",

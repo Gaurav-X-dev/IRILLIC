@@ -13,15 +13,16 @@ import {
   isNewRouteSlug,
   parseNewRouteContent,
   routeDefaults as defaults,
+  type NewRouteSlug,
 } from "@/validations/new-route-content";
 import educationDefaults from "./education-route-defaults.json";
 import { contentEntries, pageSections } from "./schema";
 
-export async function installNewRoutes(db: Database) {
+export async function installNewRoutes(db: Database, only?: NewRouteSlug) {
   await db.transaction(async (tx) => {
     let installedEducationPage = false;
     for (const [slug, page] of Object.entries(defaults)) {
-      if (!isNewRouteSlug(slug)) continue;
+      if (!isNewRouteSlug(slug) || (only && slug !== only)) continue;
       parseNewRouteContent(slug, page.content);
       const [inserted] = await tx
         .insert(contentEntries)
@@ -96,6 +97,7 @@ export async function installNewRoutes(db: Database) {
         );
     }
 
+    if (only) return;
     const [entry] = await tx
       .select()
       .from(contentEntries)

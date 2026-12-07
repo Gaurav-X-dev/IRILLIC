@@ -756,7 +756,7 @@ export function VisualEditor({
           onChange={(event) => onChange(event.target.checked)}
           className="h-4 w-4 accent-cyan-600"
         />
-        {pretty(label)}
+        {fieldMeta(label).label}
       </label>
     );
   if (typeof value === "number")
