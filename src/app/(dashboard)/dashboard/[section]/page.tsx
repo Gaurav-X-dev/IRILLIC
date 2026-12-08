@@ -56,20 +56,22 @@ const sections = {
 async function loadEditablePageSections(page: { id: string; slug: string }) {
   const rows = await cmsService.pageSections(page.id);
   if (page.slug !== "careers") return rows;
-  return rows.map((row) =>
-    row.sectionKey === "hero" &&
-    row.data &&
-    typeof row.data === "object" &&
-    !Array.isArray(row.data)
-      ? {
-          ...row,
-          data: {
-            openingsUrl: routeDefaults.careers.content.hero.openingsUrl,
-            ...row.data,
-          },
-        }
-      : row,
-  );
+  return rows
+    .filter((row) => row.sectionKey !== "openings")
+    .map((row) =>
+      row.sectionKey === "hero" &&
+      row.data &&
+      typeof row.data === "object" &&
+      !Array.isArray(row.data)
+        ? {
+            ...row,
+            data: {
+              openingsUrl: routeDefaults.careers.content.hero.openingsUrl,
+              ...row.data,
+            },
+          }
+        : row,
+    );
 }
 
 export default async function SectionPage({

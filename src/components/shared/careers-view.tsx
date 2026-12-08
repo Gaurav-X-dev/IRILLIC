@@ -41,7 +41,14 @@ function isValidResume(file: File | null): boolean {
 /**
  * Interactive video player, hiring teams selector, and application form for /careers.
  */
-export function CareersView({ copy }: { copy: NewRouteContent<"careers"> }) {
+export function CareersView({
+  copy,
+}: {
+  copy: Pick<
+    NewRouteContent<"careers">,
+    "application" | "experience" | "film" | "hiring" | "teams"
+  >;
+}) {
   const [playingVideo, setPlayingVideo] = useState(false);
   const [posterHidden, setPosterHidden] = useState(false);
 

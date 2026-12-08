@@ -1,4 +1,4 @@
-import { and, count, eq, gte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
@@ -13,6 +13,9 @@ import { emailSchema } from "@/validations/setting.validation";
 
 const maxResumeBytes = 5 * 1024 * 1024;
 const maxRequestBytes = maxResumeBytes + 32 * 1024;
+const submissionWindowMs = 60 * 60 * 1000;
+const deliveryLimit = 5;
+const attemptLimit = 10;
 const application = z.strictObject({
   name: z.string().trim().min(2).max(180),
   email: z.string().trim().max(255).pipe(z.email()),
@@ -33,8 +36,8 @@ const application = z.strictObject({
   resume: z.file().min(1).max(maxResumeBytes),
 });
 
-function failure(error: string, status: number) {
-  return NextResponse.json({ success: false, error }, { status });
+function failure(error: string, status: number, headers?: HeadersInit) {
+  return NextResponse.json({ success: false, error }, { status, headers });
 }
 
 export async function POST(request: Request) {
@@ -101,33 +104,54 @@ export async function POST(request: Request) {
       return failure("Applications are temporarily unavailable.", 503);
 
     const ip = clientIp(request);
-    const allowed = await db.transaction(async (tx) => {
+    const slot = await db.transaction(async (tx) => {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtext(${`careers:${ip}`}))`,
       );
-      const [recent] = await tx
-        .select({ total: count() })
+      const now = Date.now();
+      const recent = await tx
+        .select({
+          createdAt: securityEvents.createdAt,
+          success: securityEvents.success,
+        })
         .from(securityEvents)
         .where(
           and(
             eq(securityEvents.event, "careers_submission"),
             eq(securityEvents.ipAddress, ip),
-            gte(
-              securityEvents.createdAt,
-              new Date(Date.now() - 60 * 60 * 1000),
-            ),
+            gte(securityEvents.createdAt, new Date(now - submissionWindowMs)),
           ),
-        );
-      if (recent.total >= 5) return false;
-      await tx.insert(securityEvents).values({
-        event: "careers_submission",
-        ipAddress: ip,
-        success: true,
-      });
-      return true;
+        )
+        .orderBy(desc(securityEvents.createdAt))
+        .limit(attemptLimit);
+      const deliveries = recent.filter((attempt) => attempt.success);
+      const limitedAt = Math.max(
+        deliveries[deliveryLimit - 1]?.createdAt.getTime() ?? 0,
+        recent[attemptLimit - 1]?.createdAt.getTime() ?? 0,
+      );
+      if (limitedAt)
+        return {
+          retryAfter: Math.max(
+            1,
+            Math.ceil((limitedAt + submissionWindowMs - now) / 1000),
+          ),
+        };
+
+      // Reserve a slot before sending so concurrent requests share the limit.
+      const [reservation] = await tx
+        .insert(securityEvents)
+        .values({ event: "careers_submission", ipAddress: ip, success: true })
+        .returning({ id: securityEvents.id });
+      return { id: reservation.id };
     });
-    if (!allowed)
-      return failure("Too many applications. Please try later.", 429);
+    if (slot.retryAfter !== undefined) {
+      const minutes = Math.ceil(slot.retryAfter / 60);
+      return failure(
+        `Too many application attempts. Please try again in about ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`,
+        429,
+        { "Retry-After": String(slot.retryAfter) },
+      );
+    }
     await sendMail({
       to: recipient.data,
       replyTo: input.email,
@@ -148,6 +172,13 @@ export async function POST(request: Request) {
           contentType: "application/pdf",
         },
       ],
+    }).catch(async (error: unknown) => {
+      // Retain the attempt for auditing and the attempt limit, but release its delivery slot.
+      await db
+        .update(securityEvents)
+        .set({ success: false })
+        .where(eq(securityEvents.id, slot.id));
+      throw error;
     });
     return NextResponse.json({ success: true }, { status: 201 });
   } catch {

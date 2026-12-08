@@ -5,7 +5,6 @@ import {
 } from "@/lib/new-route-content";
 import Image from "next/image";
 import {
-  ArrowUpRight,
   Building2,
   Eye,
   Globe,
@@ -26,6 +25,7 @@ const reasonIcons = { Eye, Monitor, Globe, GraduationCap };
 
 export default async function CareersPage() {
   const copy = await getNewRouteContent("careers");
+  const { application, experience, film, hiring, teams } = copy;
   return (
     <main id="main" className="cr-page">
       <section className="cr-band cr-hero" aria-labelledby="h1">
@@ -107,42 +107,7 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      <CareersView copy={copy} />
-
-      <section className="cr-band" id="openings" aria-labelledby="h-open">
-        <div className="wrap">
-          <div className="cr-open-head">
-            <div>
-              <span className="label">{copy.openings.label}</span>
-              <h2 id="h-open" style={{ marginTop: 12 }}>
-                {copy.openings.title}
-                <span className="dot">.</span>
-              </h2>
-              <p className="cr-lead">{copy.openings.text}</p>
-            </div>
-          </div>
-          <div className="cr-jobs-foot">
-            <a
-              className="cr-btn cr-btn--red"
-              href={copy.openings.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {copy.openings.linkLabel}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <a
-              className="cr-btn cr-btn--ink"
-              href={copy.openings.href2}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {copy.openings.linkLabel2}
-            </a>
-          </div>
-          <p className="cr-jobs-note">{copy.openings.text2}</p>
-        </div>
-      </section>
+      <CareersView copy={{ application, experience, film, hiring, teams }} />
     </main>
   );
 }
