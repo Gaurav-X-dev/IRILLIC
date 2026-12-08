@@ -1847,14 +1847,6 @@ body.is-locked {
 }
 
 @media (max-width: 1100px) {
-  .subhero--about .subhero__grid--media {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .subhero--about .subhero__media {
-    width: min(680px, 100%);
-    max-width: none;
-  }
   :root {
     --pad: 28px;
   }
@@ -2017,13 +2009,6 @@ body.is-locked {
 }
 
 @media (max-width: 640px) {
-  .subhero--about .subhero__title {
-    font-size: clamp(32px, 10vw, 42px);
-  }
-  .subhero--about .subhero__media {
-    border-width: 5px;
-    border-radius: 14px;
-  }
   :root {
     --pad: 16px;
     --hdr: 64px;
@@ -2451,6 +2436,7 @@ body:has(.hdr.is-hidden) .subnav {
 .subnav ul {
   display: flex;
   gap: 4px;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -4571,14 +4557,19 @@ dialog.modal[open] {
 }
 @media (max-width: 1100px) {
   .subhero__grid--media,
+  .subhero--about .subhero__grid--media,
   .phero__grid,
   .story,
   .synergy,
   .compat,
   .contact-split,
   .spec-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
+  }
+  .subhero--about .subhero__media {
+    width: min(680px, 100%);
+    max-width: none;
   }
   .subhero__media {
     max-width: 640px;
@@ -4597,7 +4588,7 @@ dialog.modal[open] {
   }
   .footer__top,
   .footer__top:has(.footer__cols--5) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .footer__cols--5 {
     grid-template-columns: repeat(3, 1fr);
@@ -4606,16 +4597,16 @@ dialog.modal[open] {
 }
 @media (max-width: 960px) {
   .systems {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .workflow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .workflow::before {
     display: none;
   }
   .enquiries {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .footer__cols {
     grid-template-columns: repeat(2, 1fr);
@@ -4627,6 +4618,20 @@ dialog.modal[open] {
 @media (max-width: 640px) {
   .subhero {
     padding: 24px 0 64px;
+  }
+  .subhero--about .subhero__grid--media {
+    gap: 28px;
+  }
+  .subhero--about .subhero__title {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+  .subhero--about .subhero__media {
+    aspect-ratio: 16 / 9;
+    border-width: 5px;
+    border-radius: 14px;
+  }
+  .subhero--about .subhero__media video {
+    object-fit: contain;
   }
   .crumbs {
     margin-bottom: 36px;
@@ -4647,7 +4652,7 @@ dialog.modal[open] {
   .certs,
   .res-grid,
   .enquiries {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .modal__body {
     padding: 40px 24px 28px;
@@ -4734,13 +4739,27 @@ dialog.modal[open] {
     aspect-ratio: 4 / 3;
   }
   .footer__cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cta-band__inner {
     padding-block: 64px;
   }
   .cta-band__actions > * {
     flex: 1 1 100%;
+  }
+  .site main :is(.pill, .link-pill, .cr-btn, .et-btn, .lc-btn, .ic-btn) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .site main :is(input, select, textarea) {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .footer__addr a,
+  .enquiry em {
+    overflow-wrap: anywhere;
   }
 }
 
