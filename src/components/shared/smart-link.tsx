@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
+import { SupportChatLink } from "@/components/shared/qr-chat-actions";
 
 /**
  * A link that routes through Next where it can, and stays an ordinary anchor
@@ -13,8 +14,16 @@ import type { AnchorHTMLAttributes } from "react";
 export function SmartLink({
   href,
   children,
+  supportChat = false,
   ...rest
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { supportChat?: boolean }) {
+  if (supportChat || (href && /^\/contact\/?#enquiries$/.test(href)))
+    return (
+      <SupportChatLink href={href} {...rest}>
+        {children}
+      </SupportChatLink>
+    );
+
   const routable =
     typeof href === "string" &&
     // A leading slash, but not "//host", which is an external URL.

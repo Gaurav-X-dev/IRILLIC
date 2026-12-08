@@ -26,9 +26,9 @@ function FooterLink({ link }: { link: NavLink }) {
     );
   }
   return (
-    <Link href={link.href}>
+    <SmartLink href={link.href}>
       {icon} {link.label}
-    </Link>
+    </SmartLink>
   );
 }
 

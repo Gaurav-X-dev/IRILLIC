@@ -224,6 +224,21 @@ test("a setting is rejected with the field it belongs to", () => {
   );
 });
 
+test("Careers SMTP recipient accepts one valid mailbox", () => {
+  assert.deepEqual(
+    validateSettingValues("smtp", {
+      careersApplicationEmail: " jobs@example.com ",
+    }),
+    { careersApplicationEmail: "jobs@example.com" },
+  );
+  for (const email of ["", "••••••••", "one@example.com,two@example.com"]) {
+    assert.throws(
+      () => validateSettingValues("smtp", { careersApplicationEmail: email }),
+      { field: "careersApplicationEmail" },
+    );
+  }
+});
+
 test("an upload limit is raised for video only", () => {
   assert.equal(uploadLimitMb("video/mp4"), 20);
   assert.equal(uploadLimitMb("image/png"), 10);

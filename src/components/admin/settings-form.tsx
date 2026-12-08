@@ -137,6 +137,15 @@ const SMTP_GROUPS: FieldGroup[] = [
         hint: "Every website enquiry is copied to this address.",
         full: true,
       },
+      {
+        name: "careersApplicationEmail",
+        label: "Careers application email",
+        type: "email",
+        required: true,
+        maxLength: 255,
+        hint: "Applications and attached PDF résumés are sent to this address.",
+        full: true,
+      },
     ],
   },
 ];

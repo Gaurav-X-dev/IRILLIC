@@ -317,13 +317,14 @@ export default async function ContactPage() {
                 <SmartLink
                   className="enquiry reveal"
                   href={`mailto:${contact.email}?subject=${encodeURIComponent(subject)}`}
+                  supportChat
                   key={title}
                 >
                   <Icon className="i enquiry__icon" aria-hidden="true" />
                   <strong>{title}</strong>
                   <span>{text}</span>
                   <em>
-                    {contact.email}{" "}
+                    Get in touch{" "}
                     <ArrowRight className="i" aria-hidden="true" />
                   </em>
                 </SmartLink>

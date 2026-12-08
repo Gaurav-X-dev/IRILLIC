@@ -6,21 +6,29 @@ import { decryptSecret, encryptSecret } from "@/lib/secrets";
 
 const SECRET_KEYS = new Set(["smtp.password"]);
 
-export async function getSettingGroup(group: string, includeSecrets = false) {
+export async function getSettingGroup(
+  group: string,
+  includeSecrets = false,
+): Promise<Record<string, unknown>> {
   const rows = await db
     .select()
     .from(siteSettings)
     .where(eq(siteSettings.group, group));
-  return Object.fromEntries(
-    rows.map((row) => [
-      row.key.replace(`${group}.`, ""),
-      row.isSecret
-        ? includeSecrets && typeof row.value === "string"
-          ? decryptSecret(row.value)
-          : "••••••••"
-        : row.value,
-    ]),
-  );
+  return {
+    ...(group === "smtp"
+      ? { careersApplicationEmail: "Nisha.pattanaik@motherson.com" }
+      : {}),
+    ...Object.fromEntries(
+      rows.map((row) => [
+        row.key.replace(`${group}.`, ""),
+        row.isSecret
+          ? includeSecrets && typeof row.value === "string"
+            ? decryptSecret(row.value)
+            : "••••••••"
+          : row.value,
+      ]),
+    ),
+  };
 }
 
 export async function saveSettingGroup(

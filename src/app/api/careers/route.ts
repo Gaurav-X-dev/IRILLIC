@@ -7,7 +7,9 @@ import { clientIp } from "@/lib/api";
 import { hasExpectedFileSignature } from "@/lib/file-signature";
 import { getPublishedEntry } from "@/services/cms.service";
 import { sendMail } from "@/services/mail.service";
+import { getSettingGroup } from "@/services/settings.service";
 import { parseNewRouteContent } from "@/validations/new-route-content";
+import { emailSchema } from "@/validations/setting.validation";
 
 const maxResumeBytes = 5 * 1024 * 1024;
 const maxRequestBytes = maxResumeBytes + 32 * 1024;
@@ -93,9 +95,8 @@ export async function POST(request: Request) {
         "Refresh the page and choose a current team and experience option.",
         422,
       );
-    const recipient = z
-      .email()
-      .safeParse(process.env.CAREERS_APPLICATION_EMAIL?.trim());
+    const smtp = await getSettingGroup("smtp");
+    const recipient = emailSchema.safeParse(smtp.careersApplicationEmail);
     if (!recipient.success)
       return failure("Applications are temporarily unavailable.", 503);
 
@@ -129,6 +130,7 @@ export async function POST(request: Request) {
       return failure("Too many applications. Please try later.", 429);
     await sendMail({
       to: recipient.data,
+      replyTo: input.email,
       subject: "New IRILLIC careers application",
       text: [
         `Name: ${input.name}`,

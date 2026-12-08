@@ -4,6 +4,7 @@ import { getSettingGroup } from "@/services/settings.service";
 
 export async function sendMail(message: {
   to: string;
+  replyTo?: string;
   subject: string;
   text: string;
   html?: string;

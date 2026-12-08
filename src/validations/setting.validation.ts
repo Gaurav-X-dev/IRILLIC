@@ -97,6 +97,7 @@ export const SETTING_RULES: Record<string, Record<string, z.ZodType>> = {
     fromName: text("From name", 2, 120),
     fromEmail: emailSchema,
     notificationEmail: emailSchema,
+    careersApplicationEmail: emailSchema,
   },
 };
 
@@ -122,8 +123,6 @@ export function validateSettingValues(
   for (const [key, raw] of Object.entries(values)) {
     const rule = rules[key];
     if (!rule) continue;
-    // A secret left untouched arrives masked; it is not being changed.
-    if (raw === "••••••••") continue;
     const result = rule.safeParse(raw);
     if (!result.success)
       throw new SettingValidationError(

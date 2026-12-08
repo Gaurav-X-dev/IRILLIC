@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type AnchorHTMLAttributes,
   type ReactNode,
 } from "react";
 import { MessageCircle, MessagesSquare } from "lucide-react";
@@ -60,6 +61,7 @@ function ConfiguredSiteSupport({
 }) {
   const pathname = usePathname();
   const isQrChat = /^\/qr-chat\/?$/.test(pathname);
+  const isContactPage = /^\/contact\/?$/.test(pathname);
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
   const opening = useRef(false);
   const attempted = useRef(false);
@@ -91,7 +93,9 @@ function ConfiguredSiteSupport({
 
   useEffect(() => {
     if (!widgetCode) return;
-    const requested = isQrChat && window.location.hash === "#open-live-chat";
+    const qrRequested = isQrChat && window.location.hash === "#open-live-chat";
+    const requested =
+      qrRequested || (isContactPage && window.location.hash === "#enquiries");
     if (!requested) {
       if (attempted.current) return;
       try {
@@ -103,7 +107,7 @@ function ConfiguredSiteSupport({
 
     const delay = requested || (isQrChat && liveChat.autoOpen) ? 0 : 1500;
     const timer = window.setTimeout(() => {
-      if (requested) {
+      if (qrRequested) {
         const url = new URL(window.location.href);
         url.hash = "";
         window.history.replaceState(window.history.state, "", url);
@@ -111,7 +115,7 @@ function ConfiguredSiteSupport({
       if (requested || !attempted.current) void openChat();
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [isQrChat, liveChat.autoOpen, openChat, widgetCode]);
+  }, [isContactPage, isQrChat, liveChat.autoOpen, openChat, widgetCode]);
 
   const whatsappUrl = new URL(
     whatsapp.whatsappNumber.slice(1),
@@ -168,6 +172,34 @@ function ConfiguredSiteSupport({
         </aside>
       )}
     </SupportContext.Provider>
+  );
+}
+
+export function SupportChatLink({
+  onClick,
+  ...props
+}: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const support = useContext(SupportContext);
+  return (
+    <a
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        if (
+          !support?.chatEnabled ||
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          props.target === "_blank"
+        )
+          return;
+        event.preventDefault();
+        void support.openChat();
+      }}
+    />
   );
 }
 

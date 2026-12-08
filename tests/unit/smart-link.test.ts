@@ -57,3 +57,14 @@ test("attributes survive the decision either way", () => {
 test("a missing href does not throw", () => {
   assert.doesNotThrow(() => render({}));
 });
+
+test("support links retain their fallback destinations without a chat widget", () => {
+  assert.match(
+    render({ href: "/contact#enquiries" }),
+    /href="\/contact#enquiries"/,
+  );
+  assert.match(
+    render({ href: "mailto:info@irillic.com", supportChat: true }),
+    /href="mailto:info@irillic.com"/,
+  );
+});

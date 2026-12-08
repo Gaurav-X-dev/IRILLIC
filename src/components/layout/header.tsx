@@ -58,13 +58,13 @@ function MegaLink({
   }
   const current = !link.href.includes("#") && pathOf(link.href) === pathname;
   return (
-    <Link
+    <SmartLink
       href={link.href}
       onClick={onNavigate}
       aria-current={current ? "page" : undefined}
     >
       {link.label}
-    </Link>
+    </SmartLink>
   );
 }
 
@@ -361,7 +361,7 @@ export function Header({
                             <span className="dot">.</span>
                           </p>
                           <p>{section.intro}</p>
-                          <Link
+                          <SmartLink
                             className="pill"
                             href={section.cta.href}
                             onClick={closeAll}
@@ -374,7 +374,7 @@ export function Header({
                           >
                             {section.cta.label}{" "}
                             <ArrowRight className="i" aria-hidden="true" />
-                          </Link>
+                          </SmartLink>
                         </div>
                         {section.columns.map((column) => (
                           <div className="mega__col" key={column.title}>
@@ -392,7 +392,7 @@ export function Header({
                             </ul>
                           </div>
                         ))}
-                        <Link
+                        <SmartLink
                           className="mega__feature"
                           href={section.feature.href}
                           onClick={closeAll}
@@ -416,7 +416,7 @@ export function Header({
                             {section.feature.cta}{" "}
                             <ArrowRight className="i" aria-hidden="true" />
                           </span>
-                        </Link>
+                        </SmartLink>
                       </div>
                       <div className="mega__ifu">
                         <p className="label">{section.downloadsLabel}</p>
