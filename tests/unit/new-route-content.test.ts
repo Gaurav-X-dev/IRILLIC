@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { validateKnownCmsContent } from "../../src/validations/public-content.validation";
-import { routeDefaults as defaults } from "../../src/validations/new-route-content";
+import {
+  parseNewRouteContent,
+  routeDefaults as defaults,
+} from "../../src/validations/new-route-content";
 import { normalizeEducationPhone } from "../../src/lib/education-phone";
 
 test("education forms normalize mobile numbers for the existing enquiries API", () => {
@@ -39,4 +42,20 @@ test("CMS rejects unsafe new-page links and ambiguous hiring options", () => {
   const duplicate = structuredClone(defaults.careers.content);
   duplicate.teams.push(duplicate.teams[0]);
   assert.throws(() => validateKnownCmsContent("page", "careers", duplicate));
+});
+
+test("Careers supports older hero content and validates the openings destination", () => {
+  const careers = structuredClone(defaults.careers.content);
+  const { openingsUrl, ...hero } = careers.hero;
+  assert.equal(
+    parseNewRouteContent("careers", { ...careers, hero }).hero.openingsUrl,
+    openingsUrl,
+  );
+  careers.hero.openingsUrl = "https://example.com/jobs";
+  assert.equal(
+    parseNewRouteContent("careers", careers).hero.openingsUrl,
+    "https://example.com/jobs",
+  );
+  careers.hero.openingsUrl = "javascript:alert(1)";
+  assert.throws(() => parseNewRouteContent("careers", careers));
 });

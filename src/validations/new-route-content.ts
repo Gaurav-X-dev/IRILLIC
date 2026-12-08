@@ -225,26 +225,32 @@ const schemas = Object.fromEntries(
                   Object.fromEntries(
                     Object.keys(value).map((field) => [
                       field,
-                      /^href\d*$/.test(field)
-                        ? href
-                        : /^image\d*$/.test(field)
-                          ? webAsset
-                          : field === "video"
-                            ? slug === "careers"
-                              ? optionalImage.default("")
-                              : webAsset
-                            : field === "yt"
-                              ? youtubeId
-                              : field === "portalUrl"
-                                ? z.union([httpsUrl, z.literal("")])
-                                : field === "vimeoId"
-                                  ? z
-                                      .string()
-                                      .regex(
-                                        /^\d{1,12}$/,
-                                        "Enter a numeric Vimeo video ID",
-                                      )
-                                  : copyText,
+                      slug === "careers" &&
+                      section === "hero" &&
+                      field === "openingsUrl"
+                        ? httpsUrl.default(
+                            defaults.careers.content.hero.openingsUrl,
+                          )
+                        : /^href\d*$/.test(field)
+                          ? href
+                          : /^image\d*$/.test(field)
+                            ? webAsset
+                            : field === "video"
+                              ? slug === "careers"
+                                ? optionalImage.default("")
+                                : webAsset
+                              : field === "yt"
+                                ? youtubeId
+                                : field === "portalUrl"
+                                  ? z.union([httpsUrl, z.literal("")])
+                                  : field === "vimeoId"
+                                    ? z
+                                        .string()
+                                        .regex(
+                                          /^\d{1,12}$/,
+                                          "Enter a numeric Vimeo video ID",
+                                        )
+                                    : copyText,
                     ]),
                   ),
                 ),

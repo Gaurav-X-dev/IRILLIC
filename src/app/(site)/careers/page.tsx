@@ -54,8 +54,14 @@ export default async function CareersPage() {
                 <a className="cr-btn cr-btn--red" href="#apply">
                   {copy.hero.linkLabel}
                 </a>
-                <a className="cr-btn cr-btn--line" href="#openings">
+                <a
+                  className="cr-btn cr-btn--line"
+                  href={copy.hero.openingsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {copy.hero.linkLabel2}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             </div>

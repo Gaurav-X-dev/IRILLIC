@@ -20,6 +20,7 @@ import type { MegaSection } from "@/types/site.types";
 import { cmsService, type CmsType } from "@/services/cms.service";
 import { getSettingGroup } from "@/services/settings.service";
 import { requireAdmin } from "@/lib/auth";
+import { routeDefaults } from "@/validations/new-route-content";
 
 const sections = {
   pages: {
@@ -52,6 +53,25 @@ const sections = {
   },
 } as const;
 
+async function loadEditablePageSections(page: { id: string; slug: string }) {
+  const rows = await cmsService.pageSections(page.id);
+  if (page.slug !== "careers") return rows;
+  return rows.map((row) =>
+    row.sectionKey === "hero" &&
+    row.data &&
+    typeof row.data === "object" &&
+    !Array.isArray(row.data)
+      ? {
+          ...row,
+          data: {
+            openingsUrl: routeDefaults.careers.content.hero.openingsUrl,
+            ...row.data,
+          },
+        }
+      : row,
+  );
+}
+
 export default async function SectionPage({
   params,
 }: {
@@ -70,7 +90,7 @@ export default async function SectionPage({
     );
     if (!pages.length) notFound();
     const pageSections = (
-      await Promise.all(pages.map((page) => cmsService.pageSections(page.id)))
+      await Promise.all(pages.map(loadEditablePageSections))
     ).flat();
     return (
       <PageFrame
@@ -138,7 +158,7 @@ export default async function SectionPage({
     const rows = await cmsService.list(info.type as CmsType);
     if (section === "pages") {
       const pageSectionRows = (
-        await Promise.all(rows.map((page) => cmsService.pageSections(page.id)))
+        await Promise.all(rows.map(loadEditablePageSections))
       ).flat();
       return (
         <PageFrame info={info}>

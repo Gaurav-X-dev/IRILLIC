@@ -17,6 +17,11 @@ export interface FieldMeta {
 }
 
 const FIELDS: Record<string, FieldMeta> = {
+  openingsUrl: {
+    label: "See current openings URL",
+    hint: "Enter the full HTTPS link for the button in the Careers hero.",
+    weight: 52,
+  },
   brochure: {
     label: "Product brochure (PDF)",
     hint: "Choose the PDF that the Download brochure button should open.",
