@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Award,
   Check,
   Cpu,
@@ -13,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { LeadersGrid } from "@/components/shared/leaders-grid";
+import { CompanyFilm } from "@/components/shared/company-film";
 import {
   CtaBand,
   SectionHead,
@@ -22,7 +22,10 @@ import { SubNav } from "@/components/shared/sub-nav";
 import { getPublishedEntry } from "@/services/cms.service";
 import { cmsMetadata } from "@/lib/cms-metadata";
 import { aboutContentSchema } from "@/validations/public-content.validation";
-import { SmartLink } from "@/components/shared/smart-link";
+import {
+  companyFilmSchema,
+  routeDefaults,
+} from "@/validations/new-route-content";
 
 export const dynamic = "force-dynamic";
 
@@ -41,9 +44,15 @@ const certificationIcons = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function AboutPage() {
-  const entry = await getPublishedEntry("page", "about-us");
+  const [entry, careers] = await Promise.all([
+    getPublishedEntry("page", "about-us"),
+    getPublishedEntry("page", "careers"),
+  ]);
   if (!entry) throw new Error("Published About Us content is missing.");
   const content = aboutContentSchema.parse(entry.content);
+  const film =
+    companyFilmSchema.safeParse(careers?.content.film).data ??
+    routeDefaults.careers.content.film;
   return (
     <main id="main">
       <SubHero
@@ -80,7 +89,9 @@ export default async function AboutPage() {
           )
         }
       />
-      <SubNav items={content.navigation} />
+      <SubNav
+        items={content.navigation.filter(({ id }) => id !== "identity")}
+      />
 
       <section className="section" id="story" aria-labelledby="story-title">
         <div className="wrap">
@@ -109,53 +120,17 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section
-        className="section section--canvas"
-        id="identity"
-        aria-labelledby="identity-title"
-      >
-        <div className="wrap">
-          <SectionHead
-            label={content.identity.label}
-            title={content.identity.title}
-            id="identity-title"
-            text={content.identity.text}
-          />
-          <div className="identity reveal">
-            <figure className="identity__logo">
-              <Image
-                src={content.identity.logo}
-                alt={content.identity.logoAlt}
-                width={473}
-                height={139}
-                unoptimized
-              />
-              <figcaption>{content.identity.caption}</figcaption>
-            </figure>
-            <ul className="identity__points">
-              {content.identityPoints.map((p, i) => (
-                <li key={p.title}>
-                  <span>{pad(i + 1)}</span>
-                  <div>
-                    <strong>{p.title}</strong>
-                    <p>{p.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <CompanyFilm film={film} />
 
       <section className="section" id="synergy" aria-labelledby="synergy-title">
         <div className="wrap">
           <div className="synergy">
             <div className="synergy__media reveal">
               <Image
-                src={content.synergyIntro.image}
-                alt={content.synergyIntro.imageAlt}
-                width={900}
-                height={500}
+                src="/images/motherson/PTBPO_Motherson.png"
+                alt="Proud to be part of Motherson"
+                width={2340}
+                height={265}
                 unoptimized
               />
             </div>
@@ -166,25 +141,6 @@ export default async function AboutPage() {
                 id="synergy-title"
               />
               <p className="reveal">{content.synergyIntro.text}</p>
-              <div className="endorse-card reveal">
-                <Image
-                  src="/images/motherson/PTBPO_Motherson.png"
-                  alt="Proud to be part of motherson"
-                  width={2340}
-                  height={265}
-                  unoptimized
-                />
-                <SmartLink
-                  className="link-pill"
-                  href={content.mothersonHealthUrl}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  {content.synergyIntro.linkLabel}{" "}
-                  <ArrowUpRight className="i" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </SmartLink>
-              </div>
             </div>
           </div>
           <div className="pillars pillars--compact">

@@ -40,6 +40,21 @@ const httpsUrl = href.refine(
   "Enter a full HTTPS address",
 );
 const optionalImage = z.union([webAsset, z.literal("")]);
+const vimeoId = z
+  .string()
+  .regex(/^\d{1,12}$/, "Enter a numeric Vimeo video ID");
+export const companyFilmSchema = z.strictObject({
+  label: copyText,
+  title: copyText,
+  text: copyText,
+  text2: copyText,
+  text3: copyText,
+  text4: copyText,
+  text5: copyText,
+  image: webAsset,
+  vimeoId,
+  video: optionalImage.default(""),
+});
 const educationVideos = z
   .array(
     z.strictObject({
@@ -214,6 +229,8 @@ const schemas = Object.fromEntries(
       : z.strictObject(
           Object.fromEntries(
             Object.entries(page.content).map(([section, value]) => {
+              if (slug === "careers" && section === "film")
+                return [section, companyFilmSchema];
               if (Object.hasOwn(listSchemas, section))
                 return [
                   section,
@@ -244,12 +261,7 @@ const schemas = Object.fromEntries(
                                 : field === "portalUrl"
                                   ? z.union([httpsUrl, z.literal("")])
                                   : field === "vimeoId"
-                                    ? z
-                                        .string()
-                                        .regex(
-                                          /^\d{1,12}$/,
-                                          "Enter a numeric Vimeo video ID",
-                                        )
+                                    ? vimeoId
                                     : copyText,
                     ]),
                   ),

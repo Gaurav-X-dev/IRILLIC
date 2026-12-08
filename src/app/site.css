@@ -2725,63 +2725,6 @@ dialog.modal[open] {
   color: var(--muted);
 }
 
-.identity {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  background: var(--white);
-  border: 1px solid var(--line);
-}
-.identity__logo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 36px;
-  margin: 0;
-  padding: 72px 48px;
-  border-right: 1px solid var(--line);
-}
-.identity__logo img {
-  width: min(320px, 80%);
-}
-.identity__logo figcaption {
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: var(--muted);
-}
-.identity__points {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.identity__points li {
-  display: flex;
-  gap: 18px;
-  padding: 36px 32px;
-  border-bottom: 1px solid var(--line);
-}
-.identity__points li:nth-child(odd) {
-  border-right: 1px solid var(--line);
-}
-.identity__points li:nth-last-child(-n + 2) {
-  border-bottom: 0;
-}
-.identity__points span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--blue);
-}
-.identity__points strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.identity__points p {
-  font-size: 14.5px;
-  color: var(--muted);
-}
 
 .synergy {
   display: grid;
@@ -2792,34 +2735,21 @@ dialog.modal[open] {
 }
 .synergy__media {
   aspect-ratio: 9 / 6;
-  overflow: hidden;
-  background: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--canvas);
+  border: 1px solid var(--line);
 }
 .synergy__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: min(100%, 520px);
+  height: auto;
 }
 .synergy__copy .sec-head {
   margin-bottom: 24px;
 }
 .synergy__copy > p {
-  margin-bottom: 32px;
   color: var(--muted);
-}
-.endorse-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 28px;
-  border: 1px solid var(--line);
-  background: var(--canvas);
-}
-.endorse-card img {
-  height: 26px;
-  width: auto;
 }
 .pillars--compact .pillar p {
   margin-bottom: 0;
@@ -4654,14 +4584,6 @@ dialog.modal[open] {
     max-width: 640px;
     aspect-ratio: 16 / 9;
   }
-  .identity {
-    grid-template-columns: 1fr;
-  }
-  .identity__logo {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 56px 32px;
-  }
   .app {
     grid-template-columns: 1fr;
   }
@@ -4721,17 +4643,6 @@ dialog.modal[open] {
   }
   .timeline strong {
     font-size: 17px;
-  }
-  .identity__points {
-    grid-template-columns: 1fr;
-  }
-  .identity__points li {
-    border-right: 0 !important;
-    border-bottom: 1px solid var(--line) !important;
-    padding: 26px 22px;
-  }
-  .identity__points li:last-child {
-    border-bottom: 0 !important;
   }
   .certs,
   .res-grid,

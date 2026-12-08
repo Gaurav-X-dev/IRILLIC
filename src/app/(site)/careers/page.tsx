@@ -25,7 +25,7 @@ const reasonIcons = { Eye, Monitor, Globe, GraduationCap };
 
 export default async function CareersPage() {
   const copy = await getNewRouteContent("careers");
-  const { application, experience, film, hiring, teams } = copy;
+  const { application, experience, hiring, teams } = copy;
   return (
     <main id="main" className="cr-page">
       <section className="cr-band cr-hero" aria-labelledby="h1">
@@ -107,7 +107,7 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      <CareersView copy={{ application, experience, film, hiring, teams }} />
+      <CareersView copy={{ application, experience, hiring, teams }} />
     </main>
   );
 }

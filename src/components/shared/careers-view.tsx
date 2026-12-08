@@ -39,19 +39,16 @@ function isValidResume(file: File | null): boolean {
 }
 
 /**
- * Interactive video player, hiring teams selector, and application form for /careers.
+ * Hiring teams selector and application form for /careers.
  */
 export function CareersView({
   copy,
 }: {
   copy: Pick<
     NewRouteContent<"careers">,
-    "application" | "experience" | "film" | "hiring" | "teams"
+    "application" | "experience" | "hiring" | "teams"
   >;
 }) {
-  const [playingVideo, setPlayingVideo] = useState(false);
-  const [posterHidden, setPosterHidden] = useState(false);
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -140,73 +137,6 @@ export function CareersView({
 
   return (
     <>
-      <section
-        className="cr-band cr-band--canvas"
-        id="film"
-        aria-labelledby="h-film"
-      >
-        <div className="wrap cr-film">
-          <div>
-            <span className="label">{copy.film.label}</span>
-            <h2 id="h-film" style={{ marginTop: 12 }}>
-              {copy.film.title}
-              <span className="dot">.</span>
-            </h2>
-            <p className="cr-lead">{copy.film.text}</p>
-            <p className="cr-film__meta">{copy.film.text2}</p>
-          </div>
-
-          <div className="cr-player">
-            {copy.film.video ? (
-              <video
-                src={copy.film.video}
-                poster={copy.film.image}
-                controls
-                playsInline
-                preload="metadata"
-              />
-            ) : playingVideo ? (
-              <iframe
-                src={`https://player.vimeo.com/video/${copy.film.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
-                title="IRILLIC video"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <button
-                type="button"
-                aria-label="Play the IRILLIC video, 3 minutes"
-                onClick={() => setPlayingVideo(true)}
-              >
-                <span className="cr-player__fallback">
-                  <b>{copy.film.text3}</b>
-                  <span>{copy.film.text4}</span>
-                </span>
-                {!posterHidden ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    className="cr-player__poster"
-                    src={copy.film.image}
-                    alt=""
-                    loading="lazy"
-                    onError={() => setPosterHidden(true)}
-                  />
-                ) : null}
-                <svg
-                  className="cr-player__play"
-                  viewBox="0 0 84 84"
-                  aria-hidden="true"
-                >
-                  <circle cx="42" cy="42" r="42" fill="#da2128" />
-                  <path d="M34 27v30l24-15z" fill="#fff" />
-                </svg>
-                <span className="cr-player__tag">{copy.film.text5}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
       <section className="cr-band" aria-labelledby="h-teams">
         <div className="wrap">
           <span className="label">{copy.hiring.label}</span>

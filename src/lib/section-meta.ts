@@ -130,8 +130,8 @@ const CONTENT_KEYS: Record<string, SectionMeta> = {
     group: "Lists and cards",
   },
   film: {
-    label: "Careers video",
-    description: "The Vimeo video ID, poster and introductory copy.",
+    label: "About Us video",
+    description: "The video, poster and introductory copy shown on About Us.",
     group: "Page content",
   },
   hiring: {

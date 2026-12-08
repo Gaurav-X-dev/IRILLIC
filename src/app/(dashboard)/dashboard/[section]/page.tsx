@@ -55,6 +55,11 @@ const sections = {
 
 async function loadEditablePageSections(page: { id: string; slug: string }) {
   const rows = await cmsService.pageSections(page.id);
+  if (page.slug === "about-us")
+    return rows.filter(
+      ({ sectionKey }) =>
+        sectionKey !== "identity" && sectionKey !== "identityPoints",
+    );
   if (page.slug !== "careers") return rows;
   return rows
     .filter((row) => row.sectionKey !== "openings")
@@ -116,6 +121,18 @@ export default async function SectionPage({
             </>
           )}
         </div>
+        {slug === "about-us" && (
+          <p className="text-xs text-ad-muted">
+            Edit the company video under{" "}
+            <Link
+              className="font-semibold text-ad-accent underline"
+              href="/dashboard/page-careers"
+            >
+              Careers page → About Us video
+            </Link>
+            .
+          </p>
+        )}
         <PageBuilder
           pages={pages}
           initialSections={pageSections}
