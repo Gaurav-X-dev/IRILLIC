@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Download } from "lucide-react";
-import {
-  CtaBand,
-  SectionHead,
-  SubHero,
-} from "@/components/shared/page-sections";
+import { SectionHead, SubHero } from "@/components/shared/page-sections";
 import { cmsService, getPublishedEntry } from "@/services/cms.service";
 import { cmsMetadata } from "@/lib/cms-metadata";
 import {
+  getProductDetails,
+  lnmProduct,
+  productBrochureHref,
+} from "@/lib/product-card";
+import { ProductBrochureLink } from "@/components/shared/product-brochure-link";
+import {
+  lnmDetailContentSchema,
   productCardContentSchema,
   productsPageContentSchema,
 } from "@/validations/public-content.validation";
@@ -28,10 +31,27 @@ export default async function ProductsPage() {
   if (!pageEntry)
     throw new Error("Published products page content is missing.");
   const pageContent = productsPageContentSchema.parse(pageEntry.content);
-  const products = entries.map((entry) => ({
-    ...entry,
-    details: productCardContentSchema.parse(entry.content),
-  }));
+  const products = entries.map((entry) => {
+    const details = productCardContentSchema.parse(entry.content);
+    const knownProduct = getProductDetails(entry.slug, details.anchor);
+    const legacyBrochure =
+      knownProduct === lnmProduct
+        ? lnmDetailContentSchema.safeParse(entry.content).data?.pageCopy
+            .secondary.href
+        : undefined;
+    return {
+      ...entry,
+      details,
+      knownProduct,
+      brochureHref: knownProduct
+        ? productBrochureHref(
+            knownProduct,
+            details.secondary.href,
+            legacyBrochure,
+          )
+        : undefined,
+    };
+  });
   return (
     <main id="main">
       <SubHero
@@ -53,50 +73,68 @@ export default async function ProductsPage() {
             id="compare-title"
           />
           <div className="systems">
-            {products.map(({ id, title, summary, details }) => (
-              <article className="system reveal" id={details.anchor} key={id}>
-                <div className="system__stage">
-                  <Image
-                    src={details.image}
-                    alt={details.imageAlt}
-                    width={600}
-                    height={450}
-                    unoptimized
-                  />
-                  <span className="system__flag">{details.approach}</span>
-                </div>
-                <div className="system__body">
-                  <ul className="chips">
-                    {details.chips.map((chip) => (
-                      <li key={chip}>{chip}</li>
-                    ))}
-                  </ul>
-                  <h2 className="system__title">{title}</h2>
-                  <p>{summary}</p>
-                  <ul className="ticks">
-                    {details.features.map((t) => (
-                      <li key={t}>
-                        <Check className="i" aria-hidden="true" /> {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="system__actions">
-                    <Link className="pill" href={details.primary.href}>
-                      {details.primary.label}{" "}
-                      <ArrowRight className="i" aria-hidden="true" />
-                    </Link>
-                    <Link className="link" href={details.secondary.href}>
-                      {details.secondary.label}{" "}
-                      {details.secondary.icon === "download" ? (
-                        <Download className="i" aria-hidden="true" />
-                      ) : (
-                        <ArrowRight className="i" aria-hidden="true" />
-                      )}
-                    </Link>
+            {products.map(
+              ({ id, title, summary, details, knownProduct, brochureHref }) => (
+                <article className="system reveal" id={details.anchor} key={id}>
+                  <div className="system__stage">
+                    <Image
+                      src={details.image}
+                      alt={details.imageAlt}
+                      width={600}
+                      height={450}
+                      unoptimized
+                    />
+                    <span className="system__flag">{details.approach}</span>
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className="system__body">
+                    <ul className="chips">
+                      {details.chips.map((chip) => (
+                        <li key={chip}>{chip}</li>
+                      ))}
+                    </ul>
+                    <h2 className="system__title">{title}</h2>
+                    <p>{summary}</p>
+                    <ul className="ticks">
+                      {details.features.map((t) => (
+                        <li key={t}>
+                          <Check className="i" aria-hidden="true" /> {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="system__actions">
+                      {knownProduct && brochureHref ? (
+                        <>
+                          <Link className="pill" href={knownProduct.route}>
+                            Explore {knownProduct.name}{" "}
+                            <ArrowRight className="i" aria-hidden="true" />
+                          </Link>
+                          <ProductBrochureLink
+                            className="link"
+                            name={knownProduct.name}
+                            href={brochureHref}
+                          />
+                        </>
+                      ) : (
+                        <>
+                          <Link className="pill" href={details.primary.href}>
+                            {details.primary.label}{" "}
+                            <ArrowRight className="i" aria-hidden="true" />
+                          </Link>
+                          <Link className="link" href={details.secondary.href}>
+                            {details.secondary.label}{" "}
+                            {details.secondary.icon === "download" ? (
+                              <Download className="i" aria-hidden="true" />
+                            ) : (
+                              <ArrowRight className="i" aria-hidden="true" />
+                            )}
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ),
+            )}
           </div>
         </div>
       </section>
@@ -122,13 +160,6 @@ export default async function ProductsPage() {
           </Link>
         </div>
       </section>
-
-      <CtaBand
-        title={pageContent.cta.title}
-        text={pageContent.cta.text}
-        primary={pageContent.cta.primary}
-        secondary={pageContent.cta.secondary}
-      />
     </main>
   );
 }

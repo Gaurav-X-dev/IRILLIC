@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isProductMatrixLink } from "@/config/navigation";
 import Link from "next/link";
 import {
   Aperture,
@@ -16,18 +15,19 @@ import {
   Video,
   Zap,
 } from "lucide-react";
-import {
-  Breadcrumbs,
-  CtaBand,
-  SectionHead,
-} from "@/components/shared/page-sections";
-import { ProductGallery } from "@/components/shared/product-gallery";
+import { SectionHead } from "@/components/shared/page-sections";
+import { ProductBrochureLink } from "@/components/shared/product-brochure-link";
+import { ProductDetailHero } from "@/components/shared/product-detail-hero";
+import { lnmProduct, productBrochureHref } from "@/lib/product-card";
 import { SubNav } from "@/components/shared/sub-nav";
 import { TabSet, type TabItem } from "@/components/shared/tab-set";
 import { getPublishedEntry } from "@/services/cms.service";
 import { cmsMetadata } from "@/lib/cms-metadata";
 import { downloadName } from "@/lib/download-name";
-import { lnmDetailContentSchema } from "@/validations/public-content.validation";
+import {
+  lnmDetailContentSchema,
+  productCardContentSchema,
+} from "@/validations/public-content.validation";
 import { SmartLink } from "@/components/shared/smart-link";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +43,12 @@ export default async function ProductDetailPage() {
   if (!entry)
     throw new Error("Published Irillic L nm product content is missing.");
   const content = lnmDetailContentSchema.parse(entry.content);
+  const card = productCardContentSchema.safeParse(entry.content).data;
+  const brochureHref = productBrochureHref(
+    lnmProduct,
+    card?.secondary.href,
+    content.pageCopy.secondary.href,
+  );
   const specIconMap = {
     aperture: Aperture,
     eye: Eye,
@@ -92,57 +98,23 @@ export default async function ProductDetailPage() {
   );
   return (
     <main id="main">
-      <section className="phero" aria-labelledby="page-title">
-        <div className="wrap">
-          <Breadcrumbs items={content.pageCopy.breadcrumbs} />
-          <div className="phero__grid">
-            <ProductGallery views={content.hero.views} />
-            <div className="phero__copy">
-              <p className="tag reveal">{content.hero.tag}</p>
-              <h1 className="subhero__title reveal" id="page-title">
-                {content.hero.title}
-                <span className="dot">.</span>
-              </h1>
-              <p className="subhero__summary reveal">{content.hero.summary}</p>
-              {/* Confirm certification marks with Irillic Quality & Regulatory before publishing. */}
-              <ul
-                className="badges reveal"
-                aria-label={content.pageCopy.certificationsLabel}
-              >
-                {content.hero.badges.map((badge) => (
-                  <li key={badge}>
-                    <strong>{badge}</strong>
-                  </li>
-                ))}
-              </ul>
-              <dl className="keyspecs reveal">
-                {content.hero.keySpecs.map((item) => (
-                  <div key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="phero__ctas reveal">
-                <Link
-                  className="pill pill--lg"
-                  href={content.pageCopy.primary.href}
-                >
-                  {content.pageCopy.primary.label}{" "}
-                  <ArrowRight className="i" aria-hidden="true" />
-                </Link>
-                <Link
-                  className="link-pill link-pill--lg"
-                  href={content.pageCopy.secondary.href}
-                >
-                  {content.pageCopy.secondary.label}{" "}
-                  <Download className="i" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ProductDetailHero
+        breadcrumbs={content.pageCopy.breadcrumbs}
+        views={content.hero.views}
+        tag={content.hero.tag}
+        title={content.hero.title}
+        summary={content.hero.summary}
+        badges={content.hero.badges}
+        badgesLabel={content.pageCopy.certificationsLabel}
+        keySpecs={content.hero.keySpecs}
+        actions={
+          <ProductBrochureLink
+            className="pill pill--lg"
+            name={lnmProduct.name}
+            href={brochureHref}
+          />
+        }
+      />
 
       <SubNav items={content.pageCopy.navigation} />
 
@@ -269,17 +241,6 @@ export default async function ProductDetailPage() {
           </div>
         </div>
       </section>
-
-      <CtaBand
-        title={content.pageCopy.cta.title}
-        text={content.pageCopy.cta.text}
-        primary={content.pageCopy.cta.primary}
-        secondary={
-          isProductMatrixLink(content.pageCopy.cta.secondary)
-            ? { label: "View all systems", href: "/products" }
-            : content.pageCopy.cta.secondary
-        }
-      />
     </main>
   );
 }

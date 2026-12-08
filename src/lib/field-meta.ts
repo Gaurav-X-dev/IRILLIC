@@ -17,6 +17,11 @@ export interface FieldMeta {
 }
 
 const FIELDS: Record<string, FieldMeta> = {
+  brochure: {
+    label: "Product brochure (PDF)",
+    hint: "Choose the PDF that the Download brochure button should open.",
+    weight: 10,
+  },
   widgetCode: {
     label: "Zoho SalesIQ widget code",
     hint: "Paste the code after wc= from the SalesIQ embed link to enable live chat across the public website.",

@@ -191,6 +191,15 @@ export const cmsService = {
       .orderBy(contentEntries.sortOrder, desc(contentEntries.updatedAt));
   },
 
+  async byId(type: CmsType, id: string) {
+    const [entry] = await db
+      .select()
+      .from(contentEntries)
+      .where(and(eq(contentEntries.type, type), eq(contentEntries.id, id)))
+      .limit(1);
+    return entry ?? null;
+  },
+
   async published(type: CmsType) {
     return db
       .select()

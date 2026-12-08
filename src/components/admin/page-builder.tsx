@@ -934,7 +934,9 @@ function FileField({
   onChange: (next: string) => void;
 }) {
   const meta = fieldMeta(label);
-  const documents = useMediaAssets("document");
+  const documents = useMediaAssets("document").filter(
+    (asset) => label !== "brochure" || asset.mimeType === "application/pdf",
+  );
   return (
     <label className="block">
       <span className="mb-1.5 block text-[11px] font-semibold text-ad-muted">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FileText, Pencil, Plus, Trash2, X } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { VisualEditor } from "@/components/admin/page-builder";
 import {
@@ -14,6 +15,7 @@ import { useConfirm } from "@/components/admin/confirm";
 import { useToast } from "@/components/admin/toast";
 import { checkForm } from "@/components/admin/form-validation";
 import { Req, RequiredNote } from "@/components/admin/ui";
+import { getProductDetails, isProductBrochure } from "@/lib/product-card";
 
 type Row = {
   id: string;
@@ -35,7 +37,16 @@ type ContentType = "page" | "product" | "application" | "resource";
  */
 const NEW_CONTENT: Record<ContentType, Record<string, unknown>> = {
   page: { heading: "", description: "", image: "" },
-  product: { heading: "", description: "", image: "", highlights: [] },
+  product: {
+    anchor: "",
+    approach: "",
+    image: "",
+    imageAlt: "",
+    chips: [],
+    features: [],
+    primary: { label: "", href: "" },
+    secondary: { label: "", href: "", icon: "arrow" },
+  },
   application: {
     icon: "target",
     heading: "",
@@ -52,14 +63,18 @@ export function ContentManager({
   type,
   initialRows,
   readOnly = false,
+  productEditor,
 }: {
   type: ContentType;
   initialRows: Row[];
   readOnly?: boolean;
+  productEditor?: { row: Row | null };
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<Row | null>(null);
+  const [selected, setSelected] = useState<Row | null>(
+    productEditor?.row ?? null,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const confirm = useConfirm();
@@ -67,7 +82,24 @@ export function ContentManager({
   useEffect(() => {
     if (error) toast("error", error);
   }, [error, toast]);
-  const [contentDraft, setContentDraft] = useState<unknown>(NEW_CONTENT[type]);
+  const [contentDraft, setContentDraft] = useState<unknown>(
+    productEditor?.row?.content ?? NEW_CONTENT[type],
+  );
+  const content = contentDraft as Record<string, unknown>;
+  const brochureEditor =
+    productEditor &&
+    selected &&
+    getProductDetails(selected.slug, content.anchor);
+  const { primary, secondary, ...productFields } = content;
+  const brochureLink = secondary as
+    { href?: string; label?: string } | undefined;
+  const savedBrochure = (selected?.content?.secondary as typeof brochureLink)
+    ?.href;
+  function closeEditor() {
+    if (busy) return;
+    if (productEditor) router.replace("/dashboard/products");
+    else setOpen(false);
+  }
   const table = useTableControls<Row>({
     rows: initialRows,
     searchFields: (row) => [row.title, row.slug, row.summary],
@@ -97,10 +129,16 @@ export function ContentManager({
     if (readOnly) return;
     const problem = checkForm(event.currentTarget);
     if (problem) return setError(problem);
+    const form = new FormData(event.currentTarget);
+    if (
+      brochureEditor &&
+      brochureLink?.href !== savedBrochure &&
+      !isProductBrochure(brochureLink?.href)
+    ) {
+      return setError("Choose a PDF for the product brochure.");
+    }
     setBusy(true);
     setError("");
-    const form = new FormData(event.currentTarget);
-    const content = contentDraft as Record<string, unknown>;
     const payload = {
       type,
       title: form.get("title"),
@@ -127,8 +165,11 @@ export function ContentManager({
       const result = await response.json();
       if (!response.ok)
         return setError(result.error || "Unable to save content");
-      setOpen(false);
-      setSelected(null);
+      if (productEditor) router.replace("/dashboard/products");
+      else {
+        setOpen(false);
+        setSelected(null);
+      }
       router.refresh();
     } catch {
       setError("Unable to reach the content service.");
@@ -153,6 +194,159 @@ export function ContentManager({
       return toast("error", result.error || "Unable to delete content.");
     router.refresh();
   }
+  const editorForm = (
+    <form
+      noValidate
+      onSubmit={save}
+      className={
+        productEditor
+          ? "w-full rounded-2xl bg-ad-raised p-4 ring-1 ring-ad-line sm:p-6"
+          : "animate-rise my-3 w-full max-w-2xl rounded-2xl bg-ad-raised p-4 shadow-ad-lg ring-1 ring-ad-line sm:my-6 sm:p-6"
+      }
+    >
+      <div className="mb-6 flex items-start justify-between">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[.18em] text-ad-accent">
+            {selected ? "Edit" : "New"} {type}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold text-ad-ink">
+            {selected ? "Update content" : "Create content"}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={closeEditor}
+          aria-label="Close editor"
+          disabled={busy}
+          className="p-2 text-ad-faint"
+        >
+          <X size={18} />
+        </button>
+      </div>
+      <div className="space-y-4">
+        <RequiredNote />
+        <Field
+          name="title"
+          label="Title"
+          required
+          defaultValue={selected?.title}
+        />
+        <Field
+          name="slug"
+          label="Slug"
+          required
+          defaultValue={selected?.slug}
+        />
+        <Area
+          name="summary"
+          label="Summary"
+          defaultValue={selected?.summary ?? ""}
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field
+            name="seoTitle"
+            label="SEO title"
+            defaultValue={String(selected?.seo?.title ?? "")}
+          />
+          <Field
+            name="sortOrder"
+            label="Sort order"
+            type="number"
+            defaultValue={String(selected?.sortOrder ?? 0)}
+          />
+        </div>
+        <Area
+          name="seoDescription"
+          label="SEO description"
+          defaultValue={String(selected?.seo?.description ?? "")}
+        />
+        <section className="min-w-0 rounded-xl bg-ad-sunken p-3 ring-1 ring-ad-line sm:p-4">
+          <div className="mb-4">
+            <h3 className="text-sm font-bold text-ad-ink">Content fields</h3>
+            <p className="mt-1 text-xs text-ad-muted">
+              Edit the visible fields below. No code or JSON is required.
+            </p>
+          </div>
+          {brochureEditor ? (
+            <div className="space-y-5">
+              <VisualEditor
+                value={{
+                  brochure:
+                    brochureLink?.href !== savedBrochure ||
+                    isProductBrochure(savedBrochure)
+                      ? (brochureLink?.href ?? "")
+                      : "",
+                }}
+                onChange={(next) => {
+                  const { brochure } = next as { brochure: string };
+                  setContentDraft({
+                    ...content,
+                    secondary: {
+                      ...brochureLink,
+                      href: brochure,
+                      label: "Download brochure",
+                      icon: "download",
+                    },
+                  });
+                }}
+              />
+              <VisualEditor
+                value={productFields}
+                onChange={(next) =>
+                  setContentDraft({ ...(next as object), primary, secondary })
+                }
+              />
+            </div>
+          ) : (
+            <VisualEditor value={contentDraft} onChange={setContentDraft} />
+          )}
+        </section>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label>
+            <span className="mb-2 block text-xs font-semibold text-ad-muted">
+              Status
+            </span>
+            <select
+              name="status"
+              defaultValue={selected?.status ?? "draft"}
+              className="h-11 w-full rounded-lg ring-1 ring-ad-line px-3 text-sm"
+            >
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+              <option value="archived">Archived</option>
+            </select>
+          </label>
+          <label className="flex items-center gap-2 pt-7 text-xs font-semibold text-ad-muted">
+            <input
+              name="isFeatured"
+              type="checkbox"
+              defaultChecked={selected?.isFeatured}
+              className="accent-sky-500"
+            />{" "}
+            Featured content
+          </label>
+        </div>
+      </div>
+      <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <button
+          type="button"
+          onClick={closeEditor}
+          disabled={busy}
+          className="h-10 rounded-lg ring-1 ring-ad-line px-4 text-xs font-semibold"
+        >
+          Cancel
+        </button>
+        <button
+          disabled={busy}
+          className="h-10 rounded-lg bg-ad-accent px-5 text-xs font-semibold text-white disabled:opacity-50"
+        >
+          {busy ? "Saving…" : "Save content"}
+        </button>
+      </div>
+    </form>
+  );
+  if (productEditor) return editorForm;
+
   return (
     <>
       <div className="overflow-hidden rounded-2xl bg-ad-surface shadow-ad-sm ring-1 ring-ad-line">
@@ -200,6 +394,13 @@ export function ContentManager({
               <span className="inline-flex h-11 items-center justify-center rounded-xl bg-ad-accent-soft px-4 text-xs font-bold text-ad-accent">
                 Content Reader · View only
               </span>
+            ) : type === "product" ? (
+              <Link
+                href="/dashboard/products/new"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ad-accent px-5 text-xs font-bold text-white transition-colors hover:brightness-110"
+              >
+                <Plus size={15} /> Add new
+              </Link>
             ) : (
               <button
                 onClick={() => edit(null)}
@@ -238,13 +439,23 @@ export function ContentManager({
                 </span>
                 {!readOnly ? (
                   <>
-                    <button
-                      onClick={() => edit(row)}
-                      className="rounded-lg p-2 text-ad-faint hover:bg-ad-accent-soft hover:text-ad-accent"
-                      aria-label={`Edit ${row.title}`}
-                    >
-                      <Pencil size={16} />
-                    </button>
+                    {type === "product" ? (
+                      <Link
+                        href={`/dashboard/products/${row.id}`}
+                        className="rounded-lg p-2 text-ad-faint hover:bg-ad-accent-soft hover:text-ad-accent"
+                        aria-label={`Edit ${row.title}`}
+                      >
+                        <Pencil size={16} />
+                      </Link>
+                    ) : (
+                      <button
+                        onClick={() => edit(row)}
+                        className="rounded-lg p-2 text-ad-faint hover:bg-ad-accent-soft hover:text-ad-accent"
+                        aria-label={`Edit ${row.title}`}
+                      >
+                        <Pencil size={16} />
+                      </button>
+                    )}
                     <button
                       onClick={() => remove(row.id)}
                       className="rounded-lg p-2 text-ad-faint hover:bg-red-50 hover:text-red-600"
@@ -278,122 +489,11 @@ export function ContentManager({
           onPage={table.setPage}
         />
       </div>
-      {open ? (
+      {open && (
         <div className="fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-slate-950/60 p-2.5 backdrop-blur-sm sm:p-4">
-          <form
-            noValidate
-            onSubmit={save}
-            className="animate-rise my-3 w-full max-w-2xl rounded-2xl bg-ad-raised p-4 shadow-ad-lg ring-1 ring-ad-line sm:my-6 sm:p-6"
-          >
-            <div className="mb-6 flex items-start justify-between">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-ad-accent">
-                  {selected ? "Edit" : "New"} {type}
-                </p>
-                <h2 className="mt-2 text-xl font-semibold text-ad-ink">
-                  {selected ? "Update content" : "Create content"}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="p-2 text-ad-faint"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="space-y-4">
-              <RequiredNote />
-              <Field
-                name="title"
-                label="Title"
-                required
-                defaultValue={selected?.title}
-              />
-              <Field
-                name="slug"
-                label="Slug"
-                required
-                defaultValue={selected?.slug}
-              />
-              <Area
-                name="summary"
-                label="Summary"
-                defaultValue={selected?.summary ?? ""}
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field
-                  name="seoTitle"
-                  label="SEO title"
-                  defaultValue={String(selected?.seo?.title ?? "")}
-                />
-                <Field
-                  name="sortOrder"
-                  label="Sort order"
-                  type="number"
-                  defaultValue={String(selected?.sortOrder ?? 0)}
-                />
-              </div>
-              <Area
-                name="seoDescription"
-                label="SEO description"
-                defaultValue={String(selected?.seo?.description ?? "")}
-              />
-              <section className="min-w-0 rounded-xl bg-ad-sunken p-3 ring-1 ring-ad-line sm:p-4">
-                <div className="mb-4">
-                  <h3 className="text-sm font-bold text-ad-ink">
-                    Content fields
-                  </h3>
-                  <p className="mt-1 text-xs text-ad-muted">
-                    Edit the visible fields below. No code or JSON is required.
-                  </p>
-                </div>
-                <VisualEditor value={contentDraft} onChange={setContentDraft} />
-              </section>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label>
-                  <span className="mb-2 block text-xs font-semibold text-ad-muted">
-                    Status
-                  </span>
-                  <select
-                    name="status"
-                    defaultValue={selected?.status ?? "draft"}
-                    className="h-11 w-full rounded-lg ring-1 ring-ad-line px-3 text-sm"
-                  >
-                    <option value="draft">Draft</option>
-                    <option value="published">Published</option>
-                    <option value="archived">Archived</option>
-                  </select>
-                </label>
-                <label className="flex items-center gap-2 pt-7 text-xs font-semibold text-ad-muted">
-                  <input
-                    name="isFeatured"
-                    type="checkbox"
-                    defaultChecked={selected?.isFeatured}
-                    className="accent-sky-500"
-                  />{" "}
-                  Featured content
-                </label>
-              </div>
-            </div>
-            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="h-10 rounded-lg ring-1 ring-ad-line px-4 text-xs font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                disabled={busy}
-                className="h-10 rounded-lg bg-ad-accent px-5 text-xs font-semibold text-white disabled:opacity-50"
-              >
-                {busy ? "Saving…" : "Save content"}
-              </button>
-            </div>
-          </form>
+          {editorForm}
         </div>
-      ) : null}
+      )}
     </>
   );
 }
