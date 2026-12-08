@@ -20,13 +20,6 @@ export default async function QrChatPage() {
     { email: "", phone: "", phoneHref: "" },
     branding,
   );
-  const whatsapp = new URL(
-    content.whatsapp.whatsappNumber.slice(1),
-    "https://wa.me/",
-  );
-  if (content.whatsapp.whatsappMessage)
-    whatsapp.searchParams.set("text", content.whatsapp.whatsappMessage);
-
   return (
     <main id="main" className="qr-chat">
       <section className="section" aria-labelledby="qr-chat-heading">
@@ -49,14 +42,7 @@ export default async function QrChatPage() {
               ))}
             </ul>
           )}
-          <QrChatActions
-            options={content.liveChat}
-            whatsapp={{
-              href: whatsapp.href,
-              label: content.whatsapp.whatsappButtonLabel,
-              floating: content.whatsapp.showFloatingWhatsapp,
-            }}
-          />
+          <QrChatActions />
           <ul className="qr-chat__contact" aria-label="Support contact details">
             {phoneHref && (
               <li>

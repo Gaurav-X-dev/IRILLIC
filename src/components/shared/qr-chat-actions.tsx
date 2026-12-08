@@ -1,133 +1,211 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { MessageCircle, MessagesSquare } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { WhatsAppSupport } from "@/components/shared/whatsapp-support";
 import { loadSalesIq, salesIqChatWindow } from "@/lib/salesiq-widget";
 import type { QrChatContent } from "@/validations/qr-chat.validation";
 
-const openChatHash = "#open-live-chat";
+const chatOpenedKey = "irillic-live-chat-opened";
 
-export function QrChatActions({
+const SupportContext = createContext<{
+  chatLabel: string;
+  chatEnabled: boolean;
+  loading: boolean;
+  message: string;
+  unavailableMessage: string;
+  openChat: () => Promise<void>;
+  whatsappHref: string;
+  whatsappLabel: string;
+} | null>(null);
+
+export function SiteSupport({
   options,
-  whatsapp,
+  logo,
+  children,
 }: {
-  options: QrChatContent["liveChat"];
-  whatsapp: { href: string; label: string; floating: boolean };
+  options?: QrChatContent;
+  logo: string;
+  children: ReactNode;
 }) {
+  if (!options) return children;
+  return (
+    <ConfiguredSiteSupport
+      liveChat={options.liveChat}
+      whatsapp={options.whatsapp}
+      logo={logo}
+    >
+      {children}
+    </ConfiguredSiteSupport>
+  );
+}
+
+function ConfiguredSiteSupport({
+  liveChat,
+  whatsapp,
+  logo,
+  children,
+}: Pick<QrChatContent, "liveChat" | "whatsapp"> & {
+  logo: string;
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+  const isQrChat = /^\/qr-chat\/?$/.test(pathname);
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
-  const visit = useRef(0);
-  const opened = useRef<Awaited<ReturnType<typeof loadSalesIq>> | null>(null);
+  const opening = useRef(false);
+  const attempted = useRef(false);
+  const { widgetCode } = liveChat;
 
   const openChat = useCallback(async () => {
-    if (!options.widgetCode) return;
-    const firstDocument = performance.getEntriesByType("navigation")[0];
-    if (
-      firstDocument &&
-      !/^\/qr-chat\/?$/.test(new URL(firstDocument.name).pathname)
-    ) {
-      // A client-side transition retains the previous document's CSP.
-      const destination = new URL(window.location.href);
-      destination.hash = openChatHash;
-      window.location.replace(destination.href);
-      return;
-    }
-    const currentVisit = visit.current;
+    if (!widgetCode || opening.current) return;
+
+    opening.current = true;
+    attempted.current = true;
     setState("loading");
     try {
-      const widget = await loadSalesIq(options.widgetCode);
-      if (currentVisit !== visit.current) return;
+      const widget = await loadSalesIq(widgetCode);
       const chatWindow = salesIqChatWindow(widget);
       if (!chatWindow?.visible) throw new Error("Missing SalesIQ chat window");
-      widget.floatbutton?.visible?.("show");
       chatWindow.visible("show");
-      opened.current = widget;
+      try {
+        window.sessionStorage.setItem(chatOpenedKey, "1");
+      } catch {
+        // The shared layout still remembers the attempt during navigation.
+      }
       setState("idle");
     } catch {
-      if (currentVisit === visit.current) setState("failed");
+      setState("failed");
+    } finally {
+      opening.current = false;
     }
-  }, [options.widgetCode]);
+  }, [widgetCode]);
 
   useEffect(() => {
-    const requested = window.location.hash === openChatHash;
-    const timer =
-      options.autoOpen || requested
-        ? window.setTimeout(() => {
-            if (requested) {
-              const locationWithoutHash = new URL(window.location.href);
-              locationWithoutHash.hash = "";
-              window.history.replaceState(
-                window.history.state,
-                "",
-                locationWithoutHash,
-              );
-            }
-            void openChat();
-          }, 0)
-        : undefined;
-    return () => {
-      window.clearTimeout(timer);
-      visit.current += 1;
-      const widget = opened.current;
-      if (!widget) return;
+    if (!widgetCode) return;
+    const requested = isQrChat && window.location.hash === "#open-live-chat";
+    if (!requested) {
+      if (attempted.current) return;
       try {
-        salesIqChatWindow(widget)?.visible?.("hide");
-        widget.floatbutton?.visible?.("hide");
+        if (window.sessionStorage.getItem(chatOpenedKey)) return;
       } catch {
-        // SalesIQ may already have removed its UI.
+        // Browsers that block storage can still open the chat.
       }
-      opened.current = null;
-    };
-  }, [openChat, options.autoOpen]);
+    }
 
-  const message =
-    state === "loading"
-      ? options.chatLoadingMessage
-      : state === "failed" || !options.widgetCode
-        ? options.chatUnavailableMessage
-        : "";
+    const delay = requested || (isQrChat && liveChat.autoOpen) ? 0 : 1500;
+    const timer = window.setTimeout(() => {
+      if (requested) {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        window.history.replaceState(window.history.state, "", url);
+      }
+      if (requested || !attempted.current) void openChat();
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [isQrChat, liveChat.autoOpen, openChat, widgetCode]);
+
+  const whatsappUrl = new URL(
+    whatsapp.whatsappNumber.slice(1),
+    "https://wa.me/",
+  );
+  if (whatsapp.whatsappMessage)
+    whatsappUrl.searchParams.set("text", whatsapp.whatsappMessage);
+
+  const loading = state === "loading";
+  const message = loading
+    ? liveChat.chatLoadingMessage
+    : state === "failed"
+      ? liveChat.chatUnavailableMessage
+      : "";
+  const support = {
+    chatEnabled: Boolean(widgetCode),
+    chatLabel: liveChat.chatButtonLabel,
+    loading,
+    message,
+    unavailableMessage: liveChat.chatUnavailableMessage,
+    openChat,
+    whatsappHref: whatsappUrl.href,
+    whatsappLabel: whatsapp.whatsappButtonLabel,
+  };
+
+  return (
+    <SupportContext.Provider value={support}>
+      {children}
+      {whatsapp.showFloatingWhatsapp && (
+        <WhatsAppSupport
+          href={support.whatsappHref}
+          label={support.whatsappLabel}
+          logo={logo}
+        />
+      )}
+      {support.chatEnabled && (
+        <aside className="site-support" aria-label="IRILLIC Live Chat">
+          <p
+            className="site-support__status"
+            role={isQrChat ? undefined : "status"}
+          >
+            {message}
+          </p>
+          <button
+            className="site-support__button site-support__button--chat"
+            type="button"
+            aria-label={support.chatLabel}
+            title={support.chatLabel}
+            onClick={() => void openChat()}
+            disabled={loading}
+          >
+            <MessagesSquare size={23} aria-hidden="true" />
+          </button>
+        </aside>
+      )}
+    </SupportContext.Provider>
+  );
+}
+
+export function QrChatActions() {
+  const support = useContext(SupportContext);
+  if (!support) return null;
 
   return (
     <>
       <div className="qr-chat__actions">
-        {options.widgetCode && (
+        {support.chatEnabled && (
           <button
             className="qr-chat__button qr-chat__button--chat"
             type="button"
-            onClick={() => void openChat()}
-            disabled={state === "loading"}
+            onClick={() => void support.openChat()}
+            disabled={support.loading}
           >
             <MessagesSquare size={18} aria-hidden="true" />
-            {options.chatButtonLabel}
+            {support.chatLabel}
           </button>
         )}
         <a
           className="qr-chat__button qr-chat__button--whatsapp"
-          href={whatsapp.href}
+          href={support.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
         >
           <MessageCircle size={18} aria-hidden="true" />
-          {whatsapp.label}
+          {support.whatsappLabel}
         </a>
       </div>
       <p className="qr-chat__status" role="status">
-        {message}
+        {support.chatEnabled ? support.message : support.unavailableMessage}
       </p>
-      {options.widgetCode && (
+      {support.chatEnabled && (
         <noscript>
-          <p className="qr-chat__status">{options.chatUnavailableMessage}</p>
+          <p className="qr-chat__status">{support.unavailableMessage}</p>
         </noscript>
-      )}
-      {whatsapp.floating && (
-        <a
-          className="qr-chat__float"
-          href={whatsapp.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={whatsapp.label}
-        >
-          <MessageCircle size={24} aria-hidden="true" />
-        </a>
       )}
     </>
   );

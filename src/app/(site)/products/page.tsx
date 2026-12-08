@@ -20,12 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata(await getPublishedEntry("page", "products"));
 }
 
-const Yes = ({ label }: { label: string }) => (
-  <span className="yes">
-    <Check className="i" aria-hidden="true" /> {label}
-  </span>
-);
-
 export default async function ProductsPage() {
   const [entries, pageEntry] = await Promise.all([
     cmsService.published("product"),
@@ -103,78 +97,6 @@ export default async function ProductsPage() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="section section--canvas"
-        id="matrix"
-        aria-labelledby="matrix-title"
-      >
-        <div className="wrap">
-          <SectionHead
-            label={pageContent.comparison.label}
-            title={pageContent.comparison.title}
-            id="matrix-title"
-            text={pageContent.comparison.text}
-          />
-          <div
-            className="matrix reveal"
-            role="region"
-            aria-label="Feature comparison table"
-            tabIndex={0}
-          >
-            <table>
-              <caption className="sr-only">
-                {pageContent.comparison.caption}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">{pageContent.comparison.featureLabel}</th>
-                  <th scope="col">
-                    <span className="matrix__sys">
-                      {pageContent.comparison.first.title}
-                    </span>
-                    <small>{pageContent.comparison.first.subtitle}</small>
-                  </th>
-                  <th scope="col">
-                    <span className="matrix__sys">
-                      {pageContent.comparison.second.title}
-                    </span>
-                    <small>{pageContent.comparison.second.subtitle}</small>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {pageContent.matrix.flatMap(({ group, rows }) => [
-                  <tr className="matrix__group" key={group}>
-                    <th scope="rowgroup" colSpan={3}>
-                      {group}
-                    </th>
-                  </tr>,
-                  ...rows.map(([feature, nm, lnm]) => (
-                    <tr key={feature}>
-                      <th scope="row">{feature}</th>
-                      <td>
-                        {nm === "__yes__" ? (
-                          <Yes label={pageContent.comparison.yesLabel} />
-                        ) : (
-                          nm
-                        )}
-                      </td>
-                      <td>
-                        {lnm === "__yes__" ? (
-                          <Yes label={pageContent.comparison.yesLabel} />
-                        ) : (
-                          lnm
-                        )}
-                      </td>
-                    </tr>
-                  )),
-                ])}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

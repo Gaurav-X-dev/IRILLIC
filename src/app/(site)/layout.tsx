@@ -2,10 +2,14 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { CopyGuard } from "@/components/shared/copy-guard";
-import { cmsService } from "@/services/cms.service";
+import { SiteSupport } from "@/components/shared/qr-chat-actions";
+import { isProductMatrixLink } from "@/config/navigation";
+import { getPublishedEntry } from "@/services/cms.service";
 import { applyGlobalContact, getBranding } from "@/lib/branding";
 import { siteChromeContentSchema } from "@/validations/public-content.validation";
+import { qrChatContentSchema } from "@/validations/qr-chat.validation";
 import "@/app/site.css";
+import "./support.css";
 
 export const dynamic = "force-dynamic";
 
@@ -21,36 +25,50 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [chromeEntry, branding] = await Promise.all([
-    cmsService.publishedBySlug("page", "site-chrome"),
+  const [chromeEntry, branding, supportEntry] = await Promise.all([
+    getPublishedEntry("page", "site-chrome"),
     getBranding(),
+    getPublishedEntry("page", "qr-chat"),
   ]);
   if (!chromeEntry)
     throw new Error("Published global navigation content is missing.");
   const chrome = siteChromeContentSchema.parse(chromeEntry.content);
+  const support = qrChatContentSchema.safeParse(supportEntry?.content);
+  const keepLink = (link: { href: string }) => !isProductMatrixLink(link);
+  const withoutMatrixLinks = <Link extends { href: string }>(column: {
+    title: string;
+    links: Link[];
+  }) => ({ ...column, links: column.links.filter(keepLink) });
 
   return (
     <SiteChrome
       header={
         <Header
           branding={branding}
-          megaMenu={chrome.megaMenu}
+          megaMenu={chrome.megaMenu
+            .filter((tab) => keepLink(tab.cta))
+            .map(({ columns: [first, second], ...tab }) => ({
+              ...tab,
+              columns: [withoutMatrixLinks(first), withoutMatrixLinks(second)],
+            }))}
           megaDownloads={chrome.megaDownloads}
           searchChips={chrome.searchChips}
-          searchIndex={chrome.searchIndex}
+          searchIndex={chrome.searchIndex.filter(keepLink)}
         />
       }
       footer={
         <Footer
           branding={branding}
-          footerColumns={chrome.footerColumns}
+          footerColumns={chrome.footerColumns.map(withoutMatrixLinks)}
           legalLinks={chrome.legalLinks}
           contact={applyGlobalContact(chrome.contact, branding)}
         />
       }
     >
       <CopyGuard />
-      {children}
+      <SiteSupport options={support.data} logo={branding.logo}>
+        {children}
+      </SiteSupport>
     </SiteChrome>
   );
 }

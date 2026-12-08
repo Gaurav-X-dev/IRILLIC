@@ -77,14 +77,12 @@
   background: #b81b21;
 }
 
-.qr-chat__button--whatsapp,
-.qr-chat__float {
+.qr-chat__button--whatsapp {
   background: #25d366;
   color: #0b3d1f;
 }
 
-.qr-chat__button--whatsapp:hover,
-.qr-chat__float:hover {
+.qr-chat__button--whatsapp:hover {
   background: #1fbd5a;
 }
 
@@ -109,23 +107,6 @@
 
 .qr-chat__contact a:hover {
   text-decoration: underline;
-}
-
-.qr-chat__float {
-  position: fixed;
-  z-index: 120;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  box-shadow: 0 10px 24px -8px #0007;
-}
-
-body:has(#zsiq_float) .qr-chat__float {
-  bottom: calc(78px + env(safe-area-inset-bottom));
 }
 
 @media (max-width: 600px) {

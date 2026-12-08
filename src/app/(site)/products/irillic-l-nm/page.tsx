@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isProductMatrixLink } from "@/config/navigation";
 import Link from "next/link";
 import {
   Aperture,
@@ -273,7 +274,11 @@ export default async function ProductDetailPage() {
         title={content.pageCopy.cta.title}
         text={content.pageCopy.cta.text}
         primary={content.pageCopy.cta.primary}
-        secondary={content.pageCopy.cta.secondary}
+        secondary={
+          isProductMatrixLink(content.pageCopy.cta.secondary)
+            ? { label: "View all systems", href: "/products" }
+            : content.pageCopy.cta.secondary
+        }
       />
     </main>
   );

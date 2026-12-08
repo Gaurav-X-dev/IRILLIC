@@ -10,6 +10,10 @@ export const SITE_ROUTES = {
   contact: "/contact",
 } as const;
 
+export function isProductMatrixLink({ href }: { href: string }) {
+  return /^\/products\/?(?:\?[^#]*)?#matrix$/i.test(href);
+}
+
 export const EXTERNAL = {
   mothersonHealth: "https://healthandmedical.motherson.com/",
   careers: "https://healthandmedical.motherson.com/careers/",
@@ -86,7 +90,6 @@ export const MEGA_MENU: MegaSection[] = [
             label: "Irillic L nm Laparoscopic Imaging System",
             href: "/products/irillic-l-nm",
           },
-          { label: "Compare systems", href: "/products#matrix" },
         ],
       },
       {
@@ -367,7 +370,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     title: "Products: all systems",
     section: "Innovations & Systems",
     href: "/products",
-    keywords: "products systems portfolio compare",
+    keywords: "products systems portfolio",
   },
   {
     title: "Irillic nm Fluorescence Imaging System",
@@ -381,12 +384,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     href: "/products/irillic-l-nm",
     keywords:
       "l nm laparoscopic minimally invasive endoscopic 4k full hd nir overlay",
-  },
-  {
-    title: "Feature comparison matrix",
-    section: "Innovations & Systems",
-    href: "/products#matrix",
-    keywords: "compare matrix wavelength sensor display modes certifications",
   },
   {
     title: "L nm specifications",
@@ -492,7 +489,6 @@ export const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Irillic nm", href: "/products#nm" },
       { label: "Irillic L nm", href: "/products/irillic-l-nm" },
-      { label: "Compare Systems", href: "/products#matrix" },
     ],
   },
   {

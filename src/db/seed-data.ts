@@ -641,7 +641,7 @@ export const LNM_DETAIL_CONTENT = {
         label: "Request In-Hospital Demo",
         href: "/contact?system=lnm#form",
       },
-      secondary: { label: "Compare systems", href: "/products#matrix" },
+      secondary: { label: "View all systems", href: "/products" },
     },
   },
   hero: {

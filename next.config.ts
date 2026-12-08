@@ -13,8 +13,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const csp = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; frame-src 'self' https://player.vimeo.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}; connect-src 'self' https:; media-src 'self' blob:`;
-    // The QR landing document is the only page that loads the third-party widget.
-    const qrChatCsp = csp
+    const publicSiteCsp = csp
       .replace(
         /(script-src [^;]+)/,
         "$1 https://salesiq.zohopublic.com https://static.zohocdn.com https://js.zohocdn.com",
@@ -53,8 +52,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/qr-chat",
-        headers: [{ key: "Content-Security-Policy", value: qrChatCsp }],
+        // Public pages share the support launcher, including on client navigation.
+        source:
+          "/((?!(?:admin|dashboard|login|register|forgot-password|reset-password|api|_next|uploads)(?:/|$)).*)",
+        headers: [{ key: "Content-Security-Policy", value: publicSiteCsp }],
       },
       {
         // Uploads are images, PDFs and MP4 only, each checked against its
