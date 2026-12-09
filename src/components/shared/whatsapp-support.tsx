@@ -77,9 +77,7 @@ export function WhatsAppSupport({
           </button>
         </div>
         <div className="whatsapp-support__body">
-          <p>
-            Want to know more about IRILLIC products? Message our support team.
-          </p>
+          <p>Have a question about IRILLIC? Chat with our team on WhatsApp.</p>
         </div>
         <div className="whatsapp-support__footer">
           <a

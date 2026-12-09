@@ -203,6 +203,34 @@ export function SupportChatLink({
   );
 }
 
+export function WhatsAppChatLink({
+  className,
+  label,
+  message,
+}: {
+  className: string;
+  label?: string;
+  message?: string;
+}) {
+  const support = useContext(SupportContext);
+  if (!support) return null;
+
+  const url = new URL(support.whatsappHref);
+  if (message) url.searchParams.set("text", message);
+
+  return (
+    <a
+      className={className}
+      href={url.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <MessageCircle size={18} aria-hidden="true" />
+      {label ?? support.whatsappLabel}
+    </a>
+  );
+}
+
 export function QrChatActions() {
   const support = useContext(SupportContext);
   if (!support) return null;
@@ -221,15 +249,7 @@ export function QrChatActions() {
             {support.chatLabel}
           </button>
         )}
-        <a
-          className="qr-chat__button qr-chat__button--whatsapp"
-          href={support.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MessageCircle size={18} aria-hidden="true" />
-          {support.whatsappLabel}
-        </a>
+        <WhatsAppChatLink className="qr-chat__button qr-chat__button--whatsapp" />
       </div>
       <p className="qr-chat__status" role="status">
         {support.chatEnabled ? support.message : support.unavailableMessage}

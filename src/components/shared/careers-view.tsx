@@ -4,6 +4,7 @@ import type { NewRouteContent } from "@/validations/new-route-content";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { WhatsAppChatLink } from "@/components/shared/qr-chat-actions";
 import {
   ArrowRight,
   Check,
@@ -208,6 +209,11 @@ export function CareersView({
                 </span>
               </li>
             </ol>
+            <WhatsAppChatLink
+              className="cr-btn cr-btn--line cr-apply__whatsapp"
+              label="Careers help on WhatsApp"
+              message="Hello IRILLIC, I have a question about careers and the application process."
+            />
           </div>
 
           <div className="cr-card">

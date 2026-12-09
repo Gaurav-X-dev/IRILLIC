@@ -5809,6 +5809,15 @@ dialog.modal[open] {
   color: var(--ink);
   font-weight: 600;
 }
+.cr-apply__whatsapp {
+  margin-top: 22px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+.cr-apply__whatsapp svg {
+  flex-shrink: 0;
+}
 .cr-card {
   background: #fff;
   border: 1px solid var(--cr-line);
