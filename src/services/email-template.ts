@@ -54,10 +54,11 @@ export interface EmailContent {
   /** Each becomes its own paragraph. Plain text; it is escaped here. */
   paragraphs: string[];
   button?: { label: string; href: string };
-  /** Label/value rows rendered as a details table, for enquiry alerts. */
+  /** Label/value rows rendered as a details table. */
   details?: { label: string; value: string }[];
   /** Small print above the footer, for example a link expiry. */
   note?: string;
+  footerMessage?: string;
 }
 
 export interface RenderedEmail {
@@ -168,7 +169,7 @@ ${escapeHtml(branding.brandDescription)}
 ${siteUrl ? `<a href="${siteUrl}" style="color:${BRAND.blueDark};text-decoration:none;">${escapeHtml(siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a> &nbsp;·&nbsp; ` : ""}<a href="mailto:${escapeHtml(branding.supportEmail)}" style="color:${BRAND.blueDark};text-decoration:none;">${escapeHtml(branding.supportEmail)}</a>${branding.phone ? ` &nbsp;·&nbsp; ${escapeHtml(branding.phone)}` : ""}
 </p>
 <p style="margin:10px 0 0;font-size:11px;line-height:19px;color:${BRAND.faint};">
-&copy; ${year} ${escapeHtml(branding.legalName)}. This message was sent automatically — please do not reply to it.
+&copy; ${year} ${escapeHtml(branding.legalName)}. ${escapeHtml(content.footerMessage ?? "This message was sent automatically — please do not reply to it.")}
 </p>
 </td></tr>
 

@@ -6,6 +6,7 @@ import { securityEvents } from "@/db/schema";
 import { clientIp } from "@/lib/api";
 import { hasExpectedFileSignature } from "@/lib/file-signature";
 import { getPublishedEntry } from "@/services/cms.service";
+import { renderEmail } from "@/services/email-template";
 import { sendMail, smtpErrorDetails } from "@/services/mail.service";
 import { getSettingGroup } from "@/services/settings.service";
 import { parseNewRouteContent } from "@/validations/new-route-content";
@@ -152,34 +153,53 @@ export async function POST(request: Request) {
         { "Retry-After": String(slot.retryAfter) },
       );
     }
-    await sendMail({
-      to: recipient.data,
-      replyTo: input.email,
-      subject: "New IRILLIC careers application",
-      text: [
-        `Name: ${input.name}`,
-        `Email: ${input.email}`,
-        `Phone: ${input.phone}`,
-        `City: ${input.city}`,
-        `Team: ${team.option}`,
-        `Experience: ${input.experience}`,
-        "Consent: provided through the careers form.",
-      ].join("\n"),
-      attachments: [
+    try {
+      const message = await renderEmail(
+        "New IRILLIC careers application",
         {
-          filename: "resume.pdf",
-          content: resume,
-          contentType: "application/pdf",
+          eyebrow: "IRILLIC Careers",
+          heading: "New application received",
+          paragraphs: [
+            "A candidate has applied through the IRILLIC Careers page. Use Reply to contact the applicant directly.",
+          ],
+          details: [
+            { label: "Applicant", value: input.name },
+            { label: "Area of interest", value: team.option },
+            { label: "Email", value: input.email },
+            { label: "Mobile", value: input.phone },
+            ...(input.city
+              ? [{ label: "Current city", value: input.city }]
+              : []),
+            ...(input.experience
+              ? [{ label: "Experience", value: input.experience }]
+              : []),
+            { label: "Consent", value: "Provided through the Careers form" },
+          ],
+          note: "The applicant’s résumé is attached as resume.pdf.",
+          footerMessage: "Sent automatically by the IRILLIC Careers form.",
         },
-      ],
-    }).catch(async (error: unknown) => {
+        new URL(request.url).origin,
+      );
+      await sendMail({
+        ...message,
+        to: recipient.data,
+        replyTo: input.email,
+        attachments: [
+          {
+            filename: "resume.pdf",
+            content: resume,
+            contentType: "application/pdf",
+          },
+        ],
+      });
+    } catch (error) {
       // Retain the attempt for auditing and the attempt limit, but release its delivery slot.
       await db
         .update(securityEvents)
         .set({ success: false })
         .where(eq(securityEvents.id, slot.id));
       throw error;
-    });
+    }
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
     console.error(
