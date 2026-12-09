@@ -448,7 +448,7 @@ export function SettingsForm({
     }
   }
 
-  async function testSmtp() {
+  async function testSmtp(verifyOnly = false) {
     setBusy(true);
     setMessage("");
     setFailed(false);
@@ -456,13 +456,15 @@ export function SettingsForm({
       const response = await fetch("/api/admin/smtp/test", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({}),
+        body: JSON.stringify({ verifyOnly }),
       });
       const result = await response.json();
       setFailed(!response.ok);
       setMessage(
         response.ok
-          ? "Test email sent to the administrator."
+          ? verifyOnly
+            ? "SMTP connection and login verified. No email was sent."
+            : "Test email sent to the administrator."
           : result.error || "Test email failed.",
       );
       setSavedAt(Date.now());
@@ -526,14 +528,24 @@ export function SettingsForm({
         </span>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           {group === "smtp" ? (
-            <button
-              type="button"
-              onClick={testSmtp}
-              disabled={busy}
-              className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold text-ad-muted ring-1 ring-ad-line transition-colors hover:text-ad-accent hover:ring-ad-accent/60 disabled:opacity-50 sm:flex-none"
-            >
-              <Send size={14} aria-hidden="true" /> Send test email
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => void testSmtp(true)}
+                disabled={busy}
+                className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold text-ad-muted ring-1 ring-ad-line transition-colors hover:text-ad-accent hover:ring-ad-accent/60 disabled:opacity-50 sm:flex-none"
+              >
+                Check SMTP connection
+              </button>
+              <button
+                type="button"
+                onClick={() => void testSmtp()}
+                disabled={busy}
+                className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold text-ad-muted ring-1 ring-ad-line transition-colors hover:text-ad-accent hover:ring-ad-accent/60 disabled:opacity-50 sm:flex-none"
+              >
+                <Send size={14} aria-hidden="true" /> Send test email
+              </button>
+            </>
           ) : null}
           <button
             disabled={busy}

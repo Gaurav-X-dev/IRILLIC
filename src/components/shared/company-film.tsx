@@ -10,6 +10,12 @@ export function CompanyFilm({
 }) {
   const [playing, setPlaying] = useState(false);
   const [posterHidden, setPosterHidden] = useState(false);
+  const vimeoPage = `https://vimeo.com/${film.vimeoId}`;
+  const vimeoEmbed = new URL(`https://player.vimeo.com/video/${film.vimeoId}`);
+  if (film.vimeoId === "1028309106")
+    vimeoEmbed.searchParams.set("h", "dd8424fc37");
+  vimeoEmbed.searchParams.set("autoplay", "1");
+  vimeoEmbed.searchParams.set("dnt", "1");
 
   return (
     <section
@@ -26,6 +32,17 @@ export function CompanyFilm({
           </h2>
           <p className="cr-lead">{film.text}</p>
           <p className="cr-film__meta">{film.text2}</p>
+          {!film.video && (
+            <a
+              className="link"
+              href={vimeoPage}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on Vimeo{" "}
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
         </div>
 
         <div className="cr-player">
@@ -39,7 +56,7 @@ export function CompanyFilm({
             />
           ) : playing ? (
             <iframe
-              src={`https://player.vimeo.com/video/${film.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`}
+              src={vimeoEmbed.href}
               title="IRILLIC video"
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen

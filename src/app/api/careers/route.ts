@@ -6,7 +6,7 @@ import { securityEvents } from "@/db/schema";
 import { clientIp } from "@/lib/api";
 import { hasExpectedFileSignature } from "@/lib/file-signature";
 import { getPublishedEntry } from "@/services/cms.service";
-import { sendMail } from "@/services/mail.service";
+import { sendMail, smtpErrorDetails } from "@/services/mail.service";
 import { getSettingGroup } from "@/services/settings.service";
 import { parseNewRouteContent } from "@/validations/new-route-content";
 import { emailSchema } from "@/validations/setting.validation";
@@ -181,8 +181,11 @@ export async function POST(request: Request) {
       throw error;
     });
     return NextResponse.json({ success: true }, { status: 201 });
-  } catch {
-    console.error("Careers application delivery failed");
+  } catch (error) {
+    console.error(
+      "Careers application delivery failed",
+      smtpErrorDetails(error),
+    );
     return failure(
       "The application could not be delivered. Please try again later.",
       503,

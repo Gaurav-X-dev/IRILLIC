@@ -2720,12 +2720,9 @@ dialog.modal[open] {
   margin-bottom: 72px;
 }
 .synergy__media {
-  aspect-ratio: 9 / 6;
   display: grid;
   place-items: center;
-  padding: clamp(24px, 4vw, 56px);
-  background: var(--canvas);
-  border: 1px solid var(--line);
+  min-width: 0;
 }
 .synergy__media img {
   width: min(100%, 520px);
