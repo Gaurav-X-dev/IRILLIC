@@ -12,7 +12,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { LeadersGrid } from "@/components/shared/leaders-grid";
-import { CompanyFilm } from "@/components/shared/company-film";
 import {
   CtaBand,
   SectionHead,
@@ -21,11 +20,8 @@ import {
 import { SubNav } from "@/components/shared/sub-nav";
 import { getPublishedEntry } from "@/services/cms.service";
 import { cmsMetadata } from "@/lib/cms-metadata";
+import { aboutHeroVideoSource } from "@/lib/about-hero-video";
 import { aboutContentSchema } from "@/validations/public-content.validation";
-import {
-  companyFilmSchema,
-  routeDefaults,
-} from "@/validations/new-route-content";
 
 export const dynamic = "force-dynamic";
 
@@ -44,15 +40,10 @@ const certificationIcons = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function AboutPage() {
-  const [entry, careers] = await Promise.all([
-    getPublishedEntry("page", "about-us"),
-    getPublishedEntry("page", "careers"),
-  ]);
+  const entry = await getPublishedEntry("page", "about-us");
   if (!entry) throw new Error("Published About Us content is missing.");
   const content = aboutContentSchema.parse(entry.content);
-  const film =
-    companyFilmSchema.safeParse(careers?.content.film).data ??
-    routeDefaults.careers.content.film;
+  const video = aboutHeroVideoSource(content.hero.video);
   return (
     <main id="main">
       <SubHero
@@ -66,9 +57,18 @@ export default async function AboutPage() {
         title={content.hero.title}
         summary={content.hero.summary}
         media={
-          content.hero.video ? (
+          video?.kind === "youtube" ? (
+            <iframe
+              className="subhero__video-embed"
+              src={video.src}
+              title="IRILLIC About Us video"
+              allow="encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : video ? (
             <video
-              src={content.hero.video}
+              src={video.src}
+              poster={content.hero.image || undefined}
               aria-label={content.hero.imageAlt}
               autoPlay
               muted
@@ -119,8 +119,6 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-
-      <CompanyFilm film={film} />
 
       <section className="section" id="synergy" aria-labelledby="synergy-title">
         <div className="wrap">

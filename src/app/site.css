@@ -2396,7 +2396,14 @@ address {
     0 30px 70px rgba(7, 32, 46, 0.18),
     0 0 0 1px rgba(18, 3, 4, 0.06);
 }
-.subhero--about .subhero__media::after {
+.subhero--about .subhero__video-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.subhero--about .subhero__media:not(:has(.subhero__video-embed))::after {
   position: absolute;
   right: 20px;
   bottom: 20px;
@@ -5702,96 +5709,6 @@ dialog.modal[open] {
   font-size: 15px;
   line-height: 1.55;
 }
-.cr-film {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 28px 56px;
-  align-items: center;
-}
-.cr-film .cr-lead {
-  margin-top: 14px;
-}
-.cr-film__meta {
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.cr-player {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(150deg, #06324a, #0a4d70);
-  aspect-ratio: 16 / 9;
-}
-.cr-player button {
-  all: unset;
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-  display: block;
-}
-.cr-player button:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
-}
-.cr-player__poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cr-player__fallback {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 22px 24px;
-  color: #cfe9f6;
-  background: radial-gradient(
-    120% 90% at 80% 10%,
-    rgba(0, 145, 208, 0.45),
-    transparent 60%
-  );
-}
-.cr-player__fallback b {
-  color: #fff;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.cr-player__play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 84px;
-  height: 84px;
-  transform: translate(-50%, -50%);
-  transition: transform 0.2s;
-}
-.cr-player button:hover .cr-player__play {
-  transform: translate(-50%, -50%) scale(1.06);
-}
-.cr-player__tag {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.cr-player iframe,
-.cr-player video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
 .cr-teams {
   list-style: none;
   margin: 32px 0 0;
@@ -6083,7 +6000,6 @@ dialog.modal[open] {
 }
 @media (max-width: 980px) {
   .cr-hero__top,
-  .cr-film,
   .cr-apply {
     grid-template-columns: minmax(0, 1fr);
   }

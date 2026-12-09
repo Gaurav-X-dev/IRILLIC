@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  aboutHeroVideoHint,
+  aboutHeroVideoSource,
+} from "@/lib/about-hero-video";
 import { isSafePublicUrl } from "@/lib/safe-url";
 import { isNewRouteSlug, parseNewRouteContent } from "./new-route-content";
 
@@ -683,7 +687,17 @@ export function validateKnownCmsContent(
     if (isNewRouteSlug(slug)) return parseNewRouteContent(slug, content);
     const schemas: Record<string, z.ZodTypeAny> = {
       home: homeContentSchema,
-      "about-us": aboutContentSchema,
+      "about-us": aboutContentSchema.extend({
+        hero: aboutContentSchema.shape.hero.extend({
+          video: z
+            .string()
+            .refine(
+              (value) => !value.trim() || aboutHeroVideoSource(value) !== null,
+              aboutHeroVideoHint,
+            )
+            .default(""),
+        }),
+      }),
       products: productsPageContentSchema,
       contact: contactContentSchema,
       "clinical-applications": listingPageContentSchema,

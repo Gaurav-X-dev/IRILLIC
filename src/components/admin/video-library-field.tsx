@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  aboutHeroVideoHint,
+  aboutHeroVideoSource,
+} from "@/lib/about-hero-video";
 
 type VideoLibraryPage = {
   data: Array<{ id: string; name: string; url: string; folder: string }>;
@@ -16,10 +20,12 @@ export function VideoLibraryField({
   title,
   value,
   onChange,
+  allowYouTube = false,
 }: {
   title: string;
   value: string;
   onChange: (next: string) => void;
+  allowYouTube?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [folder, setFolder] = useState("");
@@ -57,12 +63,20 @@ export function VideoLibraryField({
   const videos = current?.library?.data ?? [];
   const folders = result?.library?.folders ?? [];
   const pagination = current?.library?.pagination;
+  const source = allowYouTube ? aboutHeroVideoSource(value) : undefined;
   return (
     <fieldset className="min-w-0 space-y-2">
       <legend className="mb-1.5 text-[11px] font-semibold text-ad-muted">
         {title}
       </legend>
-      {value && (
+      {source?.kind === "youtube" ? (
+        <iframe
+          src={source.src}
+          title="YouTube video preview"
+          allowFullScreen
+          className="aspect-video w-56 max-w-full rounded-lg bg-slate-950"
+        />
+      ) : value && (!allowYouTube || source) ? (
         <video
           src={value}
           muted
@@ -71,7 +85,7 @@ export function VideoLibraryField({
           preload="metadata"
           className="max-h-32 w-56 max-w-full rounded-lg bg-slate-950"
         />
-      )}
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -188,14 +202,21 @@ export function VideoLibraryField({
         </div>
       )}
       <details className="text-xs text-ad-muted">
-        <summary className="cursor-pointer">Video URL</summary>
+        <summary className="cursor-pointer">
+          {allowYouTube ? "YouTube or uploaded video URL" : "Video URL"}
+        </summary>
         <input
           aria-label={`${title} URL`}
           className={`mt-2 w-full ${control}`}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="/uploads/videos/example.mp4"
+          placeholder={
+            allowYouTube
+              ? "https://www.youtube.com/watch?v=..."
+              : "/uploads/videos/example.mp4"
+          }
         />
+        {allowYouTube && <p className="mt-2">{aboutHeroVideoHint}</p>}
       </details>
     </fieldset>
   );

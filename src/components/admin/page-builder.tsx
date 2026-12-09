@@ -451,6 +451,10 @@ export function PageBuilder({
               <VisualEditor
                 value={draft}
                 onChange={setDraft}
+                aboutHero={
+                  activePage.slug === "about-us" &&
+                  selected.sectionKey === "hero"
+                }
                 lockGlobalContact={["contact", "headquarters"].includes(
                   selected.sectionKey,
                 )}
@@ -634,6 +638,7 @@ export function VisualEditor({
   depth = 0,
   lockGlobalContact = false,
   videoAsset = false,
+  aboutHero = false,
 }: {
   value: unknown;
   onChange: (value: unknown) => void;
@@ -641,6 +646,7 @@ export function VisualEditor({
   depth?: number;
   lockGlobalContact?: boolean;
   videoAsset?: boolean;
+  aboutHero?: boolean;
 }) {
   if (Array.isArray(value))
     return (
@@ -732,18 +738,19 @@ export function VisualEditor({
         className={`min-w-0 grid gap-4 ${depth === 0 ? "" : "rounded-xl border-l-2 border-ad-line pl-2 sm:pl-4"}`}
       >
         {visibleKeys.map((key) => (
-            <VisualEditor
-              key={key}
-              value={record[key] ?? (key === "video" ? "" : undefined)}
-              onChange={(next) =>
-                onChange({ ...record, [key]: next })
-              }
-              label={key}
-              depth={depth + 1}
-              lockGlobalContact={lockGlobalContact}
-              videoAsset={record.type === "video" && ["file", "href"].includes(key)}
-            />
-          ))}
+          <VisualEditor
+            key={key}
+            value={record[key] ?? (key === "video" ? "" : undefined)}
+            onChange={(next) => onChange({ ...record, [key]: next })}
+            label={key}
+            depth={depth + 1}
+            lockGlobalContact={lockGlobalContact}
+            videoAsset={
+              record.type === "video" && ["file", "href"].includes(key)
+            }
+            aboutHero={aboutHero && key === "video"}
+          />
+        ))}
       </div>
     );
   }
@@ -793,7 +800,14 @@ export function VisualEditor({
       </div>
     );
   if (videoAsset || isVideoField(label, value))
-    return <VideoLibraryField title={videoAsset ? "Video" : fieldMeta(label).label} value={text} onChange={onChange} />;
+    return (
+      <VideoLibraryField
+        title={videoAsset ? "Video" : fieldMeta(label).label}
+        value={text}
+        onChange={onChange}
+        allowYouTube={aboutHero}
+      />
+    );
   if (isImageField(label, value))
     return <ImageField label={label} value={text} onChange={onChange} />;
   if (isDocumentField(label, value))

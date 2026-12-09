@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Archive, LockKeyhole, ShieldCheck } from "lucide-react";
 import { ContentManager } from "@/components/admin/content-manager";
@@ -56,13 +55,22 @@ const sections = {
 async function loadEditablePageSections(page: { id: string; slug: string }) {
   const rows = await cmsService.pageSections(page.id);
   if (page.slug === "about-us")
-    return rows.filter(
-      ({ sectionKey }) =>
-        sectionKey !== "identity" && sectionKey !== "identityPoints",
-    );
+    return rows
+      .filter(
+        ({ sectionKey }) =>
+          sectionKey !== "identity" && sectionKey !== "identityPoints",
+      )
+      .map((row) =>
+        row.sectionKey === "hero" &&
+        row.data &&
+        typeof row.data === "object" &&
+        !Array.isArray(row.data)
+          ? { ...row, data: { video: "", ...row.data } }
+          : row,
+      );
   if (page.slug !== "careers") return rows;
   return rows
-    .filter((row) => row.sectionKey !== "openings")
+    .filter((row) => row.sectionKey !== "openings" && row.sectionKey !== "film")
     .map((row) =>
       row.sectionKey === "hero" &&
       row.data &&
@@ -121,18 +129,6 @@ export default async function SectionPage({
             </>
           )}
         </div>
-        {slug === "about-us" && (
-          <p className="text-xs text-ad-muted">
-            Edit the company video under{" "}
-            <Link
-              className="font-semibold text-ad-accent underline"
-              href="/dashboard/page-careers"
-            >
-              Careers page → About Us video
-            </Link>
-            .
-          </p>
-        )}
         <PageBuilder
           pages={pages}
           initialSections={pageSections}

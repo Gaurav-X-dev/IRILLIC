@@ -21,6 +21,35 @@ import {
   validateSettingValues,
 } from "../../src/validations/setting.validation";
 import { uploadLimitMb } from "../../src/lib/upload-limits";
+import { aboutHeroVideoSource } from "../../src/lib/about-hero-video";
+
+test("About Us hero resolves YouTube links and uploaded video files", () => {
+  const id = "oX7ZHWuin-I";
+  for (const url of [
+    `https://www.youtube.com/watch?v=${id}&list=playlist`,
+    `https://youtu.be/${id}?si=example`,
+    `https://m.youtube.com/shorts/${id}`,
+    `https://www.youtube-nocookie.com/embed/${id}`,
+  ]) {
+    assert.deepEqual(aboutHeroVideoSource(url), {
+      kind: "youtube",
+      src: `https://www.youtube-nocookie.com/embed/${id}`,
+    });
+  }
+  assert.deepEqual(aboutHeroVideoSource("/uploads/videos/about.mp4"), {
+    kind: "file",
+    src: "/uploads/videos/about.mp4",
+  });
+  for (const url of [
+    "",
+    "//youtube.com/watch?v=oX7ZHWuin-I",
+    "https://youtube.com.example/watch?v=oX7ZHWuin-I",
+    "https://www.youtube.com/watch?v=short",
+    "/uploads/videos/example.pdf",
+  ]) {
+    assert.equal(aboutHeroVideoSource(url), null);
+  }
+});
 
 test("public URLs reject executable and protocol-relative values", () => {
   for (const value of [
