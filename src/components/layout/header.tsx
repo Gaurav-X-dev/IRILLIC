@@ -418,19 +418,25 @@ export function Header({
                           </span>
                         </SmartLink>
                       </div>
-                      <div className="mega__ifu">
-                        <p className="label">{section.downloadsLabel}</p>
-                        <ul>
-                          {megaDownloads.map((d) => (
-                            <li key={d.label}>
-                              <Link href={d.href} onClick={closeAll}>
-                                <FileText className="i" aria-hidden="true" />{" "}
-                                {d.label} <span>PDF</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      {section.downloadsLabel.trim() &&
+                        megaDownloads.length > 0 && (
+                          <div className="mega__ifu">
+                            <p className="label">{section.downloadsLabel}</p>
+                            <ul>
+                              {megaDownloads.map((d) => (
+                                <li key={d.label}>
+                                  <Link href={d.href} onClick={closeAll}>
+                                    <FileText
+                                      className="i"
+                                      aria-hidden="true"
+                                    />{" "}
+                                    {d.label} <span>PDF</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                     </div>
                   </li>
                 );

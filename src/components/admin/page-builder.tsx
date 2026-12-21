@@ -1144,6 +1144,8 @@ function blankLike(value: unknown): unknown {
 
 function blankArrayItem(label: string, example: unknown): unknown {
   const normalized = label.replace(/\s+\d+$/, "").toLowerCase();
+  if (normalized === "liveschedule") return { start: "", mins: 45, type: "Webinar", title: "", where: "Online", sys: "nir", stream: "", recording: "" };
+  if (normalized === "clinicalvideos") return { title: "", video: "" };
   if (normalized === "expertvideos")
     return { yt: "", li: "", org: "", restricted: false, series: "webinar", title: "", who: [], date: "", len: 0, topics: [] };
   if (["testvideos", "methodsvideos", "irillicvideos"].includes(normalized))

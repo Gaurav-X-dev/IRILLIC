@@ -1,0 +1,549 @@
+{
+  "copy": {
+    "eyebrow": "L.nm Product Highlight",
+    "heading": "India's first true 4K NIR‑ICG laparoscopic imaging",
+    "intro": "See bile ducts, perfusion and the ureter as a fluorescence overlay on live 4K colour. Or start with the White Light system and upgrade to fluorescence on the same modular platform.",
+    "actHeading": "See every L.nm feature in action",
+    "actIntro": "Seven features, filmed on L.nm in real surgery. The clips play one after another; pick any feature to jump to it.",
+    "surgHeading": "Made for the procedures you do every day",
+    "surgIntro": "Fluorescence where it changes a decision, true 4K for every case. Each procedure has its own video.",
+    "featHeading": "Every L.nm feature, with a video",
+    "featIntro": "Everything in the L.nm White Light and 4K NIR brochures. The coloured tags show which system has it.",
+    "demoHeading": "View the live demo",
+    "demoIntro": "Watch each system at work, then see it in person at your hospital.",
+    "schedHeading": "View the live schedule",
+    "schedIntro": "Live surgeries, hands-on demos and webinars with L.nm. Register and we'll send you the joining details.",
+    "sysHeading": "Meet the L.nm system",
+    "sysIntro": "One modular tower on its own trolley: a 32-inch 4K monitor, the camera control unit, the light unit, and the camera head with its 4K laparoscope.",
+    "cmpHeading": "White Light or 4K NIR?",
+    "cmpIntro": "Both share the true 4K imaging chain. The 4K NIR system adds ICG fluorescence.",
+    "faqHeading": "Questions surgeons ask",
+    "bookHeading": "Book a demo",
+    "brochure": "/lnm-landing/assets/IRILLIC-Lnm-Brochure-Dec-2026.pdf",
+    "instructionsForUse": "/lnm-landing/assets/IRILLIC-Lnm-Instructions-for-Use-ELM001-D-0005-v8.pdf"
+  },
+  "videoSlots": {
+    "demo-nir": {
+      "video": "/lnm-landing/assets/lnm-4k-chain.mp4",
+      "image": "/lnm-landing/assets/lnm-4k-chain.jpg",
+      "title": "The true 4K imaging chain, explained",
+      "note": "Animation, with sound: how L.nm keeps 4K detail from the camera to the monitor."
+    },
+    "demo-wl": {
+      "video": "/lnm-landing/assets/feat-true-4k-colour.mp4",
+      "image": "/lnm-landing/assets/feat-true-4k-colour.jpg",
+      "title": "True 4K colour on L.nm",
+      "note": "Real L.nm footage in white light."
+    },
+    "demo-live": {
+      "video": "/lnm-landing/assets/lnm-live-case.mp4",
+      "image": "/lnm-landing/assets/lnm-live-case.jpg",
+      "title": "Live case on L.nm 4K NIR",
+      "note": "Multi View with Green Fusion, recorded on the L.nm in-built recorder, with chapters and snapshots marked during the case."
+    },
+    "s-chole": {
+      "video": "/lnm-landing/assets/lnm-multiview.mp4",
+      "image": "/lnm-landing/assets/lnm-multiview.jpg",
+      "title": "Laparoscopic cholecystectomy on L.nm 4K NIR: Multi View",
+      "note": "Real footage, laparoscopic cholecystectomy."
+    },
+    "s-colorectal": {
+      "video": "/lnm-landing/assets/feat-intelliquant.mp4",
+      "image": "/lnm-landing/assets/feat-intelliquant.jpg",
+      "title": "IntelliQuant: quantitative perfusion assessment",
+      "note": "Real L.nm footage."
+    },
+    "s-onco": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "s-ureter": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "s-amvi": {
+      "video": "/lnm-landing/assets/feat-amvi.mp4",
+      "image": "/lnm-landing/assets/feat-amvi.jpg",
+      "title": "AMVI: Advanced Micro Vascular Imaging",
+      "note": "Real L.nm footage."
+    },
+    "s-lap": {
+      "video": "/lnm-landing/assets/feat-true-4k-colour.mp4",
+      "image": "/lnm-landing/assets/feat-true-4k-colour.jpg",
+      "title": "True 4K colour for everyday laparoscopy",
+      "note": "Real L.nm footage."
+    },
+    "f-chain": {
+      "video": "/lnm-landing/assets/lnm-4k-chain.mp4",
+      "image": "/lnm-landing/assets/lnm-4k-chain.jpg",
+      "title": "The true 4K imaging chain, explained",
+      "note": "Animation, with sound."
+    },
+    "f-colour4k": {
+      "video": "/lnm-landing/assets/feat-true-4k-colour.mp4",
+      "image": "/lnm-landing/assets/feat-true-4k-colour.jpg",
+      "title": "True 4K colour visualisation",
+      "note": "Real L.nm footage."
+    },
+    "f-en": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-colour": {
+      "video": "/lnm-landing/assets/feat-colour-calibration.mp4",
+      "image": "/lnm-landing/assets/feat-colour-calibration.jpg",
+      "title": "10-bit colour with 24-axis calibration",
+      "note": "Real L.nm footage."
+    },
+    "f-exposure": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-zoom": {
+      "video": "/lnm-landing/assets/feat-colour-calibration.mp4",
+      "image": "/lnm-landing/assets/feat-colour-calibration.jpg",
+      "title": "Advanced digital zoom on the 4K colour view",
+      "note": "Real L.nm footage."
+    },
+    "f-display": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-icg": {
+      "video": "/lnm-landing/assets/feat-colour-fusion.mp4",
+      "image": "/lnm-landing/assets/feat-colour-fusion.jpg",
+      "title": "Colour Fusion on L.nm 4K NIR",
+      "note": "Real L.nm footage."
+    },
+    "f-views": {
+      "video": "/lnm-landing/assets/feat-multiview.mp4",
+      "image": "/lnm-landing/assets/feat-multiview.jpg",
+      "title": "Multi View on L.nm 4K NIR",
+      "note": "Real L.nm footage."
+    },
+    "f-pip": {
+      "video": "/lnm-landing/assets/feat-nir-pip.mp4",
+      "image": "/lnm-landing/assets/feat-nir-pip.jpg",
+      "title": "NIR picture-in-picture on the 4K colour view",
+      "note": "Real L.nm footage."
+    },
+    "f-iq": {
+      "video": "/lnm-landing/assets/feat-intelliquant.mp4",
+      "image": "/lnm-landing/assets/feat-intelliquant.jpg",
+      "title": "IntelliQuant with live contours on L.nm 4K NIR",
+      "note": "Real L.nm footage."
+    },
+    "f-amvi": {
+      "video": "/lnm-landing/assets/feat-amvi.mp4",
+      "image": "/lnm-landing/assets/feat-amvi.jpg",
+      "title": "AMVI: Advanced Micro Vascular Imaging",
+      "note": "Real L.nm footage."
+    },
+    "f-led": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-record": {
+      "video": "/lnm-landing/assets/lnm-live-case.mp4",
+      "image": "/lnm-landing/assets/lnm-live-case.jpg",
+      "title": "In-built recording on L.nm: chapters and snapshots during a live case",
+      "note": ""
+    },
+    "f-remote": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-touch": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-modular": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    },
+    "f-power": {
+      "video": "",
+      "image": "",
+      "title": "",
+      "note": ""
+    }
+  },
+  "featureReel": [
+    {
+      "slot": "f-colour4k",
+      "title": "True 4K colour",
+      "description": "A fully 4K-optimised imaging chain, from acquisition to display, for clarity and depth in every case.",
+      "whiteLight": true
+    },
+    {
+      "slot": "f-colour",
+      "title": "Quick Adjust colour correction",
+      "description": "Advanced 10-bit colour processing with 24-axis calibration, fine-tuned to each surgeon, with advanced digital zoom.",
+      "whiteLight": true
+    },
+    {
+      "slot": "f-amvi",
+      "title": "AMVI",
+      "description": "Advanced Micro Vascular Imaging: tissue characteristics and vascular patterns beyond conventional white light.",
+      "whiteLight": true
+    },
+    {
+      "slot": "f-views",
+      "title": "Multi View",
+      "description": "White light and fluorescence in a single display, for every phase of surgery.",
+      "whiteLight": false
+    },
+    {
+      "slot": "f-pip",
+      "title": "NIR picture-in-picture",
+      "description": "The near-infrared feed in a corner of the live 4K colour view.",
+      "whiteLight": false
+    },
+    {
+      "slot": "f-icg",
+      "title": "Colour Fusion",
+      "description": "ICG fluorescence intensity as a colour map on the surgical view, with the IntelliQuant dashboard alongside.",
+      "whiteLight": false
+    },
+    {
+      "slot": "f-iq",
+      "title": "IntelliQuant",
+      "description": "An industry-first tool for real-time quantitative perfusion analysis, with live contours that tell fluorescence shadows from signal.",
+      "whiteLight": false
+    }
+  ],
+  "liveSchedule": [],
+  "procedures": [
+    {
+      "id": "s-chole",
+      "ic": "chole",
+      "t": "Laparoscopic cholecystectomy",
+      "d": "Enhanced bile duct visualisation, with an ICG overlay on the live 4K colour image.",
+      "s": [
+        "nir"
+      ]
+    },
+    {
+      "id": "s-colorectal",
+      "ic": "colo",
+      "t": "Colorectal resection",
+      "d": "Assess perfusion at the anastomosis in real time, with IntelliQuant intensity readings and live contours.",
+      "s": [
+        "nir"
+      ]
+    },
+    {
+      "id": "s-onco",
+      "ic": "onco",
+      "t": "Surgical oncology",
+      "d": "Real-time tissue perfusion and precise nodal dissection, in fluorescence or true 4K white light.",
+      "s": [
+        "nir",
+        "wl"
+      ]
+    },
+    {
+      "id": "s-ureter",
+      "ic": "uret",
+      "t": "Pelvic surgery",
+      "d": "Intra-operative ureteral identification in gynaecology, urology and colorectal procedures.",
+      "s": [
+        "nir"
+      ]
+    },
+    {
+      "id": "s-amvi",
+      "ic": "amvi",
+      "t": "Lesion assessment",
+      "d": "AMVI brings out fine vascular patterns to visualise abnormal vasculature and target biopsies.",
+      "s": [
+        "nir",
+        "wl"
+      ]
+    },
+    {
+      "id": "s-lap",
+      "ic": "lap",
+      "t": "Everyday laparoscopy",
+      "d": "True 4K colour, True EN+, auto exposure and 2× zoom for routine laparoscopic procedures.",
+      "s": [
+        "wl",
+        "nir"
+      ]
+    }
+  ],
+  "featureGroups": [
+    {
+      "t": "True 4K, end to end",
+      "s": "Clarity, colour and control on both systems.",
+      "f": [
+        {
+          "id": "f-chain",
+          "wide": true,
+          "t": "True 4K imaging chain",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Optimised for true 4K at every stage, from camera to display, for sharper detail, better depth and accurate colour, with in-built recording."
+        },
+        {
+          "id": "f-colour4k",
+          "img": "f-4k.jpg",
+          "t": "True 4K colour visualisation",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Visualise the surgical field in unparalleled clarity and superior resolution, with precise colour accuracy and depth.",
+          "p": [
+            "Real-time tissue assessment",
+            "Precise nodal dissection"
+          ]
+        },
+        {
+          "id": "f-en",
+          "img": "f-en.jpg",
+          "t": "True EN+",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Goes beyond conventional image enhancement: better structural definition, tissue clarity and overall sharpness for more confident intra-operative decisions.",
+          "p": [
+            "Real-time image sharpness control",
+            "Clearer tissue planes and anatomical structures"
+          ]
+        },
+        {
+          "id": "f-colour",
+          "img": "f-colour.jpg",
+          "t": "Fully customisable colour",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "10-bit colour with advanced 24-axis calibration improves differentiation between key anatomical features, set to each surgeon.",
+          "p": [
+            "Quick Adjust colour correction",
+            "3 fully customisable colour profiles"
+          ]
+        },
+        {
+          "id": "f-exposure",
+          "draw": "exposure",
+          "t": "Auto exposure",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Intelligent real-time exposure control keeps the view stable and consistent without manual adjustment, and minimises the impact of reflections."
+        },
+        {
+          "id": "f-zoom",
+          "draw": "zoom",
+          "t": "Advanced digital zoom up to 2×",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Advanced digital zoom for a closer view of critical anatomy."
+        },
+        {
+          "id": "f-display",
+          "draw": "display",
+          "t": "True 4K Mini LED display",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Uniform brightness and colours on a 32-inch 4K UHD medical-grade monitor."
+        }
+      ]
+    },
+    {
+      "t": "See beyond white light",
+      "s": "ICG fluorescence and imaging tools.",
+      "f": [
+        {
+          "id": "f-icg",
+          "img": "f-icg.jpg",
+          "t": "True 4K colour with fluorescence",
+          "sy": [
+            "nir"
+          ],
+          "d": "Augment your colour vision with an ICG fluorescence overlay and multiple imaging modes.",
+          "p": [
+            "Enhanced bile duct visualisation",
+            "Real-time tissue perfusion and precise nodal dissection",
+            "Intra-operative ureteral identification"
+          ]
+        },
+        {
+          "id": "f-views",
+          "img": "f-multiview.jpg",
+          "t": "Multiple feed views",
+          "sy": [
+            "nir"
+          ],
+          "d": "Built-in feed customisations for monitoring different phases of surgery, with white light and fluorescence information in one display.",
+          "p": [
+            "Multi View, NIR PIP, Colour Fusion, Green Fusion",
+            "Depth contrast mode",
+            "Raw infrared feed PIP",
+            "RGB fluorescence profiles"
+          ]
+        },
+        {
+          "id": "f-iq",
+          "img": "f-intelliquant.jpg",
+          "t": "IntelliQuant dashboard",
+          "sy": [
+            "nir"
+          ],
+          "d": "An industry-first tool for quantitative assessment of fluorescence intensity in laparoscopic surgery, with live fluorescence contours.",
+          "p": [
+            "Assess perfusion in colorectal anastomosis in real time",
+            "Tell fluorescence shadows from signal with live contours"
+          ]
+        },
+        {
+          "id": "f-amvi",
+          "img": "f-amvi.jpg",
+          "t": "AMVI: Advanced Micro Vascular Imaging",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "See tissue characteristics and vascular patterns beyond conventional white light. AMVI enhances contrast in fine patterns and sub-mucosal capillary structures.",
+          "p": [
+            "Visualise abnormal vasculature",
+            "Enable targeted biopsy of lesions"
+          ]
+        }
+      ]
+    },
+    {
+      "t": "Built for the operating room",
+      "s": "Light, recording, service and safety.",
+      "f": [
+        {
+          "id": "f-led",
+          "img": "f-led.jpg",
+          "t": "Powerful LED light source",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Durable, high-power LED sources provide optimal light for all telescopes, for white light and ICG fluorescence.",
+          "p": [
+            "4K LED white light unit on White Light",
+            "ICG-NIR fusion light unit, LED-laser, on 4K NIR"
+          ]
+        },
+        {
+          "id": "f-record",
+          "draw": "record",
+          "t": "In-built recording, 2 TB",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Internal recording system with 2 TB storage and single-click start and stop."
+        },
+        {
+          "id": "f-remote",
+          "draw": "remote",
+          "t": "Remote serviceability",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Remote diagnostics and support enable real-time monitoring and faster troubleshooting without the need for on-site visits.",
+          "p": [
+            "Reduced downtime",
+            "Quick issue resolution for uninterrupted surgical workflows"
+          ]
+        },
+        {
+          "id": "f-touch",
+          "img": "f-ui.jpg",
+          "t": "Intuitive touch interface",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Pick the scope setting, imaging mode (VIS, AMVI, ICG) and your saved profile on the camera control unit touch screen."
+        },
+        {
+          "id": "f-modular",
+          "draw": "modular",
+          "t": "Modular, future-ready platform",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "A fully modular architecture, upgradeable from white light to fluorescence imaging."
+        },
+        {
+          "id": "f-power",
+          "draw": "power",
+          "t": "Integrated power safety",
+          "sy": [
+            "wl",
+            "nir"
+          ],
+          "d": "Isolated power supply with built-in fuse protection for safe operation."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between the White Light and 4K NIR systems?",
+      "answer": "Both give you the true 4K imaging chain, True EN+, AMVI, 10-bit colour with 24-axis calibration, auto exposure, 2× digital zoom, 2 TB recording and remote serviceability. The 4K NIR system adds ICG fluorescence imaging: the overlay on live 4K colour, Multi View feeds and the IntelliQuant dashboard."
+    },
+    {
+      "question": "Can I upgrade from White Light to fluorescence later?",
+      "answer": "Yes. L.nm is a fully modular platform, upgradeable from white light to fluorescence imaging."
+    },
+    {
+      "question": "What is ICG?",
+      "answer": "Indocyanine green (ICG) is a fluorescent dye used in surgery. Under near-infrared light it glows, and L.nm 4K NIR shows that glow as an overlay on the live 4K colour image, for bile ducts, tissue perfusion, nodal dissection and the ureter."
+    },
+    {
+      "question": "Can L.nm record procedures?",
+      "answer": "Yes. Both systems have an internal recording system with 2 TB storage and single-click start and stop."
+    },
+    {
+      "question": "How does remote service work?",
+      "answer": "Remote diagnostics and support allow real-time monitoring and faster troubleshooting without an on-site visit, so there is less downtime between cases."
+    },
+    {
+      "question": "Where is L.nm made?",
+      "answer": "L.nm is designed and engineered in India by IRILLIC, an EN ISO 13485:2016 certified company and part of Motherson."
+    },
+    {
+      "question": "How do I see L.nm in person?",
+      "answer": "Book a demo and our team will arrange a demonstration at your hospital, or register for one of the sessions in the live schedule."
+    }
+  ]
+}

@@ -136,12 +136,16 @@ export function Footer({
                 </p>
                 <p>
                   <Mail className="i" aria-hidden="true" />
-                  <SmartLink href={`mailto:${contact.email}`}>{contact.email}</SmartLink>
+                  <SmartLink href={`mailto:${contact.email}`}>
+                    {contact.email}
+                  </SmartLink>
                 </p>
                 {contact.phone ? (
                   <p>
                     <Phone className="i" aria-hidden="true" />
-                    <SmartLink href={contact.phoneHref}>{contact.phone}</SmartLink>
+                    <SmartLink href={contact.phoneHref}>
+                      {contact.phone}
+                    </SmartLink>
                   </p>
                 ) : null}
               </address>
@@ -151,13 +155,19 @@ export function Footer({
 
         {/* Independent Motherson endorsement (never locked up with the Irillic logo) */}
         <div className="footer__endorse">
-          <Image
-            src="/images/motherson/PTBPO_Motherson.png"
-            alt="Proud to be part of motherson"
-            width={2340}
-            height={265}
-            unoptimized
-          />
+          <a
+            href="https://www.motherson.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src="/images/motherson/PTBPO_Motherson.png"
+              alt="Proud to be part of motherson"
+              width={2340}
+              height={265}
+              unoptimized
+            />
+          </a>
         </div>
       </div>
 

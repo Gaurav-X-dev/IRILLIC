@@ -124,13 +124,19 @@ export default async function AboutPage() {
         <div className="wrap">
           <div className="synergy">
             <div className="synergy__media reveal">
-              <Image
-                src="/images/motherson/PTBPO_Motherson.png"
-                alt="Proud to be part of Motherson"
-                width={2340}
-                height={265}
-                unoptimized
-              />
+              <a
+                href="https://www.motherson.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src="/images/motherson/PTBPO_Motherson.png"
+                  alt="Proud to be part of Motherson"
+                  width={2340}
+                  height={265}
+                  unoptimized
+                />
+              </a>
             </div>
             <div className="synergy__copy">
               <SectionHead
@@ -182,13 +188,16 @@ export default async function AboutPage() {
             id="quality-title"
             text={content.qualityIntro.text}
             aside={
-              <Link
-                className="pill pill--sm"
-                href={content.qualityIntro.linkHref}
-              >
-                {content.qualityIntro.linkLabel}{" "}
-                <ArrowRight className="i" aria-hidden="true" />
-              </Link>
+              content.qualityIntro.linkLabel.trim() &&
+              content.qualityIntro.linkHref.trim() ? (
+                <Link
+                  className="pill pill--sm"
+                  href={content.qualityIntro.linkHref}
+                >
+                  {content.qualityIntro.linkLabel}{" "}
+                  <ArrowRight className="i" aria-hidden="true" />
+                </Link>
+              ) : null
             }
           />
           <div className="certs">

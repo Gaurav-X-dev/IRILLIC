@@ -76,14 +76,20 @@ export default async function HomePage() {
             <span className="label">{content.sections.endorsement.label}</span>
             {content.sections.endorsement.text}
           </p>
-          <Image
-            className="endorse__mark"
-            src={content.sections.endorsement.image}
-            alt={content.sections.endorsement.imageAlt}
-            width={2340}
-            height={265}
-            unoptimized
-          />
+          <a
+            href="https://www.motherson.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              className="endorse__mark"
+              src={content.sections.endorsement.image}
+              alt={content.sections.endorsement.imageAlt}
+              width={2340}
+              height={265}
+              unoptimized
+            />
+          </a>
           <SmartLink
             className="link-pill"
             href={mothersonHealth}

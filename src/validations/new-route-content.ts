@@ -165,6 +165,7 @@ const listSchemas = {
           "Cpu",
           "Settings",
           "ShoppingCart",
+          "Wrench",
         ]),
       }),
     )

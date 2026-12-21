@@ -11,18 +11,35 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/l-nm-product-highlight",
+        destination: "/l-nm",
+        permanent: true,
+      },
+      {
+        source: "/products/irillic-l-nm",
+        destination: "/l-nm",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const csp = `default-src 'self'; base-uri 'self'; frame-ancestors 'none'; frame-src 'self' https://player.vimeo.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}; connect-src 'self' https:; media-src 'self' blob:`;
     const publicSiteCsp = csp
       .replace(
         /(script-src [^;]+)/,
-        "$1 https://salesiq.zohopublic.com https://static.zohocdn.com https://js.zohocdn.com",
+        "$1 https://salesiq.zohopublic.com https://static.zohocdn.com https://js.zohocdn.com https://www.googletagmanager.com",
       )
       .replace(
         /(frame-src [^;]+)/,
         "$1 https://salesiq.zohopublic.com https://salesiq.zoho.com",
       )
-      .replace(/(connect-src [^;]+)/, "$1 wss://vts.zohopublic.com")
+      .replace(
+        /(connect-src [^;]+)/,
+        "$1 wss://vts.zohopublic.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+      )
       .replace(
         /(style-src [^;]+)/,
         "$1 https://static.zohocdn.com https://css.zohocdn.com",

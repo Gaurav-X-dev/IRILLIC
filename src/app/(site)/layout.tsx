@@ -1,4 +1,5 @@
 import { Footer } from "@/components/layout/footer";
+import Script from "next/script";
 import { Header } from "@/components/layout/header";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { CopyGuard } from "@/components/shared/copy-guard";
@@ -34,6 +35,8 @@ export default async function SiteLayout({
     throw new Error("Published global navigation content is missing.");
   const chrome = siteChromeContentSchema.parse(chromeEntry.content);
   const support = qrChatContentSchema.safeParse(supportEntry?.content);
+  const analyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const googleAnalytics = analyticsId && /^G-[A-Z0-9]+$/.test(analyticsId);
   const keepLink = (link: { href: string }) => !isProductMatrixLink(link);
   const withoutMatrixLinks = <Link extends { href: string }>(column: {
     title: string;
@@ -51,7 +54,9 @@ export default async function SiteLayout({
               ...tab,
               columns: [withoutMatrixLinks(first), withoutMatrixLinks(second)],
             }))}
-          megaDownloads={chrome.megaDownloads}
+          megaDownloads={chrome.megaDownloads.filter(({ label }) =>
+            /brochure|instructions[ -]+for[ -]+use|\bifu\b/i.test(label),
+          )}
           searchChips={chrome.searchChips}
           searchIndex={chrome.searchIndex.filter(keepLink)}
         />
@@ -65,6 +70,20 @@ export default async function SiteLayout({
         />
       }
     >
+      {googleAnalytics && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="irillic-google-analytics" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(analyticsId)});`}
+          </Script>
+        </>
+      )}
       <CopyGuard />
       <SiteSupport options={support.data} logo={branding.logo}>
         {children}

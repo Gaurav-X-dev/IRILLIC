@@ -4,7 +4,6 @@ import type { NewRouteContent } from "@/validations/new-route-content";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { WhatsAppChatLink } from "@/components/shared/qr-chat-actions";
 import {
   ArrowRight,
   Check,
@@ -14,9 +13,10 @@ import {
   ShoppingCart,
   TrendingUp,
   Upload,
+  Wrench,
 } from "lucide-react";
 
-const teamIcons = { TrendingUp, FlaskConical, Cpu, Settings, ShoppingCart };
+const teamIcons = { TrendingUp, FlaskConical, Cpu, Settings, ShoppingCart, Wrench };
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 
 function isValidEmail(value: string): boolean {
@@ -209,11 +209,6 @@ export function CareersView({
                 </span>
               </li>
             </ol>
-            <WhatsAppChatLink
-              className="cr-btn cr-btn--line cr-apply__whatsapp"
-              label="Careers help on WhatsApp"
-              message="Hello IRILLIC, I have a question about careers and the application process."
-            />
           </div>
 
           <div className="cr-card">

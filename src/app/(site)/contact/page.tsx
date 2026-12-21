@@ -93,6 +93,22 @@ export default async function ContactPage() {
 
             <MapEmbed query={contact.address} label={contact.company} />
 
+            <article className="hq reveal" id="gurugram">
+              <h2 className="hq__title">
+                Gurugram office<span className="dot">.</span>
+              </h2>
+              <ul className="contact__list">
+                <li>
+                  <MapPin className="i" aria-hidden="true" />
+                  <span>
+                    <strong>Motherson Health and Medical System Limited</strong>
+                    DLF Corporate Park, Tower 3B, First Floor, DLF Phase 3,
+                    Sector 24, Gurugram, Haryana 122002, India
+                  </span>
+                </li>
+              </ul>
+            </article>
+
             <article className="network reveal" id="network">
               <p className="label">{content.pageCopy.network.label}</p>
               <h2 className="hq__title">
@@ -114,14 +130,20 @@ export default async function ContactPage() {
                   );
                 })}
               </ul>
-              <Image
-                className="network__mark"
-                src={content.pageCopy.network.image}
-                alt={content.pageCopy.network.imageAlt}
-                width={2340}
-                height={265}
-                unoptimized
-              />
+              <a
+                href="https://www.motherson.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  className="network__mark"
+                  src={content.pageCopy.network.image}
+                  alt={content.pageCopy.network.imageAlt}
+                  width={2340}
+                  height={265}
+                  unoptimized
+                />
+              </a>
             </article>
           </div>
 
@@ -324,8 +346,7 @@ export default async function ContactPage() {
                   <strong>{title}</strong>
                   <span>{text}</span>
                   <em>
-                    Get in touch{" "}
-                    <ArrowRight className="i" aria-hidden="true" />
+                    Get in touch <ArrowRight className="i" aria-hidden="true" />
                   </em>
                 </SmartLink>
               );

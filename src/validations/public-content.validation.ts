@@ -1,3 +1,4 @@
+import { lnmLandingSchema } from "@/validations/lnm-landing.validation";
 import { z } from "zod";
 import {
   aboutHeroVideoHint,
@@ -244,8 +245,8 @@ export const aboutContentSchema = z.object({
     label: z.string(),
     title: z.string(),
     text: z.string(),
-    linkLabel: z.string(),
-    linkHref: z.string(),
+    linkLabel: z.string().default(""),
+    linkHref: z.union([safeUrl, z.literal("")]).default(""),
   }),
   cta: z.object({
     title: z.string(),
@@ -346,6 +347,7 @@ export const contactContentSchema = z.object({
 
 const iconTextCard = textCard.extend({ icon: z.string() });
 export const lnmDetailContentSchema = productCardContentSchema.extend({
+  lnmLanding: lnmLandingSchema.optional(),
   pageCopy: z.object({
     breadcrumbs: z.array(
       z.object({ label: z.string(), href: z.string().optional() }),
@@ -678,6 +680,14 @@ export const siteChromeContentSchema = z.object({
 });
 export type SiteChromeContent = z.infer<typeof siteChromeContentSchema>;
 
+export const clinicalVideosSchema = z.array(z.object({
+  title: z.string().trim().min(1).max(160),
+  video: z.string().refine(
+    (value) => value.startsWith("/") && isSafePublicUrl(value) && /\.mp4$/i.test(value.split(/[?#]/, 1)[0]),
+    "Choose an uploaded MP4 video",
+  ),
+})).max(24).default([]);
+
 export function validateKnownCmsContent(
   type: string,
   slug: string,
@@ -706,6 +716,8 @@ export function validateKnownCmsContent(
     };
     return schemas[slug]?.parse(content) ?? content;
   }
+  if (type === "application")
+    return z.object({ clinicalVideos: clinicalVideosSchema }).passthrough().parse(content);
   if (type === "product")
     return (
       slug === "irillic-l-nm"

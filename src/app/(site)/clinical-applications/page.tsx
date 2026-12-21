@@ -19,7 +19,10 @@ import { cmsService } from "@/services/cms.service";
 import { getPublishedEntry } from "@/services/cms.service";
 import { cmsMetadata } from "@/lib/cms-metadata";
 import type { Reference } from "@/types/site.types";
-import { listingPageContentSchema } from "@/validations/public-content.validation";
+import {
+  clinicalVideosSchema,
+  listingPageContentSchema,
+} from "@/validations/public-content.validation";
 import { SmartLink } from "@/components/shared/smart-link";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,6 +57,8 @@ export default async function ClinicalApplicationsPage() {
     throw new Error("Clinical application interface copy is missing.");
   const copy = pageContent.applications;
   const items: TabItem[] = entries.map((s) => {
+    const videos =
+      clinicalVideosSchema.safeParse(s.content.clinicalVideos).data ?? [];
     const Icon = resolveContentIcon(s.content.icon, slugIcons, s.slug);
     const benefits = Array.isArray(s.content.benefits)
       ? s.content.benefits.map(String)
@@ -137,6 +142,23 @@ export default async function ClinicalApplicationsPage() {
                 ))}
               </ul>
             </div>
+            {videos.length > 0 && (
+              <section className="app__block" aria-label="Clinical videos">
+                <h3>Clinical videos</h3>
+                {videos.map(({ title, video }, index) => (
+                  <figure key={`${video}-${index}`} className="app__video">
+                    <figcaption>{title}</figcaption>
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      src={video}
+                      aria-label={title}
+                    />
+                  </figure>
+                ))}
+              </section>
+            )}
             <div className="app__foot">
               <span>{copy.recommendedLabel}</span>
               <Link className="link-pill" href={systemHref}>

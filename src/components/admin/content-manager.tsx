@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FileText, Pencil, Plus, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { editableLnmProduct } from "@/validations/lnm-landing.validation";
 import { VisualEditor } from "@/components/admin/page-builder";
 import {
   TableFilter,
@@ -83,7 +84,9 @@ export function ContentManager({
     if (error) toast("error", error);
   }, [error, toast]);
   const [contentDraft, setContentDraft] = useState<unknown>(
-    productEditor?.row?.content ?? NEW_CONTENT[type],
+    productEditor?.row?.slug === "irillic-l-nm"
+      ? editableLnmProduct(productEditor.row.content ?? NEW_CONTENT[type])
+      : productEditor?.row?.content ?? NEW_CONTENT[type],
   );
   const content = contentDraft as Record<string, unknown>;
   const brochureEditor =
@@ -120,7 +123,10 @@ export function ContentManager({
   function edit(row: Row | null) {
     if (readOnly) return;
     setSelected(row);
-    setContentDraft(row?.content ?? NEW_CONTENT[type]);
+    const nextContent = row?.content ?? NEW_CONTENT[type];
+    setContentDraft(row?.slug === "irillic-l-nm" && type === "product"
+      ? editableLnmProduct(nextContent)
+      : type === "application" ? { clinicalVideos: [], ...nextContent } : nextContent);
     setError("");
     setOpen(true);
   }
