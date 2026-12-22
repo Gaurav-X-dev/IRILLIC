@@ -16,7 +16,7 @@ import { useConfirm } from "@/components/admin/confirm";
 import { useToast } from "@/components/admin/toast";
 import { checkForm } from "@/components/admin/form-validation";
 import { Req, RequiredNote } from "@/components/admin/ui";
-import { getProductDetails, isProductBrochure } from "@/lib/product-card";
+import { getProductDetails, isProductBrochure, productIfuHref } from "@/lib/product-card";
 
 type Row = {
   id: string;
@@ -83,12 +83,15 @@ export function ContentManager({
   useEffect(() => {
     if (error) toast("error", error);
   }, [error, toast]);
-  const [contentDraft, setContentDraft] = useState<unknown>(
-    productEditor?.row?.slug === "irillic-l-nm"
-      ? editableLnmProduct({ ifu: "", ...productEditor.row.content })
-      : type === "product"
-        ? { ifu: "", ...(productEditor?.row?.content ?? NEW_CONTENT[type]) }
-        : productEditor?.row?.content ?? NEW_CONTENT[type],
+  function initialContent(row: Row | null | undefined) {
+    const current = row?.content ?? NEW_CONTENT[type];
+    if (type === "application") return { clinicalVideos: [], ...current };
+    if (type !== "product") return current;
+    const product = { ...current, ifu: productIfuHref(current.ifu) };
+    return row?.slug === "irillic-l-nm" ? editableLnmProduct(product) : product;
+  }
+  const [contentDraft, setContentDraft] = useState<unknown>(() =>
+    initialContent(productEditor?.row),
   );
   const content = contentDraft as Record<string, unknown>;
   const brochureEditor =
@@ -125,11 +128,7 @@ export function ContentManager({
   function edit(row: Row | null) {
     if (readOnly) return;
     setSelected(row);
-    const nextContent = row?.content ?? NEW_CONTENT[type];
-    setContentDraft(row?.slug === "irillic-l-nm" && type === "product"
-      ? editableLnmProduct({ ifu: "", ...nextContent })
-      : type === "product" ? { ifu: "", ...nextContent }
-      : type === "application" ? { clinicalVideos: [], ...nextContent } : nextContent);
+    setContentDraft(initialContent(row));
     setError("");
     setOpen(true);
   }

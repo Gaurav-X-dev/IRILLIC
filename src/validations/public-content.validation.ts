@@ -5,6 +5,7 @@ import {
   aboutHeroVideoSource,
 } from "@/lib/about-hero-video";
 import { isSafePublicUrl } from "@/lib/safe-url";
+import { isProductBrochure, productIfuHref } from "@/lib/product-card";
 import { isNewRouteSlug, parseNewRouteContent } from "./new-route-content";
 
 const safeUrl = z
@@ -283,7 +284,13 @@ export const aboutContentSchema = z.object({
 });
 
 export const productCardContentSchema = z.object({
-  ifu: z.union([z.literal(""), safeUrl.refine((value) => /\.pdf(?:[?#].*)?$/i.test(value.trim()), "Choose an IFU PDF")]).optional(),
+  ifu: z.preprocess(
+    (value) => value && typeof value === "object" ? productIfuHref(value) : value,
+    z.string().trim().refine(
+      (value) => value === "" || isProductBrochure(value),
+      "Choose an IFU PDF",
+    ).optional(),
+  ),
   anchor: z.string(),
   approach: z.string(),
   image: z.string(),

@@ -15,6 +15,8 @@ import {
   enquiryInputSchema,
 } from "../../src/validations/cms.validation";
 import { validateKnownCmsContent } from "../../src/validations/public-content.validation";
+import { productCardContentSchema } from "../../src/validations/public-content.validation";
+import { productIfuHref } from "../../src/lib/product-card";
 import {
   SettingValidationError,
   phoneSchema,
@@ -22,6 +24,18 @@ import {
 } from "../../src/validations/setting.validation";
 import { uploadLimitMb } from "../../src/lib/upload-limits";
 import { aboutHeroVideoSource } from "../../src/lib/about-hero-video";
+
+test("product IFU accepts legacy PDF objects and current PDF strings", () => {
+  const pdf = "/uploads/general/operator-manual.pdf?revision=8";
+  const field = productCardContentSchema.shape.ifu;
+  for (const value of [pdf, { href: pdf }, { file: pdf }, { url: pdf }]) {
+    assert.equal(field.parse(value), pdf);
+    assert.equal(productIfuHref(value), pdf);
+  }
+  assert.equal(field.parse({ label: "Manual", href: "/missing" }), "");
+  assert.equal(productIfuHref({ href: "//other.example/manual.pdf" }), "");
+  assert.equal(field.safeParse("javascript:manual.pdf").success, false);
+});
 
 test("About Us hero resolves YouTube links and uploaded video files", () => {
   const id = "oX7ZHWuin-I";

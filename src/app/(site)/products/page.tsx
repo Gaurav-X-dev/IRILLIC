@@ -10,6 +10,7 @@ import {
   getProductDetails,
   lnmProduct,
   productBrochureHref,
+  productIfuHref,
 } from "@/lib/product-card";
 import { ProductBrochureLink } from "@/components/shared/product-brochure-link";
 import {
@@ -33,7 +34,8 @@ export default async function ProductsPage() {
     throw new Error("Published products page content is missing.");
   const pageContent = productsPageContentSchema.parse(pageEntry.content);
   const products = entries.map((entry) => {
-    const details = productCardContentSchema.parse(entry.content);
+    const { ifu, ...cardContent } = entry.content;
+    const details = productCardContentSchema.parse(cardContent);
     const knownProduct = getProductDetails(entry.slug, details.anchor);
     const legacyBrochure =
       knownProduct === lnmProduct
@@ -45,7 +47,7 @@ export default async function ProductsPage() {
       details,
       knownProduct,
       ifuHref:
-        details.ifu?.trim() ||
+        productIfuHref(ifu) ||
         (knownProduct === lnmProduct
           ? editableLnmProduct(entry.content).lnmLanding.copy.instructionsForUse
           : ""),

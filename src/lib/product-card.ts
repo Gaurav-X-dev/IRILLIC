@@ -27,6 +27,18 @@ export function isProductBrochure(href: unknown): href is string {
   );
 }
 
+export function productIfuHref(value: unknown): string {
+  if (typeof value === "string") {
+    const path = value.trim();
+    return isProductBrochure(path) ? path : "";
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "";
+  const { href, url, file } = value as Record<string, unknown>;
+  return [href, url, file]
+    .map((path) => (typeof path === "string" ? path.trim() : ""))
+    .find(isProductBrochure) ?? "";
+}
+
 export function productBrochureHref(
   product: { brochure: string },
   ...configured: unknown[]
