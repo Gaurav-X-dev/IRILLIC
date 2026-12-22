@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         destination: "/l-nm",
         permanent: true,
       },
+      {
+        source: "/wp-content/uploads/:path+",
+        destination: "/uploads/wordpress/:path+",
+        permanent: false,
+      },
     ];
   },
   async headers() {

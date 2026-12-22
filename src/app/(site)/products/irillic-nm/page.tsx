@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { ProductBrochureLink } from "@/components/shared/product-brochure-link";
 import { ProductDetailHero } from "@/components/shared/product-detail-hero";
+import { ProductIfuLink } from "@/components/shared/product-ifu-link";
 import { cmsMetadata } from "@/lib/cms-metadata";
-import { nmProduct, productBrochureHref } from "@/lib/product-card";
+import { nmProduct, productBrochureHref, productIfuHref } from "@/lib/product-card";
 import { getPublishedEntry } from "@/services/cms.service";
 import { productCardContentSchema } from "@/validations/public-content.validation";
 
@@ -16,7 +17,8 @@ export default async function NmProductPage() {
   const entry = await getPublishedEntry("product", "irillic-nm");
   if (!entry) notFound();
 
-  const product = productCardContentSchema.parse(entry.content);
+  const { ifu, ...cardContent } = entry.content;
+  const product = productCardContentSchema.parse(cardContent);
   const brochureHref = productBrochureHref(nmProduct, product.secondary.href);
 
   return (
@@ -42,11 +44,14 @@ export default async function NmProductPage() {
         badges={product.chips}
         badgesLabel="Product highlights"
         actions={
-          <ProductBrochureLink
-            className="pill pill--lg"
-            name={nmProduct.name}
-            href={brochureHref}
-          />
+          <>
+            <ProductBrochureLink
+              className="pill pill--lg"
+              name={nmProduct.name}
+              href={brochureHref}
+            />
+            <ProductIfuLink className="pill pill--lg" href={productIfuHref(ifu)} />
+          </>
         }
       />
       {product.features.length > 0 && (

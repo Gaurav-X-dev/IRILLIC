@@ -1,4 +1,3 @@
-import { editableLnmProduct } from "@/validations/lnm-landing.validation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +12,7 @@ import {
   productIfuHref,
 } from "@/lib/product-card";
 import { ProductBrochureLink } from "@/components/shared/product-brochure-link";
+import { ProductIfuLink } from "@/components/shared/product-ifu-link";
 import {
   lnmDetailContentSchema,
   productCardContentSchema,
@@ -46,11 +46,7 @@ export default async function ProductsPage() {
       ...entry,
       details,
       knownProduct,
-      ifuHref:
-        productIfuHref(ifu) ||
-        (knownProduct === lnmProduct
-          ? editableLnmProduct(entry.content).lnmLanding.copy.instructionsForUse
-          : ""),
+      ifuHref: productIfuHref(ifu),
       brochureHref: knownProduct
         ? productBrochureHref(
             knownProduct,
@@ -146,17 +142,7 @@ export default async function ProductsPage() {
                           </Link>
                         </>
                       )}
-                      {ifuHref && (
-                        <a
-                          className="link"
-                          href={ifuHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Download IFU{" "}
-                          <Download className="i" aria-hidden="true" />
-                        </a>
-                      )}
+                      <ProductIfuLink className="link" href={ifuHref} />
                     </div>
                   </div>
                 </article>
