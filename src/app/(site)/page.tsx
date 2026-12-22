@@ -32,7 +32,14 @@ import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
-  return cmsMetadata(await getPublishedEntry("page", "home"));
+  const metadata = cmsMetadata(await getPublishedEntry("page", "home"));
+  return {
+    ...metadata,
+    title:
+      typeof metadata.title === "string"
+        ? { absolute: metadata.title }
+        : metadata.title,
+  };
 }
 const pillarIcons = {
   aperture: Aperture,
@@ -184,10 +191,9 @@ export default async function HomePage() {
                   <span className="figure__pre">
                     {content.sections.performance.certification.prefix}
                   </span>{" "}
-                  <Counter
-                    target={content.sections.performance.certification.value}
-                    plain
-                  />
+                  <span>
+                    {content.sections.performance.certification.value}
+                  </span>
                   <span className="figure__unit">
                     {content.sections.performance.certification.unit}
                   </span>

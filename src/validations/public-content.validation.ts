@@ -283,6 +283,7 @@ export const aboutContentSchema = z.object({
 });
 
 export const productCardContentSchema = z.object({
+  ifu: z.union([z.literal(""), safeUrl.refine((value) => /\.pdf(?:[?#].*)?$/i.test(value.trim()), "Choose an IFU PDF")]).optional(),
   anchor: z.string(),
   approach: z.string(),
   image: z.string(),

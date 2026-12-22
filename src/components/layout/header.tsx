@@ -511,7 +511,7 @@ export function Header({
             >
               <Search className="i" aria-hidden="true" />
               <label className="sr-only" htmlFor="search-input">
-                Search Irillic
+                Search IRILLIC
               </label>
               <input
                 ref={searchInputRef}

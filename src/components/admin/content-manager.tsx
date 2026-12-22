@@ -85,8 +85,10 @@ export function ContentManager({
   }, [error, toast]);
   const [contentDraft, setContentDraft] = useState<unknown>(
     productEditor?.row?.slug === "irillic-l-nm"
-      ? editableLnmProduct(productEditor.row.content ?? NEW_CONTENT[type])
-      : productEditor?.row?.content ?? NEW_CONTENT[type],
+      ? editableLnmProduct({ ifu: "", ...productEditor.row.content })
+      : type === "product"
+        ? { ifu: "", ...(productEditor?.row?.content ?? NEW_CONTENT[type]) }
+        : productEditor?.row?.content ?? NEW_CONTENT[type],
   );
   const content = contentDraft as Record<string, unknown>;
   const brochureEditor =
@@ -125,7 +127,8 @@ export function ContentManager({
     setSelected(row);
     const nextContent = row?.content ?? NEW_CONTENT[type];
     setContentDraft(row?.slug === "irillic-l-nm" && type === "product"
-      ? editableLnmProduct(nextContent)
+      ? editableLnmProduct({ ifu: "", ...nextContent })
+      : type === "product" ? { ifu: "", ...nextContent }
       : type === "application" ? { clinicalVideos: [], ...nextContent } : nextContent);
     setError("");
     setOpen(true);

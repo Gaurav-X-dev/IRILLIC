@@ -1,3 +1,4 @@
+import { editableLnmProduct } from "@/validations/lnm-landing.validation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,6 +44,11 @@ export default async function ProductsPage() {
       ...entry,
       details,
       knownProduct,
+      ifuHref:
+        details.ifu?.trim() ||
+        (knownProduct === lnmProduct
+          ? editableLnmProduct(entry.content).lnmLanding.copy.instructionsForUse
+          : ""),
       brochureHref: knownProduct
         ? productBrochureHref(
             knownProduct,
@@ -74,7 +80,15 @@ export default async function ProductsPage() {
           />
           <div className="systems">
             {products.map(
-              ({ id, title, summary, details, knownProduct, brochureHref }) => (
+              ({
+                id,
+                title,
+                summary,
+                details,
+                knownProduct,
+                brochureHref,
+                ifuHref,
+              }) => (
                 <article className="system reveal" id={details.anchor} key={id}>
                   <div className="system__stage">
                     <Image
@@ -129,6 +143,17 @@ export default async function ProductsPage() {
                             )}
                           </Link>
                         </>
+                      )}
+                      {ifuHref && (
+                        <a
+                          className="link"
+                          href={ifuHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Download IFU{" "}
+                          <Download className="i" aria-hidden="true" />
+                        </a>
                       )}
                     </div>
                   </div>

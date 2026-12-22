@@ -22,6 +22,7 @@ const FIELDS: Record<string, FieldMeta> = {
     hint: "Enter the full HTTPS link for the button in the Careers hero.",
     weight: 52,
   },
+  ifu: { label: "Instructions for Use (PDF)", weight: 46 },
   brochure: {
     label: "Product brochure (PDF)",
     hint: "Choose the PDF that the Download brochure button should open.",
@@ -247,7 +248,7 @@ export function orderFields(keys: string[]): string[] {
 /** True when the field holds a document for the visitor to download. */
 export function isDocumentField(key: string, value: unknown): boolean {
   if (typeof value !== "string") return false;
-  if (/^(file|document|pdf|brochure|attachment|asset)$/i.test(key)) return true;
+  if (/^(file|document|pdf|brochure|ifu|attachment|asset)$/i.test(key)) return true;
   return /\.(pdf|docx?|xlsx?|pptx?|zip)$/i.test(value.trim());
 }
 

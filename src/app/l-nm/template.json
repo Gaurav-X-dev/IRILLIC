@@ -628,7 +628,7 @@
   "   </div>\r",
   "  </div>\r",
   "  <div class=\"fbot\">\r",
-  "   <img class=\"ms\" src=\"/lnm-landing/assets/motherson-lockup.png\" alt=\"Proud to be part of Motherson\" width=\"794\" height=\"101\">\r",
+  "   <a href=\"https://www.motherson.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><img class=\"ms\" src=\"/lnm-landing/assets/motherson-lockup.png\" alt=\"Proud to be part of Motherson\" width=\"794\" height=\"101\"></a>\r",
   "   <span>IRILLIC is an EN ISO 13485:2016 certified company · Developed with partial support from BIRAC · © 2026 IRILLIC Pvt. Ltd.</span>\r",
   "  </div>\r",
   "<nav class=\"legal\" aria-label=\"Legal\"><a href=\"/privacy-policy\">Privacy Policy</a><a href=\"/privacy-policy#cookies\">Cookie Policy</a><a href=\"/terms-and-conditions\">Terms &amp; Conditions</a><a href=\"/data-deletion-policy\">Data Deletion Policy</a></nav>\r",
