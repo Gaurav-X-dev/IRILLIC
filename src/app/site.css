@@ -3420,6 +3420,9 @@ dialog.modal[open] {
   overflow: hidden;
   background: #f4f8fb;
 }
+.testimonials .h2 {
+  max-width: none;
+}
 .testimonials__intro {
   max-width: 62ch;
   margin-top: 14px;
