@@ -43,6 +43,15 @@ export const CONTENT_ICONS: Record<string, LucideIcon> = {
 /** The names offered in the admin editor, in a stable order. */
 export const CONTENT_ICON_NAMES = Object.keys(CONTENT_ICONS);
 
+export const CAREERS_TEAM_ICON_NAMES = [
+  "TrendingUp",
+  "FlaskConical",
+  "Cpu",
+  "Settings",
+  "ShoppingCart",
+  "Wrench",
+] as const;
+
 /**
  * Resolves a stored icon name, falling back to a per-slug default and finally
  * to a neutral icon, so content without an icon still renders.

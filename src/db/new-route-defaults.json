@@ -142,6 +142,12 @@
           "option": "Purchase",
           "text": "Source components and partners, and look after the suppliers behind our products.",
           "icon": "ShoppingCart"
+        },
+        {
+          "key": "Service",
+          "option": "Service",
+          "text": "Help hospitals keep their IRILLIC imaging systems running through installation, maintenance and technical support.",
+          "icon": "Wrench"
         }
       ],
       "experience": [

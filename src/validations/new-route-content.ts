@@ -3,6 +3,7 @@ import existingDefaults from "@/db/new-route-defaults.json";
 import educationDefaults from "@/db/education-route-defaults.json";
 import qrChatDefaults from "@/db/qr-chat-defaults.json";
 import { isSafePublicUrl } from "@/lib/safe-url";
+import { CAREERS_TEAM_ICON_NAMES } from "@/lib/content-icons";
 import { qrChatContentSchema } from "./qr-chat.validation";
 
 export const routeDefaults = {
@@ -159,14 +160,7 @@ const listSchemas = {
         key: shortText,
         option: shortText,
         text: copyText,
-        icon: z.enum([
-          "TrendingUp",
-          "FlaskConical",
-          "Cpu",
-          "Settings",
-          "ShoppingCart",
-          "Wrench",
-        ]),
+        icon: z.enum(CAREERS_TEAM_ICON_NAMES),
       }),
     )
     .min(1)

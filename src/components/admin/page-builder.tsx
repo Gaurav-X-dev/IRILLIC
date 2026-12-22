@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CONTENT_ICON_NAMES } from "@/lib/content-icons";
+import { CAREERS_TEAM_ICON_NAMES, CONTENT_ICON_NAMES } from "@/lib/content-icons";
 import {
   fieldMeta,
   isDocumentField,
@@ -451,6 +451,11 @@ export function PageBuilder({
               <VisualEditor
                 value={draft}
                 onChange={setDraft}
+                label={
+                  activePage.slug === "careers" && selected.sectionKey === "teams"
+                    ? "teams"
+                    : undefined
+                }
                 aboutHero={
                   activePage.slug === "about-us" &&
                   selected.sectionKey === "hero"
@@ -639,6 +644,7 @@ export function VisualEditor({
   lockGlobalContact = false,
   videoAsset = false,
   aboutHero = false,
+  iconNames = CONTENT_ICON_NAMES,
 }: {
   value: unknown;
   onChange: (value: unknown) => void;
@@ -647,6 +653,7 @@ export function VisualEditor({
   lockGlobalContact?: boolean;
   videoAsset?: boolean;
   aboutHero?: boolean;
+  iconNames?: readonly string[];
 }) {
   if (Array.isArray(value))
     return (
@@ -749,6 +756,11 @@ export function VisualEditor({
               record.type === "video" && ["file", "href"].includes(key)
             }
             aboutHero={aboutHero && key === "video"}
+            iconNames={
+              /^teams \d+$/.test(label) && key === "icon"
+                ? CAREERS_TEAM_ICON_NAMES
+                : undefined
+            }
           />
         ))}
       </div>
@@ -839,8 +851,10 @@ export function VisualEditor({
           onChange={(event) => onChange(event.target.value)}
           className="h-10 w-full rounded-lg ring-1 ring-ad-line px-3 text-sm outline-none focus:border-ad-accent"
         >
-          <option value="">Default for this entry</option>
-          {CONTENT_ICON_NAMES.map((name) => (
+          {iconNames === CONTENT_ICON_NAMES && (
+            <option value="">Default for this entry</option>
+          )}
+          {iconNames.map((name) => (
             <option key={name} value={name}>
               {name}
             </option>
