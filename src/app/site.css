@@ -3179,9 +3179,6 @@ dialog.modal[open] {
   background: var(--blue);
   border-radius: 50%;
 }
-.cert:nth-child(2) .cert__badge {
-  background: var(--ink);
-}
 .cert h3 {
   margin-bottom: 10px;
   font-size: 21px;
@@ -3791,6 +3788,9 @@ dialog.modal[open] {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+.phero__copy > .badges + .phero__ctas {
+  margin-top: clamp(16px, 2vw, 24px);
 }
 
 .spec-panel {
