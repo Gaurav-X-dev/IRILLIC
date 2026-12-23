@@ -1,0 +1,260 @@
+.product-reveal {
+  --rv-bg: #080b12;
+  --rv-muted: #c0c8d8;
+  --rv-green: #55f5af;
+  --rv-width: 1240px;
+  --rv-gutter: clamp(20px, 5vw, 64px);
+  background: var(--rv-bg);
+  color: #fff;
+}
+
+.product-reveal__intro,
+.product-reveal__scene,
+.product-reveal__final {
+  width: min(100%, calc(var(--rv-width) + 2 * var(--rv-gutter)));
+  margin-inline: auto;
+  padding-inline: var(--rv-gutter);
+}
+
+.product-reveal__intro,
+.product-reveal__final {
+  padding-block: clamp(70px, 12vh, 150px);
+  text-align: center;
+}
+
+.product-reveal__intro {
+  position: relative;
+  background: radial-gradient(ellipse at center, #0b352e 0%, transparent 65%);
+}
+
+.product-reveal__intro h2,
+.product-reveal__final h3 {
+  margin: 12px 0 16px;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.product-reveal p { color: var(--rv-muted); }
+.product-reveal .product-reveal__kicker {
+  color: var(--rv-green);
+  font-size: 13px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.product-reveal__chapter {
+  position: relative;
+  background: radial-gradient(ellipse at 70% 50%, #102f41 0%, var(--rv-bg) 65%);
+}
+
+.product-reveal__chapter + .product-reveal__chapter {
+  background: radial-gradient(ellipse at 70% 50%, #10352e 0%, var(--rv-bg) 65%);
+}
+
+.product-reveal__scene {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 70px);
+  min-height: min(82svh, 820px);
+  padding-block: 52px;
+}
+
+.product-reveal__copy h3 {
+  margin: 14px 0 16px;
+  font-size: clamp(30px, 4.3vw, 62px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.product-reveal__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: #d6222d;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.product-reveal__button:hover { background: #b51c25; }
+
+.product-reveal__visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  gap: 18px;
+}
+
+.product-reveal__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 520px);
+  height: clamp(285px, 54svh, 580px);
+}
+
+.product-reveal__monitor { position: relative; }
+.product-reveal__frame--nm .product-reveal__monitor {
+  aspect-ratio: 513 / 1213;
+  height: 100%;
+}
+.product-reveal__frame--lnm .product-reveal__monitor {
+  aspect-ratio: 1200 / 1050;
+  width: min(100%, 490px);
+}
+
+.product-reveal__frame img,
+.product-reveal__systems img {
+  display: block;
+  object-fit: contain;
+}
+
+.product-reveal__tower { visibility: hidden; }
+
+.product-reveal__screen {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  background: #050709;
+}
+.product-reveal__frame--nm .product-reveal__screen {
+  left: 35.9%;
+  top: 1.55%;
+  width: 42.3%;
+  height: 15.9%;
+}
+.product-reveal__frame--lnm .product-reveal__screen {
+  left: 27.2%;
+  top: 4.3%;
+  width: 59.8%;
+  height: 52.4%;
+}
+
+.product-reveal__callouts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.product-reveal__callouts li {
+  padding: 6px 12px;
+  border: 1px solid #58707f;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.product-reveal__lens {
+  position: absolute;
+  inset: auto 5% 70px auto;
+  width: clamp(48px, 7vw, 96px);
+  height: auto;
+  border-radius: 50%;
+}
+
+.product-reveal__systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 4vw, 48px);
+  max-width: 960px;
+  margin: 32px auto 0;
+}
+.product-reveal__systems > div {
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #354150;
+  border-radius: 20px;
+  background: #101724;
+}
+.product-reveal__systems img {
+  width: 100%;
+  height: clamp(160px, 35svh, 350px);
+  margin-bottom: 18px;
+}
+.product-reveal__systems h4 { font-size: clamp(18px, 2vw, 28px); }
+.product-reveal__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-top: 30px;
+}
+.product-reveal__actions a { color: var(--rv-green); }
+
+@media (max-width: 760px) {
+  .product-reveal__scene { grid-template-columns: 1fr; }
+  .product-reveal__frame { height: clamp(245px, 46svh, 420px); }
+  .product-reveal__visual { width: min(100%, 460px); margin-inline: auto; }
+  .product-reveal__lens { inset-inline-end: 0; }
+}
+
+@media (max-width: 480px) {
+  .product-reveal__systems { grid-template-columns: 1fr; }
+  .product-reveal__lens { display: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 761px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    .product-reveal__intro::after {
+      position: absolute;
+      inset: 15% 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rv-green), transparent);
+      box-shadow: 0 0 26px var(--rv-green);
+      content: "";
+      animation: product-reveal-scan linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+      pointer-events: none;
+    }
+
+    .product-reveal__chapter {
+      min-height: 145svh;
+      view-timeline-name: --reveal-chapter;
+    }
+    .product-reveal__scene { position: sticky; top: 70px; }
+    .product-reveal__frame--nm .product-reveal__monitor {
+      animation: product-reveal-rise linear both;
+      animation-timeline: --reveal-chapter;
+      animation-range: entry 5% cover 40%;
+    }
+    .product-reveal__tower {
+      visibility: visible;
+      animation: product-reveal-tower linear both;
+      animation-timeline: --reveal-chapter;
+      animation-range: entry 10% cover 50%;
+    }
+    .product-reveal__frame--lnm .product-reveal__monitor {
+      animation: product-reveal-rise linear both;
+      animation-timeline: --reveal-chapter;
+      animation-range: cover 32% cover 54%;
+    }
+    .product-reveal__callouts {
+      animation: product-reveal-rise linear both;
+      animation-timeline: --reveal-chapter;
+      animation-range: cover 38% cover 58%;
+    }
+  }
+}
+
+@keyframes product-reveal-scan {
+  0% { top: 15%; opacity: 0; }
+  25% { opacity: 1; }
+  100% { top: 80%; opacity: 0; }
+}
+@keyframes product-reveal-rise {
+  from { transform: translateY(28px) scale(.92); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes product-reveal-tower {
+  0% { transform: translateX(30px) scale(.9); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}

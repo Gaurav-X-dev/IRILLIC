@@ -16,6 +16,12 @@ const safeUrl = z
   );
 const link = z.object({ label: z.string(), href: safeUrl });
 
+export const productRevealDefaults = {
+  intro: "Two products. One purpose: to see more in open and minimally invasive surgery.",
+  finale: "See more. In every operating room.",
+  demo: { label: "Request an OR demonstration", href: "#contact" },
+};
+
 const testimonialsSchema = z.object({
   label: z.string(),
   title: z.string(),
@@ -80,6 +86,9 @@ export const homeContentSchema = z.object({
       title: z.string(),
       link,
       itemLinkLabel: z.string(),
+      intro: z.string().default(productRevealDefaults.intro),
+      finale: z.string().default(productRevealDefaults.finale),
+      demo: link.default(productRevealDefaults.demo),
     }),
     clinical: z.object({
       label: z.string(),

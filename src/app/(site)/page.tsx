@@ -29,6 +29,7 @@ import {
 } from "@/validations/public-content.validation";
 import { SmartLink } from "@/components/shared/smart-link";
 import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
+import { ProductReveal } from "@/components/shared/product-reveal";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -208,64 +209,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Strategic division cards */}
-      <section className="section" id="divisions" aria-labelledby="div-title">
-        <div className="wrap">
-          <header className="sec-head sec-head--split reveal">
-            <div>
-              <p className="label">{content.sections.divisions.label}</p>
-              <h2 className="h2" id="div-title">
-                {content.sections.divisions.title}
-                <span className="dot">.</span>
-              </h2>
-            </div>
-            <SmartLink
-              className="link-pill"
-              href={content.sections.divisions.link.href}
-            >
-              {content.sections.divisions.link.label}{" "}
-              <ArrowUpRight className="i" aria-hidden="true" />
-            </SmartLink>
-          </header>
-
-          <div className="divisions">
-            {content.divisions.map((d) => (
-              <SmartLink
-                className="division reveal"
-                href={d.href}
-                key={d.title}
-              >
-                <span
-                  className={
-                    d.light
-                      ? "division__img division__img--light"
-                      : "division__img"
-                  }
-                >
-                  <Image
-                    src={d.image}
-                    alt=""
-                    width={d.size[0]}
-                    height={d.size[1]}
-                    unoptimized
-                  />
-                </span>
-                <span className="division__body">
-                  <span className="label">{d.label}</span>
-                  <span className="division__title">{d.title}</span>
-                  <span className="division__text">{d.text}</span>
-                  <span className="division__foot">
-                    {content.sections.divisions.itemLinkLabel}{" "}
-                    <span className="circle-arrow">
-                      <ArrowRight className="i" aria-hidden="true" />
-                    </span>
-                  </span>
-                </span>
-              </SmartLink>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProductReveal
+        section={content.sections.divisions}
+        products={content.divisions}
+        demo={content.sections.divisions.demo}
+      />
 
       {/* Clinical impact (case studies; illustrative content) */}
       <section

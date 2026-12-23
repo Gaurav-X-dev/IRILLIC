@@ -20,6 +20,7 @@ import { cmsService, type CmsType } from "@/services/cms.service";
 import { getSettingGroup } from "@/services/settings.service";
 import { requireAdmin } from "@/lib/auth";
 import { routeDefaults } from "@/validations/new-route-content";
+import { productRevealDefaults } from "@/validations/public-content.validation";
 
 const sections = {
   pages: {
@@ -54,6 +55,15 @@ const sections = {
 
 async function loadEditablePageSections(page: { id: string; slug: string }) {
   const rows = await cmsService.pageSections(page.id);
+  if (page.slug === "home")
+    return rows.map((row) =>
+      row.sectionKey === "sections__divisions" &&
+      row.data &&
+      typeof row.data === "object" &&
+      !Array.isArray(row.data)
+        ? { ...row, data: { ...productRevealDefaults, ...row.data } }
+        : row,
+    );
   if (page.slug === "about-us")
     return rows
       .filter(
