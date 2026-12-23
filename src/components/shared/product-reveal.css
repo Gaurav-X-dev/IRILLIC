@@ -216,30 +216,28 @@
     }
 
     .product-reveal__chapter {
-      min-height: 145svh;
       view-timeline-name: --reveal-chapter;
     }
-    .product-reveal__scene { position: sticky; top: 70px; }
     .product-reveal__frame--nm .product-reveal__monitor {
       animation: product-reveal-rise linear both;
       animation-timeline: --reveal-chapter;
-      animation-range: entry 5% cover 40%;
+      animation-range: entry 5% entry 75%;
     }
     .product-reveal__tower {
       visibility: visible;
       animation: product-reveal-tower linear both;
       animation-timeline: --reveal-chapter;
-      animation-range: entry 10% cover 50%;
+      animation-range: entry 5% cover 38%;
     }
     .product-reveal__frame--lnm .product-reveal__monitor {
       animation: product-reveal-rise linear both;
       animation-timeline: --reveal-chapter;
-      animation-range: cover 32% cover 54%;
+      animation-range: cover 22% cover 37%;
     }
     .product-reveal__callouts {
       animation: product-reveal-rise linear both;
       animation-timeline: --reveal-chapter;
-      animation-range: cover 38% cover 58%;
+      animation-range: cover 23% cover 38%;
     }
   }
 }
